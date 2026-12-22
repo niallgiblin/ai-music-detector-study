@@ -1,0 +1,105 @@
+"""pytest tests/test_whyflagged.py
+
+Made-up signals run anywhere. The four real files (human song, humming guitar, separated stem, EnCodec) need the study's data folder and are skipped without it.
+The comparison with the JavaScript version needs node.
+"""
+import json, pathlib, shutil, subprocess
+import numpy as np, pytest, soundfile as sf
+from whyflagged import cli, diagnostics as D, findings as F
+from whyflagged.report_html import html
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]; SR = 44100
+ids = lambda r: {f["id"] for f in r["findings"]}
+
+
+def noise(seconds=20, sr=SR, seed=0):
+    """Pink-ish noise at about -20 dBFS: no combs, full bandwidth."""
+    n = int(seconds * sr); X = np.fft.rfft(np.random.default_rng(seed).normal(size=n)); X /= np.sqrt(np.maximum(np.arange(len(X)), 50)); x = np.fft.irfft(X, n); return x / x.std() * .1
+
+
+def teeth(spacing, n, sr=SR, level=.0012, offset=0.0):
+    t = np.arange(n) / sr; f = np.arange(np.ceil(5000 / spacing), 16000 // spacing + 1) * spacing + offset; g = np.random.default_rng(1); return level * sum(np.sin(2 * np.pi * v * t + g.uniform(0, 6.28)) for v in f)
+
+
+def saved(tmp_path, x, sr=SR, name="x.wav"): p = tmp_path / name; sf.write(p, x, sr, subtype="FLOAT"); return p
+
+
+# ---------- made-up signals ----------
+def test_plain_noise_is_clean(tmp_path):
+    r = cli.scan(saved(tmp_path, noise())); assert r["comb"]["label"] == "none" and r["cutoff"] is None and ids(r) == {"comb_none", "short"}
+
+
+@pytest.mark.parametrize("spacing,offset,label", [(150, 0, "encodec_family"), (44100 / 256, 0, "upsampler_44k1"), (60.06, 0, "hardware"), (120, 60, "hardware"), (277.18, 0, "unidentified")])
+def test_comb_families(tmp_path, spacing, offset, label):
+    x = noise(); c = cli.scan(saved(tmp_path, x + teeth(spacing, len(x), offset=offset)))["comb"]; assert c["label"] == label, c
+
+
+def test_held_chord_is_not_a_decoder(tmp_path):
+    x = noise(); t = np.arange(len(x)) / SR; chord = sum(np.sin(2 * np.pi * f * k * t + k) / k for f in (110.0, 138.59, 164.81) for k in range(1, int(18000 // f) + 1)); r = cli.scan(saved(tmp_path, x + .03 * chord)); assert r["comb"]["label"] in ("unidentified", "none"), r["comb"]
+
+
+def test_section_is_located(tmp_path):
+    x = noise(60); a, b = 20 * SR, 40 * SR; x[a:b] += teeth(150, b - a, level=.003); r = cli.scan(saved(tmp_path, x)); s = F.spans(r["timeline"]); assert len(s) == 1 and 16 <= s[0][0] <= 24 and 36 <= s[0][1] <= 44, s
+
+
+def test_loudness_and_peaks():
+    t = np.arange(5 * 48000) / 48000; x = np.sin(2 * np.pi * 997 * t)[:, None].astype(np.float32); assert abs(D.loudness(x, 48000) + 3.01) < .05                       # the reference tone of ITU-R BS.1770
+    q = (.5 * np.sin(2 * np.pi * 11025 * np.arange(SR) / SR + np.pi / 4)).astype(np.float32)[:, None]; assert abs(D.db(D.true_peak(q)) + 6.02) < .15 and D.db(np.abs(q).max()) < -8.9
+
+
+def test_silence_and_clipping(tmp_path):
+    x = noise(130); x[30 * SR:] = 0; r = cli.scan(saved(tmp_path, x)); assert "silence" in ids(r) and abs(r["silence"]["trail_s"] - 100) < .2
+    y = np.clip(noise(20) * 8, -.9, .9); r = cli.scan(saved(tmp_path, y)); assert "clipping" in ids(r)
+
+
+def test_edge_cases(tmp_path):
+    assert cli.scan(saved(tmp_path, np.zeros(SR)))["comb"] is None                                       # digital silence
+    assert cli.scan(saved(tmp_path, noise(.1)))["file"]["seconds"] == pytest.approx(.1)                   # shorter than one frame
+    assert "rate_low" in ids(cli.scan(saved(tmp_path, noise(10, 16000), 16000)))
+    assert cli.main(["scan", str(saved(tmp_path, np.zeros(0)))]) == 1
+    (tmp_path / "broken.wav").write_bytes(b"not audio"); assert cli.main(["scan", str(tmp_path / "broken.wav")]) == 1
+
+
+def test_mp3_cliff(tmp_path):
+    if not shutil.which("ffmpeg"): pytest.skip("needs ffmpeg")
+    p = saved(tmp_path, noise()); subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-ar", "16000", "-ac", "1", "-q:a", "4", tmp_path / "x.mp3"], check=True); r = cli.scan(tmp_path / "x.mp3"); assert 7000 < r["cutoff"]["hz"] < 7700 and {"cutoff_low", "rate_low", "comb_untestable"} <= ids(r)
+
+
+def test_reports(tmp_path):
+    x = noise(); a = saved(tmp_path, x, name="dry.wav"); b = saved(tmp_path, x + teeth(150, len(x), level=.0006), name="wet<script>.wav")
+    assert cli.main(["compare", str(a), str(b), "--json", str(tmp_path / "c.json"), "--html", str(tmp_path / "c.html")]) == 0; q = json.loads((tmp_path / "c.json").read_text()); assert q["added"]["comb"]["label"] == "encodec_family", q["added"]["comb"]
+    assert cli.main(["scan", str(tmp_path), "--html", str(tmp_path / "s.html"), "--json", str(tmp_path / "s.json")]) == 0; s = (tmp_path / "s.html").read_text(); assert "wet<script>" not in s and "http://" not in s.replace("http://www.w3.org/2000/svg", "") and "https://" not in s
+    assert len(json.loads((tmp_path / "s.json").read_text())["results"]) == 2
+
+
+def test_never_claims_ai():
+    for id, t in F.texts().items(): assert "is AI-generated" not in str(t) and "neural amp" not in str(t), id
+
+
+def test_assets_match_web():
+    for n in ("texts.js", "report.js", "styles.css"): assert (ROOT / "web" / n).read_bytes() == (F.ASSETS / n).read_bytes(), f"copy web/{n} to whyflagged/assets/"
+
+
+# ---------- the browser version gives the same numbers ----------
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("sr", [44100, 48000, 24000])
+def test_javascript_agrees(tmp_path, sr):
+    x = noise(13, sr); x = np.stack([x + (teeth(150, len(x), sr, .0015) if sr > 24000 else 0), x * .8], 1).astype("<f4"); x[: sr // 2] = 0; (tmp_path / "x.f32").write_bytes(x.tobytes())
+    j = json.loads(subprocess.run(["node", ROOT / "tests/measure.js", tmp_path / "x.f32", "2", str(sr)], capture_output=True, text=True, check=True).stdout); m = D.summarise(D.measure(x, sr)); file = dict(name="x", seconds=len(x) / sr, sample_rate=sr, channels=2)
+    for part in ("level", "silence"):
+        for k, v in m[part].items(): assert j[part][k] == pytest.approx(v, abs=.002), k
+    assert (j["cutoff"] is None) == (m["cutoff"] is None) and (j["comb"] is None) == (m["comb"] is None); assert [(f["id"], f["title"], f["text"]) for f in j["findings"]] == [(f["id"], f["title"], f["text"]) for f in F.findings(m, file)]
+    if m["comb"]:
+        for k, v in m["comb"].items(): assert j["comb"][k] == (v if isinstance(v, str) else pytest.approx(v, abs=.1)), k
+        for a, b in zip(j["timeline"]["rows"], m["timeline"]["rows"]): assert a["label"] == b["label"]
+
+
+# ---------- real files ----------
+def real(kind):
+    d = ROOT / "data"; found = {"human": sorted((d / "musdb").glob("*/mixture.wav")) or sorted((d / "stage_b/voice").glob("*/rest.wav")), "hum": sorted((d / "final/di").glob("12.wav")), "separated": sorted((d / "final_demucs").glob("*/sep_vocals.wav"))[3:4], "encodec": sorted((d / "final/codec_encodec").glob("12.wav"))}[kind]
+    if not found: pytest.skip("study data not here")
+    return cli.scan(found[0])["comb"]
+
+
+@pytest.mark.parametrize("kind,label", [("human", "none"), ("hum", "hardware"), ("separated", "upsampler_44k1"), ("encodec", "encodec_family")])
+def test_real_files(kind, label): assert real(kind)["label"] == label

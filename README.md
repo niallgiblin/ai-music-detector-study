@@ -16,14 +16,20 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
-## Follow-on stages
+## The three follow-on stages
 
-The study above asks about neural guitar amps. Later stages widen it:
+The study above asks about neural guitar amps. Three later stages widen it:
 
 | Stage | Question | Short answer |
 | --- | --- | --- |
 | [A: forensics](STAGE_A_FORENSICS.md) | Can the Fourier detector be fooled, and can it say *why* it flagged something? | **Yes, and only partly.** A 1% speed change defeats it. A regular comb alone does not mean AI, because mains hum and held synth notes leave one too. |
 | [B: studio tools](STAGE_B_TOOLCHAIN.md) | Do other tools get human music flagged: LSTM amps, stem separators, voice changers, plain effects? | **Some do.** LSTM amps do not. HTDemucs stems do on one of nine detectors, and a held synth chord on two. Voice conversion was not flagged significantly more, but leaves the clearest mark. |
+| [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. |
+
+```bash
+.venv/bin/python -m whyflagged scan song.wav --html report.html
+.venv/bin/python -m whyflagged compare dry.wav processed.wav
+```
 
 ## Question 1: solo guitar
 
@@ -191,6 +197,10 @@ Put matching file names in two folders, for example Splice originals and their V
 
 It prints flag rates, the paired difference and intervals. Files under 5 s are looped. About 30 pairs will show a large effect. Ruling out a 5-point one takes at least 75, and more if any get flagged.
 
+## Licence
+
+WhyFlagged (`whyflagged/` and `web/`) is under the [MIT licence](whyflagged/LICENSE). The rest of this repository has no licence yet.
+
 ## Reproduce
 
 ```bash
@@ -202,7 +212,7 @@ uv sync --python cpython-3.11-macos-aarch64   # Apple Silicon; on Linux: uv sync
 The composition test needs the Lakh MIDI files; set their folder at the top of `src/night_composition.py`.
 `src/analyse.py` and `src/figures.py` rebuild the tables and plots from `results/` and the stored fingerprints in `data/fp/`.
 
-Stages A and B list their own commands at the end of their documents.
+Stages A and B list their own commands at the end of their documents. `.venv/bin/python -m pytest tests` checks WhyFlagged; Node is needed to compare it with the browser version.
 
 Rendering Emissary needs the plugin and an Intel Python (`.venv-x86`) on Apple Silicon. NAM renders use the `render` tool from NeuralAmpModelerCore.
 No audio is included: EGDB has no formal licence, and MUSDB18-HQ and SONICS are non-commercial.

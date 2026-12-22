@@ -1,0 +1,73 @@
+"""whyflagged scan <file or folder>... [--html report.html] [--json report.json] [--sonics]
+whyflagged compare before.wav after.wav [--html ...] [--json ...]"""
+import argparse, json, os, pathlib, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
+import numpy as np
+from . import __version__, diagnostics as D, findings as F
+
+AUDIO = {".wav", ".mp3", ".flac", ".ogg", ".opus", ".m4a", ".aac", ".aif", ".aiff", ".wma"}
+MARK = {"caution": "!", "info": "i", "ok": "-"}
+
+
+def scan(path, sonics=False, name=None):
+    """Everything about one file, as plain numbers and text."""
+    x, sr, fmt = D.load(path)
+    if not len(x): raise ValueError("no audio in this file")
+    m = D.summarise(D.measure(x, sr)); file = dict(name=name or pathlib.Path(path).name, seconds=len(x) / sr, sample_rate=sr, channels=x.shape[1], format=fmt); out = dict(file=file, **m, findings=F.findings(m, file))
+    if sonics:
+        from .sonics_hook import score
+        out["sonics"] = score(x, sr)
+    return out
+
+
+def _try(a):
+    try: return scan(*a)
+    except (Exception, SystemExit) as e: return dict(error=f"{a[0]}: {e if str(e) else type(e).__name__}")
+
+
+def compare(before, after):
+    """What did one processing step add? Both files, plus the comb test on the difference of their average spectra: that also works when the music hides the comb."""
+    a, b = scan(before), scan(after); avg, tops = [], [D.BAND[1]]
+    for p, r in ((before, a), (after, b)):
+        x, sr, _ = D.load(p); m = D.to_analysis_rate(x, sr); l = r["level"]["loudness_lufs"]; P = D.spectra((m * 10 ** ((-14 - l) / 20 if l is not None else 0)).astype(np.float32)); loud = P.max(1) > -60
+        avg.append(P[loud].mean(0) if loud.any() else P.mean(0)); tops.append((r["cutoff"]["hz"] if r["cutoff"] else sr / 2) - 300)
+    q = dict(before=a, after=b, added=None); top = min(tops)
+    if top < D.MIN_TOP: q["summary"] = "The highs of one file stop too early to test which peaks the processing added."; return q
+    res, i = D.residual(avg[1] - avg[0], top); s = D.comb_scores(res, i); c = dict(D.attribute(s), band=[D.BAND[0], top]); f = i * D.SR / D.N + D.SR / D.N * np.arange(len(res)); hz, z = s["curve"]
+    q["added"] = dict(comb=c, level=b["level"], plots=dict(spectrum=b["plots"]["spectrum"], residual=D.thin(f, res, 820, "max"), periodogram=D.thin(hz, z, 700, "max")), peaks=D.tops(f, res, 15, .002), spacings=D.tops(hz, z, 12, .01))
+    q["summary"] = {"none": "The processing added no regular comb.", "hardware": f"The processing added a comb that fits {c['detail']}: hum or converter noise, not a decoder.", "unidentified": f"The processing added a regular comb, {F.fixed(c['spacing_hz'])} Hz apart, that fits no known decoder.",
+                    "encodec_family": f"The processing added a comb {F.fixed(c['spacing_hz'])} Hz apart, typical of an EnCodec-type decoder.", "upsampler_44k1": f"The processing added a comb {F.fixed(c['spacing_hz'])} Hz apart, typical of a stem separator or a neural decoder at 44.1 kHz."}[c["label"]]
+    return q
+
+
+def show(r):
+    f = r["file"]; print(f"\n{f['name']}  ({F.clock(f['seconds'])}, {f['sample_rate'] / 1000:g} kHz, {f['format']})")
+    for q in r["findings"]: print(f"  {MARK[q['level']]} {q['title']}\n      {q['text']}")
+    if "sonics" in r: print("  SONICS SpecTTTra (MIT weights), share of 5 s windows called AI: " + ", ".join(f"{k} {v:.0%}" for k, v in r["sonics"].items()) + "\n      One open model's opinion. In the study it flagged up to 22% of human clips of guitar alone.")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="whyflagged", description="Measures what could make an AI-music detector flag a file, and explains it. Gives no AI score."); p.add_argument("--version", action="version", version=__version__); sub = p.add_subparsers(dest="do", required=True)
+    s = sub.add_parser("scan", help="look at files or folders"); s.add_argument("paths", nargs="+", type=pathlib.Path); s.add_argument("--sonics", action="store_true", help="also run the open SpecTTTra models, if the sonics package is installed")
+    c = sub.add_parser("compare", help="what did a processing step change?"); c.add_argument("before", type=pathlib.Path); c.add_argument("after", type=pathlib.Path)
+    for q in (s, c): q.add_argument("--html", type=pathlib.Path, help="write a report to open in a browser"); q.add_argument("--json", type=pathlib.Path, help="write the measurements")
+    a = p.parse_args(argv); code = 0
+    if a.do == "scan":
+        files = [(f, a.sonics, str(f.relative_to(d))) if d.is_dir() else (f, a.sonics, f.name if len({p.name for p in a.paths}) == len(a.paths) else str(f)) for d in a.paths for f in (sorted(q for q in d.rglob("*") if q.suffix.lower() in AUDIO and not q.name.startswith(".")) if d.is_dir() else [d])]
+        if not files: p.error("no audio files found")
+        if len(files) == 1 or a.sonics: R = [_try(f) for f in files]
+        else:
+            with ProcessPoolExecutor(max(1, min(4, (os.cpu_count() or 2) // 2, len(files)))) as ex: R = list(ex.map(_try, files))
+        good = [r for r in R if "error" not in r]
+        for r in good: show(r)
+        for r in R:
+            if "error" in r: print("could not read " + r["error"], file=sys.stderr); code = 1
+        data = dict(tool="whyflagged", version=__version__, results=good)
+        if not good: return 1
+    else:
+        try: q = compare(a.before, a.after)
+        except Exception as e: print(f"could not compare: {e}", file=sys.stderr); return 1
+        print("\n" + q["summary"]); new = [f["title"] for f in q["after"]["findings"] if f["level"] != "ok" and f["id"] not in {g["id"] for g in q["before"]["findings"]}]; print("New after processing: " + ("; ".join(new) if new else "nothing")); data = dict(tool="whyflagged", version=__version__, **q)
+    if a.json: a.json.write_text(json.dumps(data, indent=1, allow_nan=False), "utf-8"); print(f"\nwrote {a.json}")
+    if a.html: from .report_html import html; a.html.write_text(html(data), "utf-8"); print(f"\nwrote {a.html}")
+    return code
