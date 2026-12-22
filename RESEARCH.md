@@ -24,6 +24,14 @@ against human songs from YouTube. The 120 s models are the strong ones (F1 0.88-
 | Morosanu et al. 2026, arXiv 2608.14916 | Edited human uploads overlap with AI in detector evidence. They do not separate the effect of individual processing steps and name that as future work. |
 | Digital Music News, 4 Nov 2026 | All 23 tracks of a human tribute album were rated potentially AI by SubmitHub, as were seven of the 1980s originals. |
 
+**Added 22 Dec 2026, after Stage A was built.** These should have been found first.
+
+| Source | Finding | What it changes |
+| --- | --- | --- |
+| Dugelay et al. 2026 (Centrale Lyon, Deezer), arXiv 2607.27454, ISMIR 2026 | Log-frequency axis plus cross-correlation makes the Fourier detector immune to speed changes, and recovers the speed factor. Trained on clean songs only: AUC 0.988-0.999 on clean songs, 0.932-0.986 under attack. | Stage A's shift-invariant detector is a replication, not a new method. |
+| Namballa et al. 2026, arXiv 2609.26956 | Finds AI *stems* in a mix by weighting a map of synthetic evidence by where the stem dominates. Strong on vocals, drums and guitar, weak on bass. | Stage A's failure to find a coded guitar in a mix is known to need stem-energy information. Plain windows are not enough. |
+| Morosanu et al. 2026, arXiv 2608.14916 | A detector trained on AI against *edited human* songs reaches only 0.81 balanced accuracy. | Editing is the hard negative that matters. This is the case for Stage B. |
+
 **The gap.** I found no published test of neural amp captures, and nothing on Splice Variations. News coverage of false positives
 names synths, drum machines, sequencers and processed vocals, not amp modelers. That is absence from what I searched, not proof that no one has looked.
 

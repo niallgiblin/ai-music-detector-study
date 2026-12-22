@@ -1,0 +1,19 @@
+condition,gain_lu,detector,n_songs,metric,mean_val,median_val,in_insert_flag_rate,outside_insert_flag_rate
+hybrid_encodec,0,cepstral_codec_sw (4s),40,within_song_window_AUC,0.5650378787878788,0.5734848484848485,0.02666666666666667,0.008522727272727272
+hybrid_encodec,0,spec_g5 (5s),40,within_song_window_AUC,0.5983796296296295,0.6203703703703705,0.03333333333333333,0.03194444444444444
+hybrid_encodec,0,spec_a5 (5s),40,within_song_window_AUC,0.5793981481481482,0.6157407407407408,,
+hybrid_encodec,-6,cepstral_codec_sw (4s),40,within_song_window_AUC,0.5271969696969696,0.5310606060606061,0.016666666666666666,0.004545454545454545
+hybrid_encodec,-6,spec_g5 (5s),40,within_song_window_AUC,0.5648148148148148,0.587962962962963,0.03333333333333333,0.03194444444444444
+hybrid_encodec,-6,spec_a5 (5s),40,within_song_window_AUC,0.5402777777777777,0.6203703703703703,,
+hybrid_musicgen,0,cepstral_codec_sw (4s),40,within_song_window_AUC,0.49964285714285717,0.46938775510204084,0.0,0.007653061224489796
+hybrid_musicgen,0,spec_g5 (5s),40,within_song_window_AUC,0.4728125,0.45625,0.0375,0.03125
+hybrid_musicgen,0,spec_a5 (5s),40,within_song_window_AUC,0.4015625,0.35625,,
+hybrid_musicgen,-6,cepstral_codec_sw (4s),40,within_song_window_AUC,0.48280612244897964,0.4877551020408163,0.0,0.00510204081632653
+hybrid_musicgen,-6,spec_g5 (5s),40,within_song_window_AUC,0.45874999999999994,0.44375,0.01875,0.0325
+hybrid_musicgen,-6,spec_a5 (5s),40,within_song_window_AUC,0.4203125,0.4,,
+control_nam_insert,0,cepstral_codec_sw (4s),40,nam_insert_excess_flag_rate,-0.0018560606060606063,0.0,0.006666666666666667,0.008522727272727272
+control_nam_insert,0,spec_g5 (5s),40,nam_insert_excess_flag_rate,0.018055555555555554,0.0,0.05,0.03194444444444444
+control_nam_insert,0,spec_a5 (5s),40,nam_insert_excess_flag_rate,0.05,0.0,,
+control_nam_insert,-6,cepstral_codec_sw (4s),40,nam_insert_excess_flag_rate,0.003787878787878787,0.0,0.008333333333333333,0.004545454545454545
+control_nam_insert,-6,spec_g5 (5s),40,nam_insert_excess_flag_rate,0.013888888888888886,0.0,0.04583333333333333,0.03194444444444444
+control_nam_insert,-6,spec_a5 (5s),40,nam_insert_excess_flag_rate,0.036111111111111115,0.0,,

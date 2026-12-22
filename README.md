@@ -16,6 +16,9 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
+**Stage A, a follow-on:** can the Fourier detector be fooled, and can it say *why* it flagged something? In short: a 1% speed change defeats it, a shift-invariant version fixes that but
+not tape wobble, and a regular comb alone does not mean AI, because mains hum and held synth notes leave one too. Results, corrections and checks: [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md).
+
 ## Question 1: solo guitar
 
 240 clips per condition, share flagged as AI at the 0.5 threshold:
