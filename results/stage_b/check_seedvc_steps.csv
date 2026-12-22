@@ -1,0 +1,55 @@
+song,version,where,label,z_decoder,level_5_8k_db,level_8_12k_db,level_12_16k_db
+AM Contra - Heart Peripheral,original,vocal,none,2.0128627604197225,-22.96,-19.44,-29.85
+AM Contra - Heart Peripheral,original,mix,none,1.385983376813255,-22.96,-19.44,-29.85
+AM Contra - Heart Peripheral,10 steps,vocal,upsampler_44k1,19.44290724033206,-21.39,-16.0,-17.08
+AM Contra - Heart Peripheral,10 steps,mix,none,2.50921852007295,-21.39,-16.0,-17.08
+AM Contra - Heart Peripheral,30 steps,vocal,upsampler_44k1,10.914654139585632,-22.32,-18.27,-22.99
+AM Contra - Heart Peripheral,30 steps,mix,none,1.657552588880831,-22.32,-18.27,-22.99
+Ben Carrigan - We_ll Talk About It All Tonight,original,vocal,none,1.9970851449635407,-21.1,-22.4,-39.15
+Ben Carrigan - We_ll Talk About It All Tonight,original,mix,none,1.3330668283663085,-21.1,-22.4,-39.15
+Ben Carrigan - We_ll Talk About It All Tonight,10 steps,vocal,upsampler_44k1,19.95630620983647,-16.21,-11.91,-12.35
+Ben Carrigan - We_ll Talk About It All Tonight,10 steps,mix,upsampler_44k1,19.632889591682456,-16.21,-11.91,-12.35
+Ben Carrigan - We_ll Talk About It All Tonight,30 steps,vocal,upsampler_44k1,12.813617322181733,-20.05,-17.78,-22.72
+Ben Carrigan - We_ll Talk About It All Tonight,30 steps,mix,upsampler_44k1,12.55436286203647,-20.05,-17.78,-22.72
+Enda Reilly - Cur An Long Ag Seol,original,vocal,none,1.0102063272603887,-24.77,-32.52,-38.41
+Enda Reilly - Cur An Long Ag Seol,original,mix,none,2.066652774596982,-24.77,-32.52,-38.41
+Enda Reilly - Cur An Long Ag Seol,10 steps,vocal,upsampler_44k1,10.538317870918094,-16.2,-16.38,-19.3
+Enda Reilly - Cur An Long Ag Seol,10 steps,mix,none,2.842837292079107,-16.2,-16.38,-19.3
+Enda Reilly - Cur An Long Ag Seol,30 steps,vocal,upsampler_44k1,10.772643932309979,-18.23,-20.92,-28.99
+Enda Reilly - Cur An Long Ag Seol,30 steps,mix,none,2.1756220268995965,-18.23,-20.92,-28.99
+Juliet_s Rescue - Heartbeats,original,vocal,none,1.8432623775948396,-20.23,-19.79,-27.1
+Juliet_s Rescue - Heartbeats,original,mix,none,1.9539013926921298,-20.23,-19.79,-27.1
+Juliet_s Rescue - Heartbeats,10 steps,vocal,upsampler_44k1,25.316761395935455,-19.05,-13.15,-12.63
+Juliet_s Rescue - Heartbeats,10 steps,mix,upsampler_44k1,17.438071279902157,-19.05,-13.15,-12.63
+Juliet_s Rescue - Heartbeats,30 steps,vocal,upsampler_44k1,19.59387053019668,-21.0,-17.36,-21.33
+Juliet_s Rescue - Heartbeats,30 steps,mix,upsampler_44k1,7.9003577379996015,-21.0,-17.36,-21.33
+Motor Tapes - Shore,original,vocal,none,1.9915433777196552,-24.61,-28.54,-39.54
+Motor Tapes - Shore,original,mix,none,3.431547972638775,-24.61,-28.54,-39.54
+Motor Tapes - Shore,10 steps,vocal,upsampler_44k1,21.540163861056666,-19.1,-21.87,-24.75
+Motor Tapes - Shore,10 steps,mix,upsampler_44k1,13.049048980519318,-19.1,-21.87,-24.75
+Motor Tapes - Shore,30 steps,vocal,upsampler_44k1,22.06488265916959,-20.77,-26.37,-35.09
+Motor Tapes - Shore,30 steps,mix,upsampler_44k1,9.719570675234081,-20.77,-26.37,-35.09
+Sambasevam Shanmugam - Kaathaadi,original,vocal,none,1.3246400965150436,-33.62,-33.75,-34.83
+Sambasevam Shanmugam - Kaathaadi,original,mix,none,0.37956856425593816,-33.62,-33.75,-34.83
+Sambasevam Shanmugam - Kaathaadi,10 steps,vocal,upsampler_44k1,15.558042666982129,-17.0,-13.18,-13.06
+Sambasevam Shanmugam - Kaathaadi,10 steps,mix,upsampler_44k1,14.268799408190121,-17.0,-13.18,-13.06
+Sambasevam Shanmugam - Kaathaadi,30 steps,vocal,upsampler_44k1,12.858755781300125,-18.22,-18.18,-22.68
+Sambasevam Shanmugam - Kaathaadi,30 steps,mix,upsampler_44k1,11.125628511028586,-18.22,-18.18,-22.68
+Speak Softly - Broken Man,original,vocal,none,3.1414980535573385,-22.07,-25.6,-39.54
+Speak Softly - Broken Man,original,mix,none,0.24765077468482988,-22.07,-25.6,-39.54
+Speak Softly - Broken Man,10 steps,vocal,upsampler_44k1,21.298282868163184,-21.36,-21.15,-22.18
+Speak Softly - Broken Man,10 steps,mix,none,2.468698345355012,-21.36,-21.15,-22.18
+Speak Softly - Broken Man,30 steps,vocal,upsampler_44k1,18.038381439701098,-23.59,-25.65,-30.89
+Speak Softly - Broken Man,30 steps,mix,none,0.5993219638636018,-23.59,-25.65,-30.89
+The Mountaineering Club - Mallory,original,vocal,none,2.756559462405076,-21.11,-24.27,-34.59
+The Mountaineering Club - Mallory,original,mix,none,0.8558333370202925,-21.11,-24.27,-34.59
+The Mountaineering Club - Mallory,10 steps,vocal,upsampler_44k1,15.7648419604379,-15.48,-11.19,-13.76
+The Mountaineering Club - Mallory,10 steps,mix,none,6.755551816422931,-15.48,-11.19,-13.76
+The Mountaineering Club - Mallory,30 steps,vocal,upsampler_44k1,10.389792510623414,-14.75,-11.37,-18.48
+The Mountaineering Club - Mallory,30 steps,mix,none,2.2090109942990304,-14.75,-11.37,-18.48
+Zeno - Signs,original,vocal,none,0.9119076542439665,-20.55,-17.76,-25.23
+Zeno - Signs,original,mix,none,1.3200265188206628,-20.55,-17.76,-25.23
+Zeno - Signs,10 steps,vocal,upsampler_44k1,21.053367216487906,-32.22,-18.07,-22.36
+Zeno - Signs,10 steps,mix,upsampler_44k1,9.096129324484115,-32.22,-18.07,-22.36
+Zeno - Signs,30 steps,vocal,upsampler_44k1,15.479828873922855,-33.68,-23.01,-30.57
+Zeno - Signs,30 steps,mix,none,2.9706969448275253,-33.68,-23.01,-30.57

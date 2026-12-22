@@ -96,5 +96,17 @@ def musdb(part="test", folder="musdb"):
     run([(pull, url, n, DATA / folder / re.sub(r"[^\w\- ]", "_", n.split("/")[-2]) / n.split("/")[-1], 145 * 44100 * 4 + 44) for n in sorted(names)], "musdb")
 
 
+def guitarset_plan():
+    """Stage B: a solo and the comping take that belongs to it (same player, piece, key, tempo), ten pairs for each of the six players."""
+    url = "https://zenodo.org/api/records/3371780/files/audio_mono-pickup_mix.zip/content"; have = {n for n in RemoteZip(url).namelist() if n.endswith(".wav") and "__MACOSX" not in n}; pick = []
+    pair = [(s, s.replace("_solo", "_comp")) for s in sorted(have) if "_solo" in s and s.replace("_solo", "_comp") in have]; name = lambda q: q.split("/")[-1]
+    for p in sorted({name(s)[:2] for s, _ in pair}): pick += random.Random(SEED).sample([q for q in pair if name(q[0])[:2] == p], 10)
+    return url, [m for q in pick for m in q]
+
+
+def guitarset():
+    url, names = guitarset_plan(); run([(pull, url, m, DATA / "stage_b/guitarset/di" / m.split("/")[-1]) for m in names], "guitarset")
+
+
 if __name__ == "__main__":
-    {"egdb": egdb, "sonics": sonics, "fma": fma, "musdb": musdb, "musdb_train": lambda: musdb("train", "musdb_train")}[sys.argv[1]]()
+    {"egdb": egdb, "sonics": sonics, "fma": fma, "musdb": musdb, "guitarset": guitarset, "musdb_train": lambda: musdb("train", "musdb_train")}[sys.argv[1]]()

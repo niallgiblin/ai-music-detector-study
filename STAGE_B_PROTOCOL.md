@@ -52,4 +52,14 @@ Clips shorter than a model's window are looped, never padded. `spec_*` and `four
 
 ## Later changes
 
-None yet.
+- **22 Dec, before scoring anything:** the `sep` set uses 30 s per song instead of 120 s, the same window as `voice`. RoFormer needed 291 s for one full song on this machine (GPU shared with
+  another job), about four hours for the set. HTDemucs stems and true stems are cut to the same window. The 30 s gate applies.
+- **22 Dec, while rendering, before scoring the set concerned:**
+  - LSTM copies: target delayed by 4 samples, so the network sees slightly ahead; the clean and high-gain copies start from the trained crunch copy. Renders are shifted back.
+  - `gset`: the NAM copy runs through the official Python package, not the C++ renderer. Both agree to better than 120 dB below the signal.
+  - Seed-VC: 10 diffusion steps and a 10 s reference, for speed and to keep each 30 s piece whole.
+  - RoFormer: windows overlap by 25%. The two songs already done with 50% were rendered again.
+  - `lofcz`: features recomputed with my own code from the repository's published settings.
+  - `ast60`: gate measured on every second control. It passed at both lengths. Then half precision (same scores to 5 decimals on 8 clips), and a subset for time: every second song in `dsp` and `lstm_mix`, every fourth clip in `lstm`, all of the rest.
+- **22 Dec, after seeing the `dsp` result:** added `check_held_notes`, with new random chords at three levels, because one fixed chord flagged 67% of songs on `cepstral_codec`. It is exploratory.
+- **22 Dec, after seeing the `sep` and `voice` results:** added `check_separator_ast` (does the `ast60` hit on HTDemucs backing repeat on 86 new songs?) and `check_seedvc_steps` (is Seed-VC's comb caused by the 10 steps?).

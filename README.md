@@ -16,8 +16,14 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
-**Stage A, a follow-on:** can the Fourier detector be fooled, and can it say *why* it flagged something? In short: a 1% speed change defeats it, a shift-invariant version fixes that but
-not tape wobble, and a regular comb alone does not mean AI, because mains hum and held synth notes leave one too. Results, corrections and checks: [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md).
+## Follow-on stages
+
+The study above asks about neural guitar amps. Later stages widen it:
+
+| Stage | Question | Short answer |
+| --- | --- | --- |
+| [A: forensics](STAGE_A_FORENSICS.md) | Can the Fourier detector be fooled, and can it say *why* it flagged something? | **Yes, and only partly.** A 1% speed change defeats it. A regular comb alone does not mean AI, because mains hum and held synth notes leave one too. |
+| [B: studio tools](STAGE_B_TOOLCHAIN.md) | Do other tools get human music flagged: LSTM amps, stem separators, voice changers, plain effects? | **Some do.** LSTM amps do not. HTDemucs stems do on one of nine detectors, and a held synth chord on two. Voice conversion was not flagged significantly more, but leaves the clearest mark. |
 
 ## Question 1: solo guitar
 
@@ -94,7 +100,9 @@ The published SpecTTTra models do not have that problem. For them the MP3 step *
 
 A to C are exploratory, added after the main design. D is the plan's stretch goal, cut down to MIDI.
 
-### A. NAM leaves no decoder peaks. Stem separation does, but nothing flags it yet
+### A. NAM leaves no decoder peaks. Stem separation does
+
+> **Update from [Stage B](STAGE_B_TOOLCHAIN.md):** a detector added later, a 60 s transformer, does flag some HTDemucs stems: 14-18% of backing tracks, against 0% of real ones. "None of the detectors" below means the six of this study.
 
 ![Peaks added by each process](figures/peaks_added.png)
 
@@ -187,12 +195,14 @@ It prints flag rates, the paired difference and intervals. Files under 5 s are l
 
 ```bash
 uv sync --python cpython-3.11-macos-aarch64   # Apple Silicon; on Linux: uv sync. Needs ffmpeg
-.venv/bin/python src/download.py egdb         # then: sonics, fma, musdb, musdb_train
+.venv/bin/python src/download.py egdb         # then: sonics, fma, musdb, musdb_train, guitarset
 ```
 
 `run_rest.sh`, `run_test.sh`, `run_night.sh`, `run_ext.sh`, `run_raw.sh` and `run_composition.sh` hold the exact order of the render, scoring and follow-up steps.
 The composition test needs the Lakh MIDI files; set their folder at the top of `src/night_composition.py`.
 `src/analyse.py` and `src/figures.py` rebuild the tables and plots from `results/` and the stored fingerprints in `data/fp/`.
+
+Stages A and B list their own commands at the end of their documents.
 
 Rendering Emissary needs the plugin and an Intel Python (`.venv-x86`) on Apple Silicon. NAM renders use the `render` tool from NeuralAmpModelerCore.
 No audio is included: EGDB has no formal licence, and MUSDB18-HQ and SONICS are non-commercial.

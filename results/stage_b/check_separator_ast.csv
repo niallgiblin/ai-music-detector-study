@@ -1,0 +1,541 @@
+test,song,cond,ast60
+new_songs,A Classic Education - NightOwl,true_vocals,3.662130984594114e-05
+new_songs,A Classic Education - NightOwl,htdemucs_vocals,0.0001191323681268841
+new_songs,A Classic Education - NightOwl,true_novocals,1.1705164070008323e-05
+new_songs,A Classic Education - NightOwl,htdemucs_novocals,5.0644717703107744e-05
+new_songs,ANiMAL - Clinic A,true_vocals,4.6742484300921205e-06
+new_songs,ANiMAL - Clinic A,htdemucs_vocals,1.5386091035907157e-05
+new_songs,ANiMAL - Clinic A,true_novocals,0.00014174655370879918
+new_songs,ANiMAL - Clinic A,htdemucs_novocals,0.0007598415249958634
+new_songs,ANiMAL - Easy Tiger,true_vocals,1.0090498108183965e-05
+new_songs,ANiMAL - Easy Tiger,htdemucs_vocals,0.0003144242218695581
+new_songs,ANiMAL - Easy Tiger,true_novocals,1.56895475811325e-05
+new_songs,ANiMAL - Easy Tiger,htdemucs_novocals,0.0006130294059403241
+new_songs,ANiMAL - Rockshow,true_vocals,3.089494384767022e-06
+new_songs,ANiMAL - Rockshow,htdemucs_vocals,8.698565579834394e-06
+new_songs,ANiMAL - Rockshow,true_novocals,0.001364361960440874
+new_songs,ANiMAL - Rockshow,htdemucs_novocals,0.9995216131210327
+new_songs,Actions - Devil_s Words,true_vocals,6.265356660151156e-06
+new_songs,Actions - Devil_s Words,htdemucs_vocals,6.1202208598842844e-06
+new_songs,Actions - Devil_s Words,true_novocals,3.0959101422922686e-05
+new_songs,Actions - Devil_s Words,htdemucs_novocals,0.00013368080544751137
+new_songs,Actions - One Minute Smile,true_vocals,1.4397558516066056e-05
+new_songs,Actions - One Minute Smile,htdemucs_vocals,4.417339005158283e-05
+new_songs,Actions - One Minute Smile,true_novocals,2.7428342946222983e-05
+new_songs,Actions - One Minute Smile,htdemucs_novocals,0.001871210290119052
+new_songs,Actions - South Of The Water,true_vocals,8.267873454315122e-06
+new_songs,Actions - South Of The Water,htdemucs_vocals,0.0008642927859909832
+new_songs,Actions - South Of The Water,true_novocals,0.00015689677093178034
+new_songs,Actions - South Of The Water,htdemucs_novocals,0.010590935125946999
+new_songs,Aimee Norwich - Child,true_vocals,1.2905907169624697e-05
+new_songs,Aimee Norwich - Child,htdemucs_vocals,0.05649605765938759
+new_songs,Aimee Norwich - Child,true_novocals,3.194181772414595e-05
+new_songs,Aimee Norwich - Child,htdemucs_novocals,0.00032313750125467777
+new_songs,Alexander Ross - Goodbye Bolero,true_vocals,2.9136713237676304e-06
+new_songs,Alexander Ross - Goodbye Bolero,htdemucs_vocals,1.179696755571058e-05
+new_songs,Alexander Ross - Goodbye Bolero,true_novocals,3.194181772414595e-05
+new_songs,Alexander Ross - Goodbye Bolero,htdemucs_novocals,1.820015131670516e-05
+new_songs,Alexander Ross - Velvet Curtain,true_vocals,5.359048373065889e-06
+new_songs,Alexander Ross - Velvet Curtain,htdemucs_vocals,2.152887827833183e-05
+new_songs,Alexander Ross - Velvet Curtain,true_novocals,1.1750975318136625e-05
+new_songs,Alexander Ross - Velvet Curtain,htdemucs_novocals,1.0090498108183965e-05
+new_songs,Angela Thomas Wade - Milk Cow Blues,true_vocals,7.324937087105354e-06
+new_songs,Angela Thomas Wade - Milk Cow Blues,htdemucs_vocals,0.00016931272693909705
+new_songs,Angela Thomas Wade - Milk Cow Blues,true_novocals,0.0008247465011663735
+new_songs,Angela Thomas Wade - Milk Cow Blues,htdemucs_novocals,0.04381363466382027
+new_songs,Atlantis Bound - It Was My Fault For Waiting,true_vocals,5.380023139878176e-06
+new_songs,Atlantis Bound - It Was My Fault For Waiting,htdemucs_vocals,1.1982740034000017e-05
+new_songs,Atlantis Bound - It Was My Fault For Waiting,true_novocals,1.049245383910602e-05
+new_songs,Atlantis Bound - It Was My Fault For Waiting,htdemucs_novocals,2.546640462242067e-05
+new_songs,Auctioneer - Our Future Faces,true_vocals,0.0002152792294509709
+new_songs,Auctioneer - Our Future Faces,htdemucs_vocals,0.0038769261445850134
+new_songs,Auctioneer - Our Future Faces,true_novocals,3.535625000949949e-05
+new_songs,Auctioneer - Our Future Faces,htdemucs_novocals,0.9521309733390808
+new_songs,AvaLuna - Waterduct,true_vocals,5.529162081074901e-06
+new_songs,AvaLuna - Waterduct,htdemucs_vocals,1.0451546586409677e-05
+new_songs,AvaLuna - Waterduct,true_novocals,1.6636309737805277e-05
+new_songs,AvaLuna - Waterduct,htdemucs_novocals,6.579465116374195e-05
+new_songs,BigTroubles - Phantom,true_vocals,3.890257175953593e-06
+new_songs,BigTroubles - Phantom,htdemucs_vocals,6.265356660151156e-06
+new_songs,BigTroubles - Phantom,true_novocals,9.405385753780138e-06
+new_songs,BigTroubles - Phantom,htdemucs_novocals,0.0006035310216248035
+new_songs,Bill Chudziak - Children Of No-one,true_vocals,4.975709998689126e-06
+new_songs,Bill Chudziak - Children Of No-one,htdemucs_vocals,1.709747994027566e-05
+new_songs,Bill Chudziak - Children Of No-one,true_novocals,1.2411496754793916e-05
+new_songs,Bill Chudziak - Children Of No-one,htdemucs_novocals,0.00012805909500457346
+new_songs,Black Bloc - If You Want Success,true_vocals,5.014734597352799e-06
+new_songs,Black Bloc - If You Want Success,htdemucs_vocals,0.0382860004901886
+new_songs,Black Bloc - If You Want Success,true_novocals,0.0001514775212854147
+new_songs,Black Bloc - If You Want Success,htdemucs_novocals,0.0019839033484458923
+new_songs,Celestial Shore - Die For Us,true_vocals,9.479151231062133e-06
+new_songs,Celestial Shore - Die For Us,htdemucs_vocals,1.049245383910602e-05
+new_songs,Celestial Shore - Die For Us,true_novocals,1.9073577277595177e-05
+new_songs,Celestial Shore - Die For Us,htdemucs_novocals,0.0001937345223268494
+new_songs,Chris Durban - Celebrate,true_vocals,0.0005243984051048756
+new_songs,Chris Durban - Celebrate,htdemucs_vocals,0.9470391869544983
+new_songs,Chris Durban - Celebrate,true_novocals,3.778374957619235e-05
+new_songs,Chris Durban - Celebrate,htdemucs_novocals,0.0038844768423587084
+new_songs,Clara Berry And Wooldog - Air Traffic,true_vocals,1.7709238818497397e-05
+new_songs,Clara Berry And Wooldog - Air Traffic,htdemucs_vocals,0.0004173157794866711
+new_songs,Clara Berry And Wooldog - Air Traffic,true_novocals,5.62776840524748e-05
+new_songs,Clara Berry And Wooldog - Air Traffic,htdemucs_novocals,0.0005193048273213208
+new_songs,Clara Berry And Wooldog - Stella,true_vocals,0.0002387526328675449
+new_songs,Clara Berry And Wooldog - Stella,htdemucs_vocals,0.032744042575359344
+new_songs,Clara Berry And Wooldog - Stella,true_novocals,0.0006499983137473464
+new_songs,Clara Berry And Wooldog - Stella,htdemucs_novocals,0.003854363691061735
+new_songs,Clara Berry And Wooldog - Waltz For My Victims,true_vocals,0.000341295002726838
+new_songs,Clara Berry And Wooldog - Waltz For My Victims,htdemucs_vocals,0.8958876132965088
+new_songs,Clara Berry And Wooldog - Waltz For My Victims,true_novocals,0.000628784007858485
+new_songs,Clara Berry And Wooldog - Waltz For My Victims,htdemucs_novocals,0.014728613197803497
+new_songs,Cnoc An Tursa - Bannockburn,true_vocals,0.029367854818701744
+new_songs,Cnoc An Tursa - Bannockburn,htdemucs_vocals,0.9999352693557739
+new_songs,Cnoc An Tursa - Bannockburn,true_novocals,2.291734199388884e-05
+new_songs,Cnoc An Tursa - Bannockburn,htdemucs_novocals,0.0006361912237480283
+new_songs,Creepoid - OldTree,true_vocals,3.951520284317667e-06
+new_songs,Creepoid - OldTree,htdemucs_vocals,0.0002195242850575596
+new_songs,Creepoid - OldTree,true_novocals,2.291734199388884e-05
+new_songs,Creepoid - OldTree,htdemucs_novocals,0.0024630071129649878
+new_songs,Dark Ride - Burning Bridges,true_vocals,3.890257175953593e-06
+new_songs,Dark Ride - Burning Bridges,htdemucs_vocals,1.0533520253375173e-05
+new_songs,Dark Ride - Burning Bridges,true_novocals,9.080476047529373e-06
+new_songs,Dark Ride - Burning Bridges,htdemucs_novocals,0.0007931760046631098
+new_songs,Dreamers Of The Ghetto - Heavy Love,true_vocals,4.298194107832387e-05
+new_songs,Dreamers Of The Ghetto - Heavy Love,htdemucs_vocals,0.20497773587703705
+new_songs,Dreamers Of The Ghetto - Heavy Love,true_novocals,0.0011051807086914778
+new_songs,Dreamers Of The Ghetto - Heavy Love,htdemucs_novocals,0.9994162321090698
+new_songs,Drumtracks - Ghost Bitch,true_vocals,0.00036614699638448656
+new_songs,Drumtracks - Ghost Bitch,htdemucs_vocals,0.9997527003288269
+new_songs,Drumtracks - Ghost Bitch,true_novocals,7.211375304905232e-06
+new_songs,Drumtracks - Ghost Bitch,htdemucs_novocals,1.2219074960739817e-05
+new_songs,Faces On Film - Waiting For Ga,true_vocals,1.1982740034000017e-05
+new_songs,Faces On Film - Waiting For Ga,htdemucs_vocals,3.577300230972469e-05
+new_songs,Faces On Film - Waiting For Ga,true_novocals,0.01897803694009781
+new_songs,Faces On Film - Waiting For Ga,htdemucs_novocals,0.9998537302017212
+new_songs,Fergessen - Back From The Start,true_vocals,4.356879799161106e-06
+new_songs,Fergessen - Back From The Start,htdemucs_vocals,3.426849070820026e-05
+new_songs,Fergessen - Back From The Start,true_novocals,0.000975445203948766
+new_songs,Fergessen - Back From The Start,htdemucs_novocals,0.05194156616926193
+new_songs,Fergessen - Nos Palpitants,true_vocals,1.948522140082787e-06
+new_songs,Fergessen - Nos Palpitants,htdemucs_vocals,8.171549779945053e-06
+new_songs,Fergessen - Nos Palpitants,true_novocals,1.8999218809767626e-05
+new_songs,Fergessen - Nos Palpitants,htdemucs_novocals,0.0004288792551960796
+new_songs,Fergessen - The Wind,true_vocals,2.106854026351357e-06
+new_songs,Fergessen - The Wind,htdemucs_vocals,4.975709998689126e-06
+new_songs,Fergessen - The Wind,true_novocals,0.00013160856906324625
+new_songs,Fergessen - The Wind,htdemucs_novocals,0.002406089100986719
+new_songs,Flags - 54,true_vocals,3.7412251003843267e-06
+new_songs,Flags - 54,htdemucs_vocals,7.382386229437543e-06
+new_songs,Flags - 54,true_novocals,1.703082125459332e-05
+new_songs,Flags - 54,htdemucs_novocals,3.467241913313046e-05
+new_songs,Giselle - Moss,true_vocals,4.611274562194012e-05
+new_songs,Giselle - Moss,htdemucs_vocals,4.637873644242063e-06
+new_songs,Giselle - Moss,true_novocals,6.52826638543047e-05
+new_songs,Giselle - Moss,htdemucs_novocals,1.922317096614279e-05
+new_songs,Grants - PunchDrunk,true_vocals,5.616233011096483e-06
+new_songs,Grants - PunchDrunk,htdemucs_vocals,1.2411496754793916e-05
+new_songs,Grants - PunchDrunk,true_novocals,1.0090498108183965e-05
+new_songs,Grants - PunchDrunk,htdemucs_novocals,3.76364441763144e-05
+new_songs,Helado Negro - Mitad Del Mundo,true_vocals,4.7850949158601e-06
+new_songs,Helado Negro - Mitad Del Mundo,htdemucs_vocals,5.144220995134674e-05
+new_songs,Helado Negro - Mitad Del Mundo,true_novocals,1.7778551409719512e-05
+new_songs,Helado Negro - Mitad Del Mundo,htdemucs_novocals,0.0009491592063568532
+new_songs,Hezekiah Jones - Borrowed Heart,true_vocals,7.498641025449615e-06
+new_songs,Hezekiah Jones - Borrowed Heart,htdemucs_vocals,0.0010464256629347801
+new_songs,Hezekiah Jones - Borrowed Heart,true_novocals,0.001418634899891913
+new_songs,Hezekiah Jones - Borrowed Heart,htdemucs_novocals,0.5149186849594116
+new_songs,Hollow Ground - Left Blind,true_vocals,1.5029678252176382e-05
+new_songs,Hollow Ground - Left Blind,htdemucs_vocals,0.0017040417296811938
+new_songs,Hollow Ground - Left Blind,true_novocals,1.2956418686371762e-05
+new_songs,Hollow Ground - Left Blind,htdemucs_novocals,0.0022562395315617323
+new_songs,Hop Along - Sister Cities,true_vocals,9.187511750496924e-06
+new_songs,Hop Along - Sister Cities,htdemucs_vocals,0.0006011795485392213
+new_songs,Hop Along - Sister Cities,true_novocals,0.0005122569273225963
+new_songs,Hop Along - Sister Cities,htdemucs_novocals,0.6249947547912598
+new_songs,Invisible Familiars - Disturbing Wildlife,true_vocals,0.0002482611162122339
+new_songs,Invisible Familiars - Disturbing Wildlife,htdemucs_vocals,0.0002715921145863831
+new_songs,Invisible Familiars - Disturbing Wildlife,true_novocals,0.00010513541928958148
+new_songs,Invisible Familiars - Disturbing Wildlife,htdemucs_novocals,0.0040780627168715
+new_songs,James May - All Souls Moon,true_vocals,5.275964667816879e-06
+new_songs,James May - All Souls Moon,htdemucs_vocals,0.001573112211190164
+new_songs,James May - All Souls Moon,true_novocals,0.00015506913769058883
+new_songs,James May - All Souls Moon,htdemucs_novocals,0.000558200292289257
+new_songs,James May - Dont Let Go,true_vocals,3.3405392514396226e-06
+new_songs,James May - Dont Let Go,htdemucs_vocals,1.7778551409719512e-05
+new_songs,James May - Dont Let Go,true_novocals,0.016230614855885506
+new_songs,James May - Dont Let Go,htdemucs_novocals,0.9844114184379578
+new_songs,James May - If You Say,true_vocals,6.04891829425469e-06
+new_songs,James May - If You Say,htdemucs_vocals,0.00010847240628208965
+new_songs,James May - If You Say,true_novocals,1.6124473404488526e-05
+new_songs,James May - If You Say,htdemucs_novocals,5.990705903968774e-05
+new_songs,James May - On The Line,true_vocals,3.555984449121752e-06
+new_songs,James May - On The Line,htdemucs_vocals,6.00184603172238e-06
+new_songs,James May - On The Line,true_novocals,0.004256348591297865
+new_songs,James May - On The Line,htdemucs_novocals,0.0043063051998615265
+new_songs,Jay Menon - Through My Eyes,true_vocals,7.411280421365518e-06
+new_songs,Jay Menon - Through My Eyes,htdemucs_vocals,0.0003366621967870742
+new_songs,Jay Menon - Through My Eyes,true_novocals,9.49828972807154e-05
+new_songs,Jay Menon - Through My Eyes,htdemucs_novocals,0.0032224843744188547
+new_songs,Johnny Lokke - Promises _ Lies,true_vocals,2.9944412744953297e-06
+new_songs,Johnny Lokke - Promises _ Lies,htdemucs_vocals,8.888084266800433e-05
+new_songs,Johnny Lokke - Promises _ Lies,true_novocals,0.0009271923918277025
+new_songs,Johnny Lokke - Promises _ Lies,htdemucs_novocals,0.007403014227747917
+new_songs,Johnny Lokke - Whisper To A Scream,true_vocals,3.1627594125893665e-06
+new_songs,Johnny Lokke - Whisper To A Scream,htdemucs_vocals,0.00041813126881606877
+new_songs,Johnny Lokke - Whisper To A Scream,true_novocals,5.32827980350703e-05
+new_songs,Johnny Lokke - Whisper To A Scream,htdemucs_novocals,0.00040369259659200907
+new_songs,Jokers_ Jacks _ Kings - Sea Of Leaves,true_vocals,3.905483481503325e-06
+new_songs,Jokers_ Jacks _ Kings - Sea Of Leaves,htdemucs_vocals,0.0007055271416902542
+new_songs,Jokers_ Jacks _ Kings - Sea Of Leaves,true_novocals,9.934061381500214e-06
+new_songs,Jokers_ Jacks _ Kings - Sea Of Leaves,htdemucs_novocals,0.00032694527180865407
+new_songs,Leaf - Come Around,true_vocals,2.6425859687151387e-06
+new_songs,Leaf - Come Around,htdemucs_vocals,3.0774497190577677e-06
+new_songs,Leaf - Come Around,true_novocals,7.484622619813308e-05
+new_songs,Leaf - Come Around,htdemucs_novocals,0.0027522563468664885
+new_songs,Leaf - Summerghost,true_vocals,1.0011974154622294e-05
+new_songs,Leaf - Summerghost,htdemucs_vocals,2.0067151126568206e-05
+new_songs,Leaf - Summerghost,true_novocals,1.723157038213685e-05
+new_songs,Leaf - Summerghost,htdemucs_novocals,0.9896118640899658
+new_songs,Leaf - Wicked,true_vocals,2.2562051526620053e-05
+new_songs,Leaf - Wicked,htdemucs_vocals,0.0005223550251685083
+new_songs,Leaf - Wicked,true_novocals,0.007846239022910595
+new_songs,Leaf - Wicked,htdemucs_novocals,0.018599966540932655
+new_songs,Lushlife - Toynbee Suite,true_vocals,7.951138286443893e-06
+new_songs,Lushlife - Toynbee Suite,htdemucs_vocals,4.7949586587492377e-05
+new_songs,Lushlife - Toynbee Suite,true_novocals,1.0169638699153438e-05
+new_songs,Lushlife - Toynbee Suite,htdemucs_novocals,1.3684695659321733e-05
+new_songs,Meaxic - Take A Step,true_vocals,2.2252811504586134e-06
+new_songs,Meaxic - Take A Step,htdemucs_vocals,4.231559796608053e-05
+new_songs,Meaxic - Take A Step,true_novocals,8.58106795931235e-05
+new_songs,Meaxic - Take A Step,htdemucs_novocals,0.021822825074195862
+new_songs,Meaxic - You Listen,true_vocals,4.157364855927881e-06
+new_songs,Meaxic - You Listen,htdemucs_vocals,9.22347044252092e-06
+new_songs,Meaxic - You Listen,true_novocals,3.890257175953593e-06
+new_songs,Meaxic - You Listen,htdemucs_novocals,1.0289513738825917e-05
+new_songs,Night Panther - Fire,true_vocals,7.498641025449615e-06
+new_songs,Night Panther - Fire,htdemucs_vocals,9.04507305676816e-06
+new_songs,Night Panther - Fire,true_novocals,0.004709206055849791
+new_songs,Night Panther - Fire,htdemucs_novocals,0.999975323677063
+new_songs,North To Alaska - All The Same,true_vocals,4.710908797278535e-06
+new_songs,North To Alaska - All The Same,htdemucs_vocals,3.0959101422922686e-05
+new_songs,North To Alaska - All The Same,true_novocals,3.944258423871361e-05
+new_songs,North To Alaska - All The Same,htdemucs_novocals,0.0003340431721881032
+new_songs,Patrick Talbot - A Reason To Leave,true_vocals,3.920769358956022e-06
+new_songs,Patrick Talbot - A Reason To Leave,htdemucs_vocals,3.308471059426665e-05
+new_songs,Patrick Talbot - A Reason To Leave,true_novocals,0.0007350447704084218
+new_songs,Patrick Talbot - A Reason To Leave,htdemucs_novocals,0.00586533872410655
+new_songs,Patrick Talbot - Set Me Free,true_vocals,3.5838745588989696e-06
+new_songs,Patrick Talbot - Set Me Free,htdemucs_vocals,5.771920314145973e-06
+new_songs,Patrick Talbot - Set Me Free,true_novocals,4.248120603733696e-05
+new_songs,Patrick Talbot - Set Me Free,htdemucs_novocals,0.00017709062376525253
+new_songs,Phre The Eon - Everybody_s Falling Apart,true_vocals,8.365331268578302e-06
+new_songs,Phre The Eon - Everybody_s Falling Apart,htdemucs_vocals,0.35667070746421814
+new_songs,Phre The Eon - Everybody_s Falling Apart,true_novocals,1.8058517525787465e-05
+new_songs,Phre The Eon - Everybody_s Falling Apart,htdemucs_novocals,0.000210293335840106
+new_songs,Port St Willow - Stay Even,true_vocals,1.0011974154622294e-05
+new_songs,Port St Willow - Stay Even,htdemucs_vocals,0.03010033816099167
+new_songs,Port St Willow - Stay Even,true_novocals,0.0008847706485539675
+new_songs,Port St Willow - Stay Even,htdemucs_novocals,0.8024781346321106
+new_songs,Remember December - C U Next Time,true_vocals,4.86044837089139e-06
+new_songs,Remember December - C U Next Time,htdemucs_vocals,0.0010202174307778478
+new_songs,Remember December - C U Next Time,true_novocals,0.00016250986664090306
+new_songs,Remember December - C U Next Time,htdemucs_novocals,0.004727550316601992
+new_songs,Secret Mountains - High Horse,true_vocals,0.00038296362617984414
+new_songs,Secret Mountains - High Horse,htdemucs_vocals,2.086652057187166e-05
+new_songs,Secret Mountains - High Horse,true_novocals,9.915272676153108e-05
+new_songs,Secret Mountains - High Horse,htdemucs_novocals,0.02956334501504898
+new_songs,Skelpolu - Human Mistakes,true_vocals,3.0297385364974616e-06
+new_songs,Skelpolu - Human Mistakes,htdemucs_vocals,6.240931270440342e-06
+new_songs,Skelpolu - Human Mistakes,true_novocals,0.003854363691061735
+new_songs,Skelpolu - Human Mistakes,htdemucs_novocals,0.012264913879334927
+new_songs,Skelpolu - Together Alone,true_vocals,6.4139344431168865e-06
+new_songs,Skelpolu - Together Alone,htdemucs_vocals,2.2562051526620053e-05
+new_songs,Skelpolu - Together Alone,true_novocals,0.0001482583029428497
+new_songs,Skelpolu - Together Alone,htdemucs_novocals,0.0005013742484152317
+new_songs,Snowmine - Curfews,true_vocals,6.32742521702312e-05
+new_songs,Snowmine - Curfews,htdemucs_vocals,0.0001774367701727897
+new_songs,Snowmine - Curfews,true_novocals,0.00041813126881606877
+new_songs,Snowmine - Curfews,htdemucs_novocals,0.006241259630769491
+new_songs,Spike Mullings - Mike_s Sulking,true_vocals,3.419757376832422e-06
+new_songs,Spike Mullings - Mike_s Sulking,htdemucs_vocals,2.818866414600052e-05
+new_songs,Spike Mullings - Mike_s Sulking,true_novocals,0.00042554308311082423
+new_songs,Spike Mullings - Mike_s Sulking,htdemucs_novocals,0.9888849258422852
+new_songs,St Vitus - Word Gets Around,true_vocals,3.8001403481757734e-06
+new_songs,St Vitus - Word Gets Around,htdemucs_vocals,8.835546395857818e-06
+new_songs,St Vitus - Word Gets Around,true_novocals,7.254361116793007e-05
+new_songs,St Vitus - Word Gets Around,htdemucs_novocals,0.0005336928879842162
+new_songs,Steven Clark - Bounty,true_vocals,4.272610567568336e-06
+new_songs,Steven Clark - Bounty,htdemucs_vocals,5.09370465806569e-06
+new_songs,Steven Clark - Bounty,true_novocals,0.00028406718047335744
+new_songs,Steven Clark - Bounty,htdemucs_novocals,0.018815092742443085
+new_songs,Strand Of Oaks - Spacestation,true_vocals,7.127360277081607e-06
+new_songs,Strand Of Oaks - Spacestation,htdemucs_vocals,1.1125607670692261e-05
+new_songs,Strand Of Oaks - Spacestation,true_novocals,9.934061381500214e-06
+new_songs,Strand Of Oaks - Spacestation,htdemucs_novocals,5.671904364135116e-05
+new_songs,Sweet Lights - You Let Me Down,true_vocals,8.630873708170839e-06
+new_songs,Sweet Lights - You Let Me Down,htdemucs_vocals,1.7709238818497397e-05
+new_songs,Sweet Lights - You Let Me Down,true_novocals,0.00011843643733300269
+new_songs,Sweet Lights - You Let Me Down,htdemucs_novocals,0.006400730926543474
+new_songs,Swinging Steaks - Lost My Way,true_vocals,2.4824801130307605e-06
+new_songs,Swinging Steaks - Lost My Way,htdemucs_vocals,3.2631560316076502e-06
+new_songs,Swinging Steaks - Lost My Way,true_novocals,9.405385753780138e-06
+new_songs,Swinging Steaks - Lost My Way,htdemucs_novocals,3.467241913313046e-05
+new_songs,The Districts - Vermont,true_vocals,1.6636309737805277e-05
+new_songs,The Districts - Vermont,htdemucs_vocals,4.037790131405927e-05
+new_songs,The Districts - Vermont,true_novocals,1.390019588143332e-05
+new_songs,The Districts - Vermont,htdemucs_novocals,0.0014021304668858647
+new_songs,The Long Wait - Back Home To Blue,true_vocals,3.8229114579735324e-05
+new_songs,The Long Wait - Back Home To Blue,htdemucs_vocals,0.9998488426208496
+new_songs,The Long Wait - Back Home To Blue,true_novocals,4.417339005158283e-05
+new_songs,The Long Wait - Back Home To Blue,htdemucs_novocals,0.002709702355787158
+new_songs,The Scarlet Brand - Les Fleurs Du Mal,true_vocals,4.189971150481142e-06
+new_songs,The Scarlet Brand - Les Fleurs Du Mal,htdemucs_vocals,7.858505341573618e-06
+new_songs,The Scarlet Brand - Les Fleurs Du Mal,true_novocals,9.590888112143148e-06
+new_songs,The Scarlet Brand - Les Fleurs Du Mal,htdemucs_novocals,3.647853736765683e-05
+new_songs,The So So Glos - Emergency,true_vocals,2.9250750230858102e-06
+new_songs,The So So Glos - Emergency,htdemucs_vocals,1.820015131670516e-05
+new_songs,The So So Glos - Emergency,true_novocals,1.4624282812292222e-05
+new_songs,The So So Glos - Emergency,htdemucs_novocals,0.00418249424546957
+new_songs,The Wrong_Uns - Rothko,true_vocals,5.2144978326396085e-06
+new_songs,The Wrong_Uns - Rothko,htdemucs_vocals,3.76364441763144e-05
+new_songs,The Wrong_Uns - Rothko,true_novocals,5.6058292102534324e-05
+new_songs,The Wrong_Uns - Rothko,htdemucs_novocals,0.0006474658148363233
+new_songs,Tim Taler - Stalker,true_vocals,5.255395535641583e-06
+new_songs,Tim Taler - Stalker,htdemucs_vocals,2.3007034542388283e-05
+new_songs,Tim Taler - Stalker,true_novocals,9.187511750496924e-06
+new_songs,Tim Taler - Stalker,htdemucs_novocals,3.0598428566008806e-05
+new_songs,Titanium - Haunted Age,true_vocals,6.314496204140596e-06
+new_songs,Titanium - Haunted Age,htdemucs_vocals,0.0009022055310197175
+new_songs,Titanium - Haunted Age,true_novocals,9.405385753780138e-06
+new_songs,Titanium - Haunted Age,htdemucs_novocals,5.671904364135116e-05
+new_songs,Traffic Experiment - Once More _With Feeling_,true_vocals,3.3667395200609462e-06
+new_songs,Traffic Experiment - Once More _With Feeling_,htdemucs_vocals,7.766951966914348e-06
+new_songs,Traffic Experiment - Once More _With Feeling_,true_novocals,9.116015462495852e-06
+new_songs,Traffic Experiment - Once More _With Feeling_,htdemucs_novocals,0.0006023541791364551
+new_songs,Traffic Experiment - Sirens,true_vocals,3.514556510708644e-06
+new_songs,Traffic Experiment - Sirens,htdemucs_vocals,4.40823714598082e-06
+new_songs,Traffic Experiment - Sirens,true_novocals,3.0479141059913673e-05
+new_songs,Traffic Experiment - Sirens,htdemucs_novocals,0.32394126057624817
+new_songs,Triviul - Angelsaint,true_vocals,2.1568168904195772e-06
+new_songs,Triviul - Angelsaint,htdemucs_vocals,2.378070348640904e-06
+new_songs,Triviul - Angelsaint,true_novocals,5.851939567946829e-05
+new_songs,Triviul - Angelsaint,htdemucs_novocals,0.9824568033218384
+new_songs,Triviul - Dorothy,true_vocals,3.065451664951979e-06
+new_songs,Triviul - Dorothy,htdemucs_vocals,4.322974746173713e-06
+new_songs,Triviul - Dorothy,true_novocals,1.7640200894675218e-05
+new_songs,Triviul - Dorothy,htdemucs_novocals,0.00049553596181795
+new_songs,Voelund - Comfort Lives In Belief,true_vocals,2.9711382012465037e-06
+new_songs,Voelund - Comfort Lives In Belief,htdemucs_vocals,0.0005826939013786614
+new_songs,Voelund - Comfort Lives In Belief,true_novocals,0.000118667958304286
+new_songs,Voelund - Comfort Lives In Belief,htdemucs_novocals,0.006289901677519083
+new_songs,Wall Of Death - Femme,true_vocals,1.1568796253413893e-05
+new_songs,Wall Of Death - Femme,htdemucs_vocals,4.7206227463902906e-05
+new_songs,Wall Of Death - Femme,true_novocals,2.2562051526620053e-05
+new_songs,Wall Of Death - Femme,htdemucs_novocals,0.0034162786323577166
+new_songs,Young Griffo - Blood To Bone,true_vocals,6.477467104559764e-05
+new_songs,Young Griffo - Blood To Bone,htdemucs_vocals,0.033494532108306885
+new_songs,Young Griffo - Blood To Bone,true_novocals,6.240931270440342e-06
+new_songs,Young Griffo - Blood To Bone,htdemucs_novocals,1.6571451851632446e-05
+new_songs,Young Griffo - Facade,true_vocals,6.6175330175610725e-06
+new_songs,Young Griffo - Facade,htdemucs_vocals,0.7138307690620422
+new_songs,Young Griffo - Facade,true_novocals,1.9679026081576012e-05
+new_songs,Young Griffo - Facade,htdemucs_novocals,4.053592783748172e-05
+new_songs,Young Griffo - Pennies,true_vocals,0.00012906335177831352
+new_songs,Young Griffo - Pennies,htdemucs_vocals,0.9987131357192993
+new_songs,Young Griffo - Pennies,true_novocals,8.171549779945053e-06
+new_songs,Young Griffo - Pennies,htdemucs_novocals,2.4779508748906665e-05
+longer,AM Contra - Heart Peripheral,true_vocals,4.157364855927881e-06
+longer,AM Contra - Heart Peripheral,htdemucs_vocals,0.014050093479454517
+longer,AM Contra - Heart Peripheral,true_novocals,0.00011820537474704906
+longer,AM Contra - Heart Peripheral,htdemucs_novocals,0.016898682340979576
+longer,Al James - Schoolboy Facination,true_vocals,7.440286935889162e-06
+longer,Al James - Schoolboy Facination,htdemucs_vocals,0.01681775227189064
+longer,Al James - Schoolboy Facination,true_novocals,7.646537596883718e-06
+longer,Al James - Schoolboy Facination,htdemucs_novocals,5.0054717576131225e-05
+longer,Angels In Amplifiers - I_m Alright,true_vocals,5.771920314145973e-06
+longer,Angels In Amplifiers - I_m Alright,htdemucs_vocals,0.0006576552405022085
+longer,Angels In Amplifiers - I_m Alright,true_novocals,0.004390866030007601
+longer,Angels In Amplifiers - I_m Alright,htdemucs_novocals,0.014337031170725822
+longer,Arise - Run Run Run,true_vocals,3.85998419005773e-06
+longer,Arise - Run Run Run,htdemucs_vocals,7.440286935889162e-06
+longer,Arise - Run Run Run,true_novocals,0.00029769583488814533
+longer,Arise - Run Run Run,htdemucs_novocals,0.007770581636577845
+longer,BKS - Bulldozer,true_vocals,2.902311962316162e-06
+longer,BKS - Bulldozer,htdemucs_vocals,5.2144978326396085e-06
+longer,BKS - Bulldozer,true_novocals,0.00010190105967922136
+longer,BKS - Bulldozer,htdemucs_novocals,0.0025960314087569714
+longer,BKS - Too Much,true_vocals,3.7266393064783188e-06
+longer,BKS - Too Much,htdemucs_vocals,0.0002596647827886045
+longer,BKS - Too Much,true_novocals,4.647439709515311e-05
+longer,BKS - Too Much,htdemucs_novocals,0.00015659067139495164
+longer,Ben Carrigan - We_ll Talk About It All Tonight,true_vocals,5.073846295999829e-06
+longer,Ben Carrigan - We_ll Talk About It All Tonight,htdemucs_vocals,0.0001960177323780954
+longer,Ben Carrigan - We_ll Talk About It All Tonight,true_novocals,8.013500519155059e-06
+longer,Ben Carrigan - We_ll Talk About It All Tonight,htdemucs_novocals,1.2411496754793916e-05
+longer,Bobby Nobody - Stitch Up,true_vocals,6.5917347455979325e-06
+longer,Bobby Nobody - Stitch Up,htdemucs_vocals,4.832564445678145e-05
+longer,Bobby Nobody - Stitch Up,true_novocals,4.9086618673754856e-05
+longer,Bobby Nobody - Stitch Up,htdemucs_novocals,0.0006300125969573855
+longer,Buitraker - Revo X,true_vocals,3.2125656161952065e-06
+longer,Buitraker - Revo X,htdemucs_vocals,1.0783312973217107e-05
+longer,Buitraker - Revo X,true_novocals,3.6764635297004133e-05
+longer,Buitraker - Revo X,htdemucs_novocals,0.0007702931761741638
+longer,Carlos Gonzalez - A Place For Us,true_vocals,3.065451664951979e-06
+longer,Carlos Gonzalez - A Place For Us,htdemucs_vocals,1.4912718143023085e-05
+longer,Carlos Gonzalez - A Place For Us,true_novocals,4.7762652684468776e-05
+longer,Carlos Gonzalez - A Place For Us,htdemucs_novocals,0.010580706410109997
+longer,Cristina Vane - So Easy,true_vocals,5.09370465806569e-06
+longer,Cristina Vane - So Easy,htdemucs_vocals,0.0001523675600765273
+longer,Cristina Vane - So Easy,true_novocals,0.00033079797867685556
+longer,Cristina Vane - So Easy,htdemucs_novocals,0.005070175044238567
+longer,Detsky Sad - Walkie Talkie,true_vocals,1.3846004549122881e-05
+longer,Detsky Sad - Walkie Talkie,htdemucs_vocals,0.000992726068943739
+longer,Detsky Sad - Walkie Talkie,true_novocals,5.234906893747393e-06
+longer,Detsky Sad - Walkie Talkie,htdemucs_novocals,5.572527243202785e-06
+longer,Enda Reilly - Cur An Long Ag Seol,true_vocals,3.626120133048971e-06
+longer,Enda Reilly - Cur An Long Ag Seol,htdemucs_vocals,8.497065209667198e-06
+longer,Enda Reilly - Cur An Long Ag Seol,true_novocals,0.0003366621967870742
+longer,Enda Reilly - Cur An Long Ag Seol,htdemucs_novocals,0.021760372444987297
+longer,Forkupines - Semantics,true_vocals,5.529162081074901e-06
+longer,Forkupines - Semantics,htdemucs_vocals,0.0002030301548074931
+longer,Forkupines - Semantics,true_novocals,3.959695459343493e-05
+longer,Forkupines - Semantics,htdemucs_novocals,0.00037046143552288413
+longer,Georgia Wonder - Siren,true_vocals,1.2411496754793916e-05
+longer,Georgia Wonder - Siren,htdemucs_vocals,8.922867709770799e-05
+longer,Georgia Wonder - Siren,true_novocals,5.3700681746704504e-05
+longer,Georgia Wonder - Siren,htdemucs_novocals,0.007831050083041191
+longer,Girls Under Glass - We Feel Alright,true_vocals,5.572527243202785e-06
+longer,Girls Under Glass - We Feel Alright,htdemucs_vocals,7.557453500339761e-06
+longer,Girls Under Glass - We Feel Alright,true_novocals,9.187511750496924e-06
+longer,Girls Under Glass - We Feel Alright,htdemucs_novocals,2.1361343897297047e-05
+longer,Hollow Ground - Ill Fate,true_vocals,0.00011147904297104105
+longer,Hollow Ground - Ill Fate,htdemucs_vocals,0.5296131372451782
+longer,Hollow Ground - Ill Fate,true_novocals,2.086652057187166e-05
+longer,Hollow Ground - Ill Fate,htdemucs_novocals,0.00128681561909616
+longer,James Elder _ Mark M Thompson - The English Actor,true_vocals,6.364021828630939e-06
+longer,James Elder _ Mark M Thompson - The English Actor,htdemucs_vocals,0.005332885775715113
+longer,James Elder _ Mark M Thompson - The English Actor,true_novocals,0.00015088704822119325
+longer,James Elder _ Mark M Thompson - The English Actor,htdemucs_novocals,0.009020279161632061
+longer,Juliet_s Rescue - Heartbeats,true_vocals,1.5628384062438272e-05
+longer,Juliet_s Rescue - Heartbeats,htdemucs_vocals,0.008942052721977234
+longer,Juliet_s Rescue - Heartbeats,true_novocals,0.00019755482207983732
+longer,Juliet_s Rescue - Heartbeats,htdemucs_novocals,0.001364361960440874
+longer,Little Chicago_s Finest - My Own,true_vocals,4.477656148083042e-06
+longer,Little Chicago_s Finest - My Own,htdemucs_vocals,7.382386229437543e-06
+longer,Little Chicago_s Finest - My Own,true_novocals,3.647853736765683e-05
+longer,Little Chicago_s Finest - My Own,htdemucs_novocals,0.0030101987067610025
+longer,Louis Cressy Band - Good Time,true_vocals,5.338155460776761e-06
+longer,Louis Cressy Band - Good Time,htdemucs_vocals,0.00010431732516735792
+longer,Louis Cressy Band - Good Time,true_novocals,0.0012448433553799987
+longer,Louis Cressy Band - Good Time,htdemucs_novocals,0.008544329553842545
+longer,Lyndsey Ollard - Catching Up,true_vocals,6.854318144178251e-06
+longer,Lyndsey Ollard - Catching Up,htdemucs_vocals,1.3792024219583254e-05
+longer,Lyndsey Ollard - Catching Up,true_novocals,1.6187581422855146e-05
+longer,Lyndsey Ollard - Catching Up,htdemucs_novocals,3.3344182156724855e-05
+longer,M_E_R_C_ Music - Knockout,true_vocals,6.464239049819298e-06
+longer,M_E_R_C_ Music - Knockout,htdemucs_vocals,2.0224537365720607e-05
+longer,M_E_R_C_ Music - Knockout,true_novocals,2.1444948288262822e-05
+longer,M_E_R_C_ Music - Knockout,htdemucs_novocals,0.0004468276456464082
+longer,Moosmusic - Big Dummy Shake,true_vocals,5.401080215960974e-06
+longer,Moosmusic - Big Dummy Shake,htdemucs_vocals,0.000509265752043575
+longer,Moosmusic - Big Dummy Shake,true_novocals,0.0029235430993139744
+longer,Moosmusic - Big Dummy Shake,htdemucs_novocals,0.043895527720451355
+longer,Motor Tapes - Shore,true_vocals,4.322974746173713e-06
+longer,Motor Tapes - Shore,htdemucs_vocals,2.9426257242448628e-05
+longer,Motor Tapes - Shore,true_novocals,0.0008986913016997278
+longer,Motor Tapes - Shore,htdemucs_novocals,0.2439124882221222
+longer,Mu - Too Bright,true_vocals,2.453558408888057e-06
+longer,Mu - Too Bright,htdemucs_vocals,3.3016208362823818e-06
+longer,Mu - Too Bright,true_novocals,2.874461824831087e-05
+longer,Mu - Too Bright,htdemucs_novocals,4.611274562194012e-05
+longer,Nerve 9 - Pray For The Rain,true_vocals,3.2631560316076502e-06
+longer,Nerve 9 - Pray For The Rain,htdemucs_vocals,5.401080215960974e-06
+longer,Nerve 9 - Pray For The Rain,true_novocals,0.002521268557757139
+longer,Nerve 9 - Pray For The Rain,htdemucs_novocals,0.0026316740550100803
+longer,PR - Happy Daze,true_vocals,1.1568796253413893e-05
+longer,PR - Happy Daze,htdemucs_vocals,0.00038672040682286024
+longer,PR - Happy Daze,true_novocals,2.4973849576781504e-05
+longer,PR - Happy Daze,htdemucs_novocals,3.400181594770402e-05
+longer,Punkdisco - Oral Hygiene,true_vocals,1.0090498108183965e-05
+longer,Punkdisco - Oral Hygiene,htdemucs_vocals,2.546640462242067e-05
+longer,Punkdisco - Oral Hygiene,true_novocals,0.0007748163770884275
+longer,Punkdisco - Oral Hygiene,htdemucs_novocals,0.0138086574152112
+longer,Raft Monk - Tiring,true_vocals,3.225139153073542e-06
+longer,Raft Monk - Tiring,htdemucs_vocals,0.00039666122756898403
+longer,Raft Monk - Tiring,true_novocals,0.0012472739908844233
+longer,Raft Monk - Tiring,htdemucs_novocals,0.23048648238182068
+longer,Sambasevam Shanmugam - Kaathaadi,true_vocals,3.1259123716154136e-06
+longer,Sambasevam Shanmugam - Kaathaadi,htdemucs_vocals,9.33219325816026e-06
+longer,Sambasevam Shanmugam - Kaathaadi,true_novocals,4.133539550821297e-05
+longer,Sambasevam Shanmugam - Kaathaadi,htdemucs_novocals,0.0026061658281832933
+longer,Secretariat - Borderline,true_vocals,3.150429392917431e-06
+longer,Secretariat - Borderline,htdemucs_vocals,3.446579057708732e-06
+longer,Secretariat - Borderline,true_novocals,1.820015131670516e-05
+longer,Secretariat - Borderline,htdemucs_novocals,0.00037263770354911685
+longer,Secretariat - Over The Top,true_vocals,3.0297385364974616e-06
+longer,Secretariat - Over The Top,htdemucs_vocals,7.411280421365518e-06
+longer,Secretariat - Over The Top,true_novocals,2.627477442729287e-05
+longer,Secretariat - Over The Top,htdemucs_novocals,0.0012768144952133298
+longer,Side Effects Project - Sing With Me,true_vocals,5.529162081074901e-06
+longer,Side Effects Project - Sing With Me,htdemucs_vocals,6.553815182996914e-05
+longer,Side Effects Project - Sing With Me,true_novocals,1.6766787666711025e-05
+longer,Side Effects Project - Sing With Me,htdemucs_novocals,0.000639927398879081
+longer,Signe Jakobsen - What Have You Done To Me,true_vocals,1.188949045172194e-05
+longer,Signe Jakobsen - What Have You Done To Me,htdemucs_vocals,0.9557754397392273
+longer,Signe Jakobsen - What Have You Done To Me,true_novocals,7.951138286443893e-06
+longer,Signe Jakobsen - What Have You Done To Me,htdemucs_novocals,4.683888255385682e-05
+longer,Skelpolu - Resurrection,true_vocals,0.0013276092940941453
+longer,Skelpolu - Resurrection,htdemucs_vocals,0.00016865275392774493
+longer,Skelpolu - Resurrection,true_novocals,9.572778799338266e-05
+longer,Skelpolu - Resurrection,htdemucs_novocals,0.00015059269207995385
+longer,Speak Softly - Broken Man,true_vocals,3.225139153073542e-06
+longer,Speak Softly - Broken Man,htdemucs_vocals,6.721743829984916e-06
+longer,Speak Softly - Broken Man,true_novocals,2.596866943349596e-05
+longer,Speak Softly - Broken Man,htdemucs_novocals,0.0005736652528867126
+longer,Speak Softly - Like Horses,true_vocals,8.87012811290333e-06
+longer,Speak Softly - Like Horses,htdemucs_vocals,0.00020145047164987773
+longer,Speak Softly - Like Horses,true_novocals,0.0005838325014337897
+longer,Speak Softly - Like Horses,htdemucs_novocals,0.009037754498422146
+longer,The Doppler Shift - Atrophy,true_vocals,2.251512114526122e-06
+longer,The Doppler Shift - Atrophy,htdemucs_vocals,4.637873644242063e-06
+longer,The Doppler Shift - Atrophy,true_novocals,0.0038393947761505842
+longer,The Doppler Shift - Atrophy,htdemucs_novocals,0.17113043367862701
+longer,The Easton Ellises - Falcon 69,true_vocals,2.7371411306376103e-06
+longer,The Easton Ellises - Falcon 69,htdemucs_vocals,1.373825580230914e-05
+longer,The Easton Ellises - Falcon 69,true_novocals,0.0004214093496557325
+longer,The Easton Ellises - Falcon 69,htdemucs_novocals,0.9968884587287903
+longer,The Easton Ellises _Baumi_ - SDRNR,true_vocals,4.6197924348234665e-06
+longer,The Easton Ellises _Baumi_ - SDRNR,htdemucs_vocals,7.797351827321108e-06
+longer,The Easton Ellises _Baumi_ - SDRNR,true_novocals,3.156969978590496e-05
+longer,The Easton Ellises _Baumi_ - SDRNR,htdemucs_novocals,0.001129154465161264
+longer,The Long Wait - Dark Horses,true_vocals,3.920769358956022e-06
+longer,The Long Wait - Dark Horses,htdemucs_vocals,9.368717655888759e-06
+longer,The Long Wait - Dark Horses,true_novocals,2.0383158698678017e-05
+longer,The Long Wait - Dark Horses,htdemucs_novocals,0.00029193953378126025
+longer,The Mountaineering Club - Mallory,true_vocals,7.469406682503177e-06
+longer,The Mountaineering Club - Mallory,htdemucs_vocals,9.876620606519282e-05
+longer,The Mountaineering Club - Mallory,true_novocals,8.80110019352287e-06
+longer,The Mountaineering Club - Mallory,htdemucs_novocals,1.7917989680427127e-05
+longer,The Sunshine Garcia Band - For I Am The Moon,true_vocals,5.616233011096483e-06
+longer,The Sunshine Garcia Band - For I Am The Moon,htdemucs_vocals,8.784544479567558e-05
+longer,The Sunshine Garcia Band - For I Am The Moon,true_novocals,8.853436156641692e-05
+longer,The Sunshine Garcia Band - For I Am The Moon,htdemucs_novocals,0.004425152204930782
+longer,Timboz - Pony,true_vocals,5.1845658163074404e-05
+longer,Timboz - Pony,htdemucs_vocals,0.00014009539154358208
+longer,Timboz - Pony,true_novocals,1.0249397746520117e-05
+longer,Timboz - Pony,htdemucs_novocals,5.583975507761352e-05
+longer,Tom McKenzie - Directions,true_vocals,5.2144978326396085e-06
+longer,Tom McKenzie - Directions,htdemucs_vocals,2.0067151126568206e-05
+longer,Tom McKenzie - Directions,true_novocals,3.120191104244441e-05
+longer,Tom McKenzie - Directions,htdemucs_novocals,0.00011367750994395465
+longer,Triviul feat_ The Fiend - Widow,true_vocals,4.766439360537333e-06
+longer,Triviul feat_ The Fiend - Widow,htdemucs_vocals,9.442196642339695e-06
+longer,Triviul feat_ The Fiend - Widow,true_novocals,6.18085905443877e-05
+longer,Triviul feat_ The Fiend - Widow,htdemucs_novocals,0.004867417272180319
+longer,We Fell From The Sky - Not You,true_vocals,3.7412251003843267e-06
+longer,We Fell From The Sky - Not You,htdemucs_vocals,1.877787508419715e-05
+longer,We Fell From The Sky - Not You,true_novocals,4.985958366887644e-05
+longer,We Fell From The Sky - Not You,htdemucs_novocals,0.0010302190203219652
+longer,Zeno - Signs,true_vocals,5.275964667816879e-06
+longer,Zeno - Signs,htdemucs_vocals,6.205048703122884e-05
+longer,Zeno - Signs,true_novocals,0.0003035655536223203
+longer,Zeno - Signs,htdemucs_novocals,0.9811668992042542

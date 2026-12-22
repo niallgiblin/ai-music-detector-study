@@ -54,6 +54,9 @@ else "unidentified". Thresholds came from FMA train songs and odd-numbered guita
 
 ("Called a decoder" adds the separator and codec classes. The first version is shown on all guitar clips, the rewrite on the even-numbered half.)
 
+- **Correction from Stage B: a held chord can still fool this rewrite.** With one sawtooth chord held through 135 MUSDB songs, it called 106 of them "44.1 kHz upsampler". Enough of its overtones
+  fall near that grid to pass the test. The human songs above did not show the problem. [WhyFlagged](whyflagged/README.md) adds one more condition, that a decoder's
+  comb must also be the strongest in the file or close to it, and called 0 of 120 fresh songs with random chords a decoder. `src/attribution.py` stays as it was, because the Stage B protocol had fixed it.
 - **It misses a quarter of coded songs.** "No comb found" is not evidence that a song is human.
 - **"Stem separator" was too specific.** HTDemucs steps by powers of two at 44.1 kHz. So do other 44.1 kHz decoders, such as DAC. The class is now "44.1 kHz power-of-two upsampler".
 - MusicGen reads as mains hum 38% of the time: its 50 Hz frame rate is also a mains frequency.
@@ -86,7 +89,7 @@ Vocos decodes the *same* EnCodec tokens with an inverse Fourier transform instea
 ## What this means for the next stages
 
 - **WhyFlagged must not say "neural" because a comb exists.** It can name the known families, name hum, and otherwise say "a regular comb, possibly a held note".
-- **The timeline can show coded sections.** It must say that it cannot clear or accuse a single stem.
+- **The timeline can show coded sections.** It must say that it often misses a single stem. (Stage B later found one that shows: half of the Seed-VC vocals in a full mix.)
 - **"Patent-safe" was never established.** Deezer says its two applications were published by the EU and US offices in June 2026
   ([newsroom](https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/)). I have not found or read the claims. Someone should, before anything built on this residual is sold.
 
