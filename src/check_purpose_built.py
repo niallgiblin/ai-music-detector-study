@@ -19,8 +19,9 @@ def test(name, a, b, items, seed=0):
 s, F = pd.read_csv(M.ROOT / "results/scores_clips.csv"), np.load(M.DATA / "fp/clips.npz")
 for band in ("fourier_codec", "fourier_sonics_nomp3"):
     f = F[band]; get = lambda c: (f[(q := s[s.cond == c].sort_values("item")).index], q.item.values)
-    for t in M.TONES: (a, i), (b, _) = get(f"nam_{t}"), get(f"conv_{t}"); test(f"NAM {t} vs amp, {'5-16' if band == 'fourier_codec' else '1-8'} kHz", a, b, i)
-    (a, i), (b, _) = get("codec_encodec"), get("conv_crunch"); test(f"EnCodec vs amp, {'5-16' if band == 'fourier_codec' else '1-8'} kHz", a, b, i)
+    band_lbl = "5-16" if band == "fourier_codec" else "1-7"
+    for t in M.TONES: (a, i), (b, _) = get(f"nam_{t}"), get(f"conv_{t}"); test(f"NAM {t} vs amp, {band_lbl} kHz", a, b, i)
+    (a, i), (b, _) = get("codec_encodec"), get("conv_crunch"); test(f"EnCodec vs amp, {band_lbl} kHz", a, b, i)
 s, F = pd.read_csv(M.ROOT / "results/scores_demucs.csv"), np.load(M.DATA / "fp/demucs.npz")
 for x, y in (("sep_vocals", "true_vocals"), ("sep_novocals", "true_novocals"), ("sep_resum", "true_mix")):
     p, q = (s[s.cond == c].reset_index().set_index("item")["index"] for c in (x, y)); it = p.index.intersection(q.index); f = F["fourier_codec"]; test(f"HTDemucs {x} vs {y}, 5-16 kHz", f[p[it]], f[q[it]], np.arange(len(it)))

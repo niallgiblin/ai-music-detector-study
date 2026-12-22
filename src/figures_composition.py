@@ -2,10 +2,11 @@
 import pandas as pd, matplotlib.pyplot as plt
 import material as M, figures as G
 a = pd.read_csv(M.ROOT / "results/composition_summary.csv").query("subset == 'distinctive'").set_index("detector"); b = pd.read_csv(M.ROOT / "results/composition_confirm.csv").query("set == 'new' and subset == 'distinctive'").set_index(["score", "cond"])
-conds = (("score", "as written"), ("played", "played (simulated)"), ("transcribed", "played and transcribed (simulated)"))
+conds = (("score", "as written"), ("played", "played (simulated)"), ("transcribed", "played + transcribed (simulated)"), ("basic_pitch", "played + Basic Pitch (audio-to-MIDI)"))
 groups = [("Planned score (second run)", G.INK2, [("model that wrote the parts", a.loc["self"]), ("another model", a.loc["other"])]),
-          ("Difference between the two models (new pairs)", G.BLUE, [(l, b.loc[("ratio", c)]) for c, l in conds]), ("Another model alone, pitch only (new pairs)", G.ORANGE, [(l, b.loc[("outsider", c)]) for c, l in conds])]
-fig, ax = plt.subplots(figsize=(8.6, 4.4)); y, ticks = 0, []
+          ("Difference between the two models (new pairs)", G.BLUE, [(l, b.loc[("ratio", c)]) for c, l in conds if ("ratio", c) in b.index]),
+          ("Another model alone, pitch only (new pairs)", G.ORANGE, [(l, b.loc[("outsider", c)]) for c, l in conds if ("outsider", c) in b.index])]
+fig, ax = plt.subplots(figsize=(9.0, 5.0)); y, ticks = 0, []
 for title, col, rows in groups:
     ax.text(.262, y, title, fontsize=9.5, fontweight="bold", va="center"); y += 1
     for lab, r in rows: ax.plot([r.lo, r.hi], [y, y], color=col, lw=2, solid_capstyle="round"); ax.plot(r.auc, y, "o", ms=8, color=col, mec="white", mew=1.5); ax.text(1.005, y, f"{r.auc:.2f}", va="center", fontsize=9.5); ticks.append((y, lab)); y += 1

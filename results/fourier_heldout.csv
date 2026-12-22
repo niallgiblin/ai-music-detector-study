@@ -1,24 +1,24 @@
-detector,test,n,flagged,expected,median_p
-fourier_codec,real (held-out FMA),120,0.0,human,0.0027564808260649443
-fourier_codec,encodec (held-out FMA),120,1.0,AI,0.9996776580810547
-fourier_sonics,ai_sonics:chirp-v3 controls,50,1.0,AI,0.9999997615814209
-fourier_sonics,ai_sonics:chirp-v3.5 controls,50,1.0,AI,0.999977171421051
-fourier_sonics,ai_sonics:udio-120s controls,50,1.0,AI,0.9802628755569458
-fourier_sonics,human_fma controls,120,0.058333333333333334,human,0.025631394237279892
-fourier_sonics,human_musdb controls,49,0.14285714285714285,human,0.08216051012277603
-fourier_sonics,"human_fma controls, no MP3 step",120,0.06666666666666667,human,0.031014250591397285
-fourier_sonics,"human_musdb controls, no MP3 step",49,0.20408163265306123,human,0.08297647535800934
-fourier_sonics,ai_sonics:chirp-v3 controls30,50,1.0,AI,0.9999939203262329
-fourier_sonics,ai_sonics:chirp-v3.5 controls30,50,1.0,AI,0.9997222423553467
-fourier_sonics,ai_sonics:udio-120s controls30,50,0.7,AI,0.7913409471511841
-fourier_sonics,human_fma controls30,120,0.025,human,0.006962615065276623
-fourier_sonics,"human_fma controls30, no MP3 step",120,0.025,human,0.01229137647897005
-fourier_sonics_nomp3,ai_sonics:chirp-v3 controls,50,1.0,AI,0.9999983906745911
-fourier_sonics_nomp3,ai_sonics:chirp-v3.5 controls,50,1.0,AI,0.9999469518661499
-fourier_sonics_nomp3,ai_sonics:udio-120s controls,50,1.0,AI,0.9954491853713989
-fourier_sonics_nomp3,human_fma controls,120,0.0,human,0.0024479441344738007
-fourier_sonics_nomp3,human_musdb controls,49,0.0,human,0.0024728465359658003
-fourier_sonics_nomp3,ai_sonics:chirp-v3 controls30,50,1.0,AI,0.9999985098838806
-fourier_sonics_nomp3,ai_sonics:chirp-v3.5 controls30,50,1.0,AI,0.9999898076057434
-fourier_sonics_nomp3,ai_sonics:udio-120s controls30,50,1.0,AI,0.9961389303207397
-fourier_sonics_nomp3,human_fma controls30,120,0.0,human,0.00013038601900916547
+detector,C,test,n,flagged,expected,median_p
+fourier_codec,0.5,real (held-out FMA),120,0.0,human,0.0045482199639081955
+fourier_codec,0.5,encodec (held-out FMA),120,1.0,AI,0.9991979002952576
+fourier_sonics,1.0,ai_sonics:chirp-v3 controls,50,1.0,AI,0.9999992847442627
+fourier_sonics,1.0,ai_sonics:chirp-v3.5 controls,50,1.0,AI,0.9999877214431763
+fourier_sonics,1.0,ai_sonics:udio-120s controls,50,1.0,AI,0.9969356060028076
+fourier_sonics,1.0,human_fma controls,120,0.016666666666666666,human,0.009650208055973053
+fourier_sonics,1.0,human_musdb controls,49,0.02040816326530612,human,0.025480393320322037
+fourier_sonics,1.0,"human_fma controls, no MP3 step",120,0.016666666666666666,human,0.007645477540791035
+fourier_sonics,1.0,"human_musdb controls, no MP3 step",49,0.04081632653061224,human,0.019406739622354507
+fourier_sonics,1.0,ai_sonics:chirp-v3 controls30,50,1.0,AI,0.9999568462371826
+fourier_sonics,1.0,ai_sonics:chirp-v3.5 controls30,50,1.0,AI,0.9998669028282166
+fourier_sonics,1.0,ai_sonics:udio-120s controls30,50,0.98,AI,0.9760175943374634
+fourier_sonics,1.0,human_fma controls30,120,0.0,human,0.0014961134875193238
+fourier_sonics,1.0,"human_fma controls30, no MP3 step",120,0.016666666666666666,human,0.0009169784607365727
+fourier_sonics_nomp3,0.1,ai_sonics:chirp-v3 controls,50,1.0,AI,0.9997915029525757
+fourier_sonics_nomp3,0.1,ai_sonics:chirp-v3.5 controls,50,1.0,AI,0.9995342493057251
+fourier_sonics_nomp3,0.1,ai_sonics:udio-120s controls,50,1.0,AI,0.9804795980453491
+fourier_sonics_nomp3,0.1,human_fma controls,120,0.016666666666666666,human,0.0382167249917984
+fourier_sonics_nomp3,0.1,human_musdb controls,49,0.02040816326530612,human,0.059341732412576675
+fourier_sonics_nomp3,0.1,ai_sonics:chirp-v3 controls30,50,1.0,AI,0.9967105388641357
+fourier_sonics_nomp3,0.1,ai_sonics:chirp-v3.5 controls30,50,1.0,AI,0.9954276084899902
+fourier_sonics_nomp3,0.1,ai_sonics:udio-120s controls30,50,0.98,AI,0.9326245784759521
+fourier_sonics_nomp3,0.1,human_fma controls30,120,0.008333333333333333,human,0.007519197650253773

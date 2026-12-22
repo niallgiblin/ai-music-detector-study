@@ -65,8 +65,10 @@ def jobs_for(which):
         for d in sorted((M.DATA / "final_gen").iterdir()):
             for f in sorted(d.glob("*.wav")): yield ("wav", str(f)), dict(cond=d.name, item=int(f.stem))
     elif which == "demucs":
+        valid = set(M.songs())
         for d in sorted((M.DATA / "final_demucs").iterdir()):
-            for f in sorted(d.glob("*.wav")): yield ("wav", str(f)), dict(cond=f.stem, item=d.name)
+            if d.is_dir() and d.name in valid:
+                for f in sorted(d.glob("*.wav")): yield ("wav", str(f)), dict(cond=f.stem, item=d.name)
     elif which in ("mixes", "mixes_ext"):
         n = len(M.medley_plan())
         for j, g in enumerate(M.songs()) if which == "mixes" else enumerate(M.songs("musdb_train"), 50):
@@ -86,12 +88,12 @@ def bounded(ex, jobs, depth):
 
 def tags(which, r):
     if which.endswith("_raw"): return [("_nomp3", r["x16"])]
-    return [("", r["m16"]), ("_nomp3", r["x16"])][: 2 if which in ("controls", "medleys", "mixes_ext", "demucs", "gen") else 1]
+    return [("", r["m16"]), ("_nomp3", r["x16"])]
 
 
 def main(which):
     long = ["spec_a120", "spec_g120"]; short = ["spec_a5", "spec_g5"]
-    use = {"controls": long + short, "train": [], "controls30": short, "clips": short, "medleys": long + short, "mixes": long + ["spec_a5"], "mixes_ext": long + ["spec_a5"], "demucs": long + ["spec_a5"], "gen": short}[which.removesuffix("_raw")]
+    use = {"controls": long + short, "train": [], "controls30": short, "clips": short, "medleys": long + short, "mixes": long + short, "mixes_ext": long + short, "demucs": long + short, "gen": short}[which.removesuffix("_raw")]
     part = M.DATA / "fp" / f"{which}.partial.pkl"; part.parent.mkdir(exist_ok=True)
     rows, fps = pickle.loads(part.read_bytes()) if part.exists() else ([], [])
     key = lambda d: tuple(str(d.get(k)) for k in ("set", "cond", "item", "level"))
@@ -110,8 +112,13 @@ def main(which):
             if len(rows) % 50 == 0:
                 part.write_bytes(pickle.dumps((rows, fps))); print(f"{which} {len(rows)}/{total} {time.time() - t:.0f}s", flush=True)
     df = pd.DataFrame(rows); df.to_csv(ROOT / "results" / f"scores_{which}.csv", index=False)
+    if which in ("controls30", "clips", "mixes"):
+        raw_cols = [c for c in df.columns if c in ("set", "cond", "item", "algorithm", "split", "medley", "level", "seconds", "kbps") or "_nomp3" in c]
+        df[raw_cols].to_csv(ROOT / "results" / f"scores_{which}_raw.csv", index=False)
     (M.DATA / "fp").mkdir(exist_ok=True)
     np.savez(M.DATA / "fp" / f"{which}.npz", **{k: np.stack([f[k] for f in fps]) for k in fps[0]})
+    if which in ("controls30", "clips", "mixes"):
+        np.savez(M.DATA / "fp" / f"{which}_raw.npz", **{k: np.stack([f[k] for f in fps]) for k in fps[0]})
     part.unlink(missing_ok=True)
     print(f"{which} DONE {len(df)} rows in {time.time() - t:.0f}s", flush=True)
 

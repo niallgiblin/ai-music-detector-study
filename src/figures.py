@@ -32,13 +32,14 @@ def rates(level, dets, name, title, gain=0):
 
 
 def spectra(name="fingerprints"):
-    """Mean 5-16 kHz fingerprint over all clips. The amp and its NAM copy share the same small peaks; the codec adds tall ones at fixed steps."""
+    """Mean 5-16 kHz fingerprint over all clips. Dry DI already carries 60 Hz odd-harmonic hum (120 Hz comb) + 2 kHz USB lines; the codec adds tall deconvolution spikes."""
     s, f = pd.read_csv(R / "scores_clips.csv"), np.load(M.DATA / "fp" / "clips.npz")["fourier_codec"]
     fx = D.fingerprint(np.random.default_rng(0).normal(size=M.SR * 2).astype(np.float32), *D.BANDS["fourier_codec"])[1] / 1000
-    show = ["conv_crunch", "nam_crunch", "rig_crunch", "codec_encodec"]
-    fig, axs = plt.subplots(len(show), 1, figsize=(9, 7.2), sharex=True, sharey=True)
+    show = ["di", "conv_crunch", "nam_crunch", "rig_crunch", "codec_encodec"]
+    titles = dict(LABEL, di="Dry DI (60 Hz pickup hum comb + 8/10 kHz USB clock lines in source recordings)")
+    fig, axs = plt.subplots(len(show), 1, figsize=(9, 8.6), sharex=True, sharey=True)
     for ax, c in zip(axs, show):
-        ax.plot(fx, f[(s.cond == c).values].mean(0), color=color(c), lw=.9); ax.set_title(LABEL[c]); ax.tick_params(length=0); ax.yaxis.grid(True, color=GRID, lw=.8)
+        ax.plot(fx, f[(s.cond == c).values].mean(0), color=color(c), lw=.9); ax.set_title(titles[c]); ax.tick_params(length=0); ax.yaxis.grid(True, color=GRID, lw=.8)
     axs[-1].set_xlabel("frequency, kHz"); fig.supylabel("mean fingerprint (0-1)", fontsize=10, color=INK2); fig.tight_layout(); fig.savefig(F / f"{name}.png"); plt.close(fig)
 
 

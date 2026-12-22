@@ -1,11 +1,11 @@
 length,fitted_with,songs,n,flagged_original,flagged_after_mp3
 120,format NOT matched,ai_sonics,150,1.0,1.0
-120,format matched,ai_sonics,150,0.9933333333333333,1.0
-120,format NOT matched,human_fma,120,0.0,0.9666666666666667
-120,format matched,human_fma,120,0.06666666666666667,0.058333333333333334
-120,format NOT matched,human_musdb,49,0.0,1.0
-120,format matched,human_musdb,49,0.20408163265306123,0.14285714285714285
-30,format NOT matched,ai_sonics,150,1.0,1.0
-30,format matched,ai_sonics,150,0.96,0.9
-30,format NOT matched,human_fma,120,0.0,0.9916666666666667
-30,format matched,human_fma,120,0.025,0.025
+120,format matched,ai_sonics,150,1.0,1.0
+120,format NOT matched,human_fma,120,0.016666666666666666,0.025
+120,format matched,human_fma,120,0.016666666666666666,0.016666666666666666
+120,format NOT matched,human_musdb,49,0.02040816326530612,0.02040816326530612
+120,format matched,human_musdb,49,0.04081632653061224,0.02040816326530612
+30,format NOT matched,ai_sonics,150,0.9933333333333333,0.9866666666666667
+30,format matched,ai_sonics,150,0.9866666666666667,0.9933333333333333
+30,format NOT matched,human_fma,120,0.008333333333333333,0.008333333333333333
+30,format matched,human_fma,120,0.016666666666666666,0.0

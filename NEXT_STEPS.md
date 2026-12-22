@@ -31,11 +31,9 @@ Use tracks you own. The files in this study are not licensed for upload.
 2. **Your own DI takes (optional).** Around 20, as `data/egdb_di/1001.wav` onwards, then re-render. Tests whether the result holds for your playing and pickups.
 3. **ToneX (optional).** Needs its app. It is a different neural model, so the NAM result may not carry over.
 
-**Not worth your time: playing the AI-written guitar parts.** This was the plan's stretch goal, and the MIDI-only pre-check argues against it. After simulated playing and transcription the
-signal is too faint (AUC about 0.56-0.60). A test with 20 AI and 20 human parts, as planned, would detect an effect that small only 10-20% of the time.
-The simulation uses error levels I assumed. See README, follow-up D.
+**Not worth your time: playing the AI-written guitar parts.** This was the plan's stretch goal, and the pre-check settles it without manual recording hours. After rendering the MIDI pairs to guitar audio and transcribing them back with Spotify's Basic Pitch, both scores drop to chance (AUC 0.53). See README, follow-up D.
 
 ## Housekeeping
 
 - `data/` takes about 44 GB. `data/final*`, `data/amp_raw` and the song folders can be rebuilt from the scripts. Keep `data/fp` (about 0.9 GB) and `data/nam_models`: they are the slow parts to remake.
-- Nothing is committed: the folder is not a git repository yet. `.gitignore` already excludes audio, environments and logs.
+- The folder is tracked in git (`4a86e37` untouched Dec 22 baseline, followed by the post-audit DSP, dataset and statistical fixes). `.gitignore` excludes audio, environments and logs.

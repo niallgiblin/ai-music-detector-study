@@ -3,7 +3,8 @@ import numpy as np, pandas as pd
 import material as M, analyse as A
 R = M.ROOT / "results"; rng = np.random.default_rng(M.SEED); rows = []
 SETS = {"demucs": [("sep_vocals", "true_vocals"), ("sep_novocals", "true_novocals"), ("sep_resum", "true_mix")], "gen": [("codec32", "human"), ("generated", "human"), ("generated", "codec32")]}
-DET = {"demucs": ["spec_a120", "spec_a120_nomp3", "spec_g120", "spec_g120_nomp3", "spec_a5_mean", "fourier_codec", "fourier_sonics"], "gen": ["spec_a5_mean", "spec_a5_nomp3_mean", "spec_g5_mean", "spec_g5_nomp3_mean", "fourier_codec", "fourier_sonics"]}
+DET = {"demucs": ["spec_a120", "spec_a120_nomp3", "spec_g120", "spec_g120_nomp3", "spec_a5_mean", "spec_a5_nomp3_mean", "spec_g5_mean", "spec_g5_nomp3_mean", "fourier_codec", "fourier_sonics"],
+       "gen": ["spec_a5_mean", "spec_a5_nomp3_mean", "spec_g5_mean", "spec_g5_nomp3_mean", "fourier_codec", "fourier_sonics"]}
 for w, pairs in SETS.items():
     d = A.load(w)
     for a, b in pairs:

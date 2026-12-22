@@ -46,9 +46,9 @@ def final(conds):
         print(f"final {c}: {len(ids)}", flush=True)
 
 
-def codec_guitar(name="encodec"):
+def codec_guitar(name="encodec", overwrite=False):
     out = M.DATA / "final" / f"codec_{name}"; out.mkdir(parents=True, exist_ok=True)
-    ids = [i for i in sorted(int(p.stem) for p in (M.DATA / "final" / "conv_crunch").glob("*.wav")) if not (out / f"{i}.wav").exists()]
+    ids = [i for i in sorted(int(p.stem) for p in (M.DATA / "final" / "conv_crunch").glob("*.wav")) if overwrite or not (out / f"{i}.wav").exists()]
     for k in range(0, len(ids), 8):
         for i, y in zip(ids[k:k + 8], roundtrip(name, [M.clip("conv_crunch", i) for i in ids[k:k + 8]])):
             sf.write(out / f"{i}.wav", M.normalise(y), M.SR, subtype="FLOAT")
@@ -74,4 +74,4 @@ def codec_songs(name="encodec"):
 
 
 if __name__ == "__main__":
-    {"final": lambda: final(sys.argv[2:]), "codec_guitar": codec_guitar, "codec_songs": codec_songs}[sys.argv[1]]()
+    {"final": lambda: final(sys.argv[2:]), "codec_guitar": lambda: codec_guitar(overwrite="--overwrite" in sys.argv), "codec_songs": codec_songs}[sys.argv[1]]()

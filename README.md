@@ -9,10 +9,10 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 | Question | Answer |
 | --- | --- |
-| 1. Is guitar through a neural amp flagged more than through a conventional one? | **No meaningful increase** at normal settings: at most +1.2 points, with intervals below +4, and the same at full quality. One harsher scoring variant leaves up to +5.3 open at high gain. |
+| 1. Is guitar through a neural amp flagged more than through a conventional one? | **No meaningful increase** at normal settings: at most +1.2 points on SpecTTTra (intervals below +4) and +3.3 points on the Suno/Udio Fourier detector at clean only (not significant, Holm p = 0.17), and the same at full quality. One harsher 5 s max-window rule leaves up to +5.3 open at high gain. |
 | 2. Are Splice Variations flagged more than their originals? | **Not tested.** Needs a Splice subscription. The scorer is ready (see below). |
-| 3. Does a human mix get flagged because it contains such a stem? | **No, for four of five detectors** (146 songs, increase below +3 points). The fifth is too noisy on mixes to say. A stem that went through a neural *codec* is different: up to +25 points. |
-| Stretch goal. Can AI-written guitar parts be told from human ones by their notes alone? | **Barely.** The planned score found nothing. A better one works on the written notes if the detector has the generator itself (AUC 0.73), and mostly fades once playing and transcription are simulated. |
+| 3. Does a human mix get flagged because it contains such a stem? | **No, across all six detectors at equal loudness** (135 full-length songs, 95% intervals below +4.3 points; five of six below +4.4 even after Bonferroni family-wise adjustment), and five of six at -6 dB (the sixth reaches +6.8 pairwise, +5.3 by medley cluster bootstrap, Holm p = 1.0). A stem through a neural *codec* adds +15 to +21 points at equal loudness. |
+| Stretch goal. Can AI-written guitar parts be told from human ones by their notes alone? | **No, once transcribed from audio.** The planned score found nothing. Comparing two models works on the raw MIDI if the detector owns the generator (AUC 0.73), and vanishes after guitar synthesis and Basic Pitch transcription (AUC 0.53, chance). |
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
@@ -22,44 +22,40 @@ These results cover the detectors tested here. They say nothing about Deezer's o
 
 | Detector | Emissary (conventional) | NAM copy of the same settings | Real-amp NAM captures | Guitar through a neural codec |
 | --- | ---: | ---: | ---: | ---: |
-| SpecTTTra alpha, 5 s | 6-8% | 6-8% | 0-3% | 1% |
-| SpecTTTra gamma, 5 s | 0-3% | 0-3% | 0% | 0% |
+| SpecTTTra alpha, 5 s | 6-7% | 6-8% | 0-3% | 1% |
+| SpecTTTra gamma, 5 s | 0-2% | 0-3% | 0% | 0% |
 | Fourier, fitted on a codec | 0% | 0% | 0% | **100%** |
-| Fourier, fitted on Suno/Udio | 0-1% | 1-2% | 1-3% | 10% |
+| Fourier, fitted on Suno/Udio | 0-3% | 0-7% | 0-2% | 8% |
 
 ![Flag rates for solo guitar](figures/flag_rates_clips.png)
 
-- **It matches the theory.** The Fourier method looks for peaks left by upsampling layers. NAM has none, and its output shows none. The codec adds tall peaks
-  at fixed steps ([plot](figures/fingerprints.png)).
+- **It matches the theory.** The Fourier method looks for peaks left by upsampling layers. NAM has none, and its output adds none. The small regular comb shared by Dry DI, Emissary and NAM comes from **60 Hz odd AC mains pickup hum** (`120k + 60 Hz`, z = 9.5) and **2 kHz USB interface clock harmonics** (8 and 10 kHz, z = 7.3) already in the EGDB dry recordings; the codec adds tall deconvolution spikes at fixed steps ([plot](figures/fingerprints.png)).
 - **High gain moves scores slightly.** Both SpecTTTra models score the high-gain NAM copy a little more "AI" than the original. The shift is consistent but
   small: for the alpha model the median score goes from 0.07 to 0.11, far from the 0.5 line.
 - **Scoring by the most suspicious 5 s window is less kind.** With this "max" rule the alpha model flags 36% of high-gain clips through the
-  conventional amp and 42% through NAM (+5.8 points, 95% interval +2.5 to +9.1, p = 0.002). That variant failed the quality gate because it also flags
-  17.5% of ordinary human songs, so it is reported but not used. The gamma version passed the gate and gives +2.5 points (0.0 to +5.3), just over the 5-point limit.
+  conventional amp and 42% through NAM (+6.2 points, 95% interval +2.9 to +9.6, Holm p = 0.001). That variant failed the quality gate because it also flags
+  15.8% of ordinary human songs, so it is reported but not used. The gamma version passed the gate and gives +2.5 points (0.0 to +5.3), just over the 5-point limit.
 
 **What this does not show.** The SpecTTTra models hardly react to guitar through a neural codec either. For them, "NAM is not flagged" says little about NAM:
 they may simply not recognise neural processing on solo guitar. Follow-up C points the same way.
 
 ## Question 3: full mixes
 
-Guitar mixed with the real drums, bass and vocals of 146 MUSDB18-HQ songs, at equal loudness and 6 dB lower. The first 50 songs could not settle the question,
-so 96 more were added after seeing them ([PROTOCOL.md](PROTOCOL.md) has the details).
+Guitar mixed with the real drums, bass and vocals of **135 full-length (>=140 s) MUSDB18-HQ songs** (49 test + 86 train, excluding short excerpts that would zero-pad the backing), at equal loudness and 6 dB lower ([PROTOCOL.md](PROTOCOL.md) has the details).
 
-| Detector | Mix with conventional amp | Mix with NAM copy | Largest plausible increase | Mix with codec guitar |
+| Detector | Mix with conventional amp | Mix with NAM copy | Largest plausible increase (0 LU / -6 LU) | Mix with codec guitar (0 LU) |
 | --- | ---: | ---: | ---: | ---: |
-| SpecTTTra alpha, 120 s | 0% | 0% | +2.6 points | 0% |
-| SpecTTTra gamma, 120 s | 0-3% | 0-3% | +2.7 | 0-2% |
-| SpecTTTra alpha, 5 s | 1% | 1% | +2.9 | 1% |
-| Fourier, fitted on a codec | 0% | 0% | +2.6 | 12-16% |
-| Fourier, fitted on Suno/Udio | 9-25% | 7-31% | **+13.5** | 30-38% |
+| SpecTTTra alpha, 120 s | 0% | 0% | +2.8 / +2.8 points | 0% |
+| SpecTTTra gamma, 120 s | 0-3% | 0-2% | +4.3 / +3.0 | 2% |
+| SpecTTTra alpha, 5 s | 1-2% | 1-2% | +3.1 / +3.1 | 1% |
+| SpecTTTra gamma, 5 s | 0% | 0% | +2.8 / +2.8 | 0% |
+| Fourier, fitted on a codec | 0% | 0% | +2.8 / +2.8 | 21% |
+| Fourier, fitted on Suno/Udio (1-7 kHz) | 3-9% | 3-7% | **+2.7** / +6.8 (+5.3 cluster) | 24% |
 
-- **Four of the five detectors show no effect** by the rule set in advance (interval below +5 points).
-- **The fifth stays open.** It leans +5.5 points at high gain (-2.6 to +13.5, not significant). The lean was +10 in the first 50 songs and +3 in the 96 new ones,
-  which is what a chance result does. At the stricter threshold that catches 95% of AI songs, its interval stays below +4 points.
-- **That detector is also the least reliable here.** It flags up to 25% of mixes with the *conventional* amp. The NAM mixes it flags show none of the regular
-  peaks that real AI songs have ([plot](figures/fingerprints_flagged.png)).
-- **Real-amp captures** give the same picture. The largest lean is the Hiwatt on that fifth detector (+9 points, not significant after correction, and its tone differs from Emissary's).
-- **One codec stem can get a human mix flagged**, but only by the Fourier detectors.
+- **At equal loudness (`0 LU`), all six detectors rule out a +5-point increase** (pairwise 95% upper bounds +2.7 to +4.3 points; five of six stay <= +4.4 even under simultaneous Bonferroni family-wise intervals across the three tones).
+- **At `-6 LU`, five of six stay below +3.1 points**, while the Suno/Udio Fourier detector reaches +2.2 points at high gain (95% Newcombe interval -1.8 to +6.8; medley cluster bootstrap -0.8 to +5.3, Holm p = 1.00; below +3 points at the 95%-recall threshold).
+- **Removing LAME's ~7.26 kHz MP3 low-pass cliff fixed the Suno/Udio Fourier detector.** Earlier 1-8 kHz fits flagged up to 25% of conventional mixes because LAME's brickwall cutoff at ~7.26 kHz produced an artificial envelope-edge spike. Restricting the band to `1-7 kHz` with a physical ~27 Hz envelope window cut conventional-mix false flags to 3-9%, cut MUSDB human control false flags from 14.3% to 2.0%, and raised 30 s AI recall from 90.0% to 99.3%. The few NAM mixes it still flags show none of the regular peaks that real AI songs have ([plot](figures/fingerprints_flagged.png)).
+- **One codec stem can get a human mix flagged**, adding +15 to +21 points at equal loudness on the Fourier detectors.
 
 ![Flag rates for mixes](figures/flag_rates_mixes_146.png)
 
@@ -68,10 +64,10 @@ so 96 more were added after seeing them ([PROTOCOL.md](PROTOCOL.md) has the deta
 Yes. The tests above first encode everything as a 16 kHz, 35 kbps MP3, the format of the SONICS AI songs. That step could hide an effect, so I scored the SpecTTTra
 models again on the same clips and mixes without it.
 
-| Material | Largest NAM increase | Largest upper bound |
+| Material | Largest NAM increase | Largest upper bound (pairwise / Bonferroni) |
 | --- | ---: | ---: |
-| Solo clips (240) | +0.4 points | +2.4 |
-| Mixes (146 songs, both levels) | +0.7 | +4.0 |
+| Solo clips (240) | +0.4 points | +2.4 / +3.1 |
+| Mixes (135 full-length songs, both levels) | +0.7 | +4.3 / +5.6 |
 
 These cover every SpecTTTra variant that passed the quality gate, at both thresholds. Overall false flags are higher at full quality: the alpha 5 s model flags 13-15% of clips
 through the conventional amp instead of 6-8%, and 22% of dry guitar. The neural step does not add to that. The real-amp captures were flagged *less* than Emissary.
@@ -84,11 +80,10 @@ These are larger than anything the neural amp did.
 | --- | --- | --- |
 | Song cut to 30 s and padded with silence, as the official SONICS demo does | SpecTTTra alpha 120 s | 2% → **98%** (57 songs) |
 | | SpecTTTra gamma 120 s | 5% → **68%** |
-| 16 kHz, 35 kbps MP3 encoding | Fourier detector fitted without matching formats | 0% → **97-100%** (169 songs) |
-| Scoring a bare stem instead of the song, at full quality | SpecTTTra alpha 120 s | true human vocals **39%**, drums and bass 24%, all three together 14% (49-50 songs) |
+| 16 kHz, 35 kbps MP3 encoding (when scored over 1-8 kHz across LAME's ~7.26 kHz cutoff cliff) | Fourier detector fitted over 1-8 kHz without matching formats | 0% → **97-100%** (169 songs); drops to **1-3%** once restricted inside the 1-7 kHz passband |
+| Scoring a bare stem instead of the song, at full quality | SpecTTTra alpha 120 s | true human vocals **39%**, drums and bass 22%, all three together 12% (49 songs) |
 
-The MP3 row is a trap for anyone training on SONICS. Its AI songs ship as low-bitrate 16 kHz MP3s. Fitted against ordinary human MP3s, my detector separated
-the two perfectly, and had learned the file format. Once every file gets the same encoding, it works on content but flags 6-14% of human songs.
+The MP3 row is a trap for anyone training on SONICS. Its AI songs ship as low-bitrate 16 kHz MP3s with a brickwall LAME low-pass cliff at ~7.26 kHz. Fitted over `1-8 kHz` against ordinary human MP3s, a detector learns that 7.26 kHz cutoff cliff and flags 97-100% of low-bitrate human MP3s; restricting the band strictly inside the shared `1-7 kHz` passband eliminates the shortcut (1-3% human false flags, 99-100% AI recall).
 
 The published SpecTTTra models do not have that problem. For them the MP3 step *lowers* false flags on full-quality mixes (gamma 120 s: 22% → 6%).
 
@@ -109,8 +104,8 @@ I then fitted a Fourier detector for each job, cross-validated so that no clip o
 | --- | ---: |
 | guitar through EnCodec and the clean guitar | 100% |
 | vocals separated by HTDemucs and the true vocals | 98% |
-| a NAM copy and its amp, same capture as in the fit | 96% clean, 98% crunch, 57% high gain |
-| a NAM copy and its amp, **different** capture from the fit | 41-52% |
+| a NAM copy and its amp, same capture as in the fit | 92% clean, 98% crunch, 56% high gain |
+| a NAM copy and its amp, **different** capture from the fit | 41-55% |
 
 So one NAM capture can be told from its amp if a detector is trained on that very capture, from faint differences above 5 kHz. Nothing carries over to the
 next capture, so I found no general "NAM signature". Stem separation is the bigger risk: a detector trained on HTDemucs output would very likely flag it.
@@ -128,10 +123,10 @@ MusicGen-small heard 8 s of a human guitar clip and continued it for 20 s (40 cl
 
 | Detector | True human continuation | Same audio through MusicGen's codec | AI-generated continuation |
 | --- | ---: | ---: | ---: |
-| SpecTTTra alpha, 5 s | 18% | 3% | **0%** |
+| SpecTTTra alpha, 5 s | 15% | 3% | **0%** |
 | SpecTTTra gamma, 5 s | 3% | 0% | **0%** |
-| Fourier, fitted on EnCodec | 0% | 68% | 70% |
-| Fourier, fitted on Suno/Udio | 0% | 70% | 83% |
+| Fourier, fitted on EnCodec | 0% | 73% | 78% |
+| Fourier, fitted on Suno/Udio (1-7 kHz) | 5% | 43% | 28% |
 
 The Fourier detectors react about as strongly to human guitar that only passed through the codec, so they detect the decoder, not who composed the part.
 If Splice Variations are made with a similar decoder, they would probably be flagged. That is a guess until real pairs are scored.
@@ -147,8 +142,8 @@ same opening. "Distinctive" parts are those built from less common patterns, wit
   The score does react to music, since all 120 human parts beat their pitch-shuffled copies.
 - **Comparing two models does work, on the written notes.** Parts look more natural to the model that wrote them than to a second model. I found this after seeing the data, so I fixed the test
   and ran it on 120 new pairs: AUC 0.73 (0.65 to 0.81). That is still weak in use: with 10% of human parts flagged, it catches 17% of the AI ones. It also needs the generator itself.
-- **Playing and transcribing mostly removes it.** With simulated loose timing it drops to 0.63, and with simulated transcription errors to 0.56 (0.47 to 0.64), which is no longer a demonstrated signal.
-- **Without the generator there is a faint trace** in the pitches (AUC 0.57-0.61). It is too weak to use.
+- **Playing and transcribing removes it.** With simulated loose timing it drops to 0.64, with simulated i.i.d. transcription errors to 0.56 (0.47 to 0.65), and when synthesized as plucked-string guitar audio through the 4x12 cab IR and transcribed with Spotify's **Basic Pitch** model it falls to **0.53** (0.44 to 0.62; 11% caught at 10% human false flags), which is pure chance.
+- **Without the generator the faint pitch trace also vanishes after real transcription** (AUC 0.61 as written, 0.53 after Basic Pitch).
 - **The plan's suspicion was partly right.** On human parts, predictability does track how common the material is (rank correlation 0.2-0.35).
   But leaving out common material is not what hides the AI parts: the planned score finds nothing in common material either.
 

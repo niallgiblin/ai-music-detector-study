@@ -132,14 +132,30 @@ def generate(cached=True, n_pairs=N, out=None, skip=()):
 
 
 def ll(m, prompt, cont, prog):
-    """Mean log-likelihood per event of the continuation, split by token type, framed as in training: rests in gaps, time from the first event."""
+    """Mean log-likelihood per event of the continuation, split by token type, framed as in training: rests in gaps, time from the first event.
+    Uses a sliding 1023-token window when sequences exceed GPT-2's 1024-token context, so denser AI parts are never tail-truncated.
+    """
     import torch
     from anticipation import ops
     from anticipation.vocab import AUTOREGRESS
     ev = ops.pad(ops.sort(to_events(prompt + cont, prog)), round(TOTAL * 100)); first = sum(t < PROMPT * 100 for t in ev[::3]); off = ops.min_time(ev, seconds=False)
-    ev[::3] = [t - off for t in ev[::3]]; full = len(ev); ev = ev[:1023]; ids = torch.tensor([[AUTOREGRESS] + ev], device="mps")
-    with torch.no_grad(): lp = torch.log_softmax(m(ids).logits[0, :-1].float(), -1).gather(1, ids[0, 1:, None])[:, 0].cpu().numpy()
-    x = lp.reshape(-1, 3)[first:].mean(0); return dict(ll=x.sum(), ll_time=x[0], ll_dur=x[1], ll_note=x[2], cut=full > 1023)
+    ev[::3] = [t - off for t in ev[::3]]; full = len(ev); n_ev = full // 3
+    all_lp = np.zeros((n_ev, 3), np.float32)
+    # First window covers up to 341 events (1023 tokens); slide by 170 events (510 tokens) with 171-event context if longer.
+    covered = 0
+    while covered < n_ev:
+        start_ev = 0 if covered == 0 else max(0, covered - 171)
+        end_ev = min(n_ev, start_ev + 341)
+        sub = list(ev[3 * start_ev: 3 * end_ev])
+        sub_off = sub[0]
+        sub[::3] = [t - sub_off for t in sub[::3]]
+        ids = torch.tensor([[AUTOREGRESS] + sub], device="mps")
+        with torch.no_grad():
+            lp = torch.log_softmax(m(ids).logits[0, :-1].float(), -1).gather(1, ids[0, 1:, None])[:, 0].cpu().numpy().reshape(-1, 3)
+        keep_from = covered - start_ev
+        all_lp[covered: end_ev] = lp[keep_from:]
+        covered = end_ev
+    x = all_lp[first:].mean(0); return dict(ll=float(x.sum()), ll_time=float(x[0]), ll_dur=float(x[1]), ll_note=float(x[2]), cut=full > 1023)
 
 
 def score():

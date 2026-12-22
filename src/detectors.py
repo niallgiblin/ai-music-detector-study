@@ -51,15 +51,17 @@ def spec_scores(name, x16, device="cpu", batch=16):
 
 
 # ---------- Fourier fingerprint ----------
-BANDS = {"fourier_codec": (44100, 5000, 16000), "fourier_sonics": (16000, 1000, 8000)}
+# 16 kHz LAME MP3 (-q:a 4) places a brickwall low-pass cliff at ~7.26 kHz; stopping at 7 kHz avoids that cliff artifact.
+BANDS = {"fourier_codec": (44100, 5000, 16000), "fourier_sonics": (16000, 1000, 7000)}
 
 
-def fingerprint(x, sr, fmin, fmax, floor_db=-45.0, max_db=5.0):
+def fingerprint(x, sr, fmin, fmax, floor_db=-45.0, max_db=5.0, env_hz=27.0):
     _, _, S = signal.stft(x, sr, window="hann", nperseg=N_FFT, noverlap=N_FFT // 2, boundary=None, padded=False, scaling="spectrum")
     P = np.abs(S) ** 2 * (N_FFT / 2) ** 2                       # un-normalised power, as torch.stft gives
     avg = (10 * np.log10(np.clip(P, 1e-10, 1e6))).mean(1)       # mean of dB, over time
     f = np.linspace(0, sr / 2, len(avg)); keep = (f > fmin) & (f < fmax); c = avg[keep]
-    w = np.lib.stride_tricks.sliding_window_view(c, 10)          # lower envelope: local minima, then a smooth curve
+    win = max(10, int(round(env_hz / (sr / N_FFT))))            # consistent ~27 Hz window (10 bins at 44.1 kHz, 28 at 16 kHz)
+    w = np.lib.stride_tricks.sliding_window_view(c, win)        # lower envelope: local minima, then a smooth curve
     idx = np.unique(np.r_[0, w.argmin(1) + np.arange(len(w)), len(c) - 1])
     env = np.clip(interpolate.interp1d(idx, c[idx], kind="quadratic")(np.arange(len(c))), floor_db, None)
     fp = np.clip(c - env, 0, max_db)

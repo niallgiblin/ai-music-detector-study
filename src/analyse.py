@@ -18,14 +18,14 @@ def load(which):
     return s
 
 
-def wilson(k, n):
-    return proportion_confint(k, n, method="wilson")
+def wilson(k, n, alpha=0.05):
+    return proportion_confint(k, n, alpha=alpha, method="wilson")
 
 
-def newcombe_paired(b, c, both, neither):
-    """95% interval for a paired difference in rates (Newcombe 1998, method 10). b: only test flagged; c: only control."""
+def newcombe_paired(b, c, both, neither, alpha=0.05):
+    """(1-alpha) interval for a paired difference in rates (Newcombe 1998, method 10). b: only test flagged; c: only control."""
     n = b + c + both + neither; p1, p2 = (both + b) / n, (both + c) / n
-    l1, u1 = wilson(both + b, n); l2, u2 = wilson(both + c, n)
+    l1, u1 = wilson(both + b, n, alpha=alpha); l2, u2 = wilson(both + c, n, alpha=alpha)
     A = (both + b) * (c + neither) * (both + c) * (b + neither)
     num = both * neither - b * c
     num = max(num - n / 2, 0) if num > 0 else num               # Newcombe's continuity correction
@@ -34,12 +34,16 @@ def newcombe_paired(b, c, both, neither):
     return d, d - np.sqrt(max(0, (p1 - l1) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2) + (u2 - p2) ** 2)), d + np.sqrt(max(0, (u1 - p1) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2) + (p2 - l2) ** 2))
 
 
-def compare(test, ctrl, thr, rng):
+def compare(test, ctrl, thr, rng, n_family=3):
     t, c = test > thr, ctrl > thr
     b, cc, both, nei = int((t & ~c).sum()), int((~t & c).sum()), int((t & c).sum()), int((~t & ~c).sum())
-    d, lo, hi = newcombe_paired(b, cc, both, nei)
+    d, lo, hi = newcombe_paired(b, cc, both, nei, alpha=0.05)
+    _, lo_adj, hi_adj = newcombe_paired(b, cc, both, nei, alpha=0.05 / max(1, n_family))
+    _, _, hi_ni95 = newcombe_paired(b, cc, both, nei, alpha=0.10)   # one-sided 95% non-inferiority upper bound
     diff = logit(test) - logit(ctrl); boot = np.median(rng.choice(diff, (4000, len(diff))), axis=1)
-    return dict(n=len(t), test_rate=t.mean(), ctrl_rate=c.mean(), only_test=b, only_ctrl=cc, diff=d, lo=lo, hi=hi,
+    return dict(n=len(t), test_rate=t.mean(), ctrl_rate=c.mean(), only_test=b, only_ctrl=cc,
+                diff=d, lo=lo, hi=hi, lo_adj=lo_adj, hi_adj=hi_adj, hi_ni95=hi_ni95,
+                ni_pass_5pct=bool(hi < 0.05), ni_pass_5pct_adj=bool(hi_adj < 0.05),
                 p_mcnemar=stats.binomtest(b, b + cc, 0.5).pvalue if b + cc else 1.0,
                 logit_shift=np.median(diff), shift_lo=np.percentile(boot, 2.5), shift_hi=np.percentile(boot, 97.5),
                 p_wilcoxon=stats.wilcoxon(diff).pvalue if np.any(diff) else 1.0)
@@ -58,8 +62,8 @@ def main():
         return d.loc[d.set == "ai_sonics", col].values, d.loc[d.set != "ai_sonics", col].values
 
     cols = {"clips": ["spec_a5_mean", "spec_a5_max", "spec_g5_mean", "spec_g5_max", "fourier_codec", "fourier_sonics"],
-            "medleys": ["spec_a120", "spec_g120", "spec_a5_mean", "fourier_codec", "fourier_sonics"],
-            "mixes": ["spec_a120", "spec_g120", "spec_a5_mean", "fourier_codec", "fourier_sonics"]}
+            "medleys": ["spec_a120", "spec_g120", "spec_a5_mean", "spec_g5_mean", "fourier_codec", "fourier_sonics"],
+            "mixes": ["spec_a120", "spec_g120", "spec_a5_mean", "spec_g5_mean", "fourier_codec", "fourier_sonics"]}
     gate, rates, tests = [], [], []
     for which, cs in cols.items():
         if not (R / f"scores_{which}.csv").exists(): print("not scored yet:", which); continue
@@ -78,7 +82,8 @@ def main():
                         rates.append(dict(level=which, gain=lv, detector=col, threshold=tname, cond=c, n=len(w), flagged=k, rate=k / len(w), lo=lo, hi=hi, median_score=w[c].median()))
                     pairs = [("primary", f"nam_{x}", f"conv_{x}") for x in M.TONES] + [("secondary", f"rig_{x}", f"conv_{x}") for x in M.TONES] + [("sensitivity", c, "conv_crunch") for c in ("codec_encodec",)]
                     for fam, a, b in pairs:
-                        if a in w and b in w: tests.append(dict(level=which, gain=lv, detector=col, threshold=tname, family=fam, test=a, control=b, **compare(w[a].values, w[b].values, t, rng)))
+                        nfam = 3 if fam in ("primary", "secondary") else 1
+                        if a in w and b in w: tests.append(dict(level=which, gain=lv, detector=col, threshold=tname, family=fam, test=a, control=b, **compare(w[a].values, w[b].values, t, rng, n_family=nfam)))
     T = pd.DataFrame(tests)
     for c in ("p_mcnemar", "p_wilcoxon"):
         T[c + "_holm"] = T.groupby(["level", "gain", "detector", "threshold", "family"])[c].transform(lambda p: multipletests(p, method="holm")[1])
