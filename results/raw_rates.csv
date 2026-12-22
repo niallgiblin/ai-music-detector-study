@@ -1,0 +1,275 @@
+level,detector,threshold,cond,n,rate
+clips,spec_a5_nomp3_mean,0.5,codec_encodec,240,0.03333333333333333
+clips,spec_a5_nomp3_mean,0.5,conv_clean,240,0.13333333333333333
+clips,spec_a5_nomp3_mean,0.5,conv_crunch,240,0.14583333333333334
+clips,spec_a5_nomp3_mean,0.5,conv_high,240,0.15
+clips,spec_a5_nomp3_mean,0.5,di,240,0.22083333333333333
+clips,spec_a5_nomp3_mean,0.5,nam_clean,240,0.12916666666666668
+clips,spec_a5_nomp3_mean,0.5,nam_crunch,240,0.14583333333333334
+clips,spec_a5_nomp3_mean,0.5,nam_high,240,0.15
+clips,spec_a5_nomp3_mean,0.5,rig_clean,240,0.03333333333333333
+clips,spec_a5_nomp3_mean,0.5,rig_crunch,240,0.0
+clips,spec_a5_nomp3_mean,0.5,rig_high,240,0.008333333333333333
+clips,spec_a5_nomp3_mean,95% recall,codec_encodec,240,0.0
+clips,spec_a5_nomp3_mean,95% recall,conv_clean,240,0.008333333333333333
+clips,spec_a5_nomp3_mean,95% recall,conv_crunch,240,0.029166666666666667
+clips,spec_a5_nomp3_mean,95% recall,conv_high,240,0.025
+clips,spec_a5_nomp3_mean,95% recall,di,240,0.0375
+clips,spec_a5_nomp3_mean,95% recall,nam_clean,240,0.008333333333333333
+clips,spec_a5_nomp3_mean,95% recall,nam_crunch,240,0.025
+clips,spec_a5_nomp3_mean,95% recall,nam_high,240,0.029166666666666667
+clips,spec_a5_nomp3_mean,95% recall,rig_clean,240,0.0
+clips,spec_a5_nomp3_mean,95% recall,rig_crunch,240,0.0
+clips,spec_a5_nomp3_mean,95% recall,rig_high,240,0.0
+clips,spec_a5_nomp3_max,0.5,codec_encodec,240,0.2375
+clips,spec_a5_nomp3_max,0.5,conv_clean,240,0.35
+clips,spec_a5_nomp3_max,0.5,conv_crunch,240,0.42916666666666664
+clips,spec_a5_nomp3_max,0.5,conv_high,240,0.48333333333333334
+clips,spec_a5_nomp3_max,0.5,di,240,0.5416666666666666
+clips,spec_a5_nomp3_max,0.5,nam_clean,240,0.3625
+clips,spec_a5_nomp3_max,0.5,nam_crunch,240,0.4083333333333333
+clips,spec_a5_nomp3_max,0.5,nam_high,240,0.5083333333333333
+clips,spec_a5_nomp3_max,0.5,rig_clean,240,0.18333333333333332
+clips,spec_a5_nomp3_max,0.5,rig_crunch,240,0.016666666666666666
+clips,spec_a5_nomp3_max,0.5,rig_high,240,0.1125
+clips,spec_a5_nomp3_max,95% recall,codec_encodec,240,0.05416666666666667
+clips,spec_a5_nomp3_max,95% recall,conv_clean,240,0.075
+clips,spec_a5_nomp3_max,95% recall,conv_crunch,240,0.11666666666666667
+clips,spec_a5_nomp3_max,95% recall,conv_high,240,0.16666666666666666
+clips,spec_a5_nomp3_max,95% recall,di,240,0.16666666666666666
+clips,spec_a5_nomp3_max,95% recall,nam_clean,240,0.07916666666666666
+clips,spec_a5_nomp3_max,95% recall,nam_crunch,240,0.1125
+clips,spec_a5_nomp3_max,95% recall,nam_high,240,0.21666666666666667
+clips,spec_a5_nomp3_max,95% recall,rig_clean,240,0.025
+clips,spec_a5_nomp3_max,95% recall,rig_crunch,240,0.0
+clips,spec_a5_nomp3_max,95% recall,rig_high,240,0.008333333333333333
+clips,spec_g5_nomp3_mean,0.5,codec_encodec,240,0.008333333333333333
+clips,spec_g5_nomp3_mean,0.5,conv_clean,240,0.029166666666666667
+clips,spec_g5_nomp3_mean,0.5,conv_crunch,240,0.058333333333333334
+clips,spec_g5_nomp3_mean,0.5,conv_high,240,0.004166666666666667
+clips,spec_g5_nomp3_mean,0.5,di,240,0.1375
+clips,spec_g5_nomp3_mean,0.5,nam_clean,240,0.025
+clips,spec_g5_nomp3_mean,0.5,nam_crunch,240,0.05416666666666667
+clips,spec_g5_nomp3_mean,0.5,nam_high,240,0.004166666666666667
+clips,spec_g5_nomp3_mean,0.5,rig_clean,240,0.0
+clips,spec_g5_nomp3_mean,0.5,rig_crunch,240,0.0
+clips,spec_g5_nomp3_mean,0.5,rig_high,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,codec_encodec,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,conv_clean,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,conv_crunch,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,conv_high,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,di,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,nam_clean,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,nam_crunch,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,nam_high,240,0.004166666666666667
+clips,spec_g5_nomp3_mean,95% recall,rig_clean,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,rig_crunch,240,0.0
+clips,spec_g5_nomp3_mean,95% recall,rig_high,240,0.0
+clips,spec_g5_nomp3_max,0.5,codec_encodec,240,0.1375
+clips,spec_g5_nomp3_max,0.5,conv_clean,240,0.20416666666666666
+clips,spec_g5_nomp3_max,0.5,conv_crunch,240,0.275
+clips,spec_g5_nomp3_max,0.5,conv_high,240,0.09166666666666666
+clips,spec_g5_nomp3_max,0.5,di,240,0.44166666666666665
+clips,spec_g5_nomp3_max,0.5,nam_clean,240,0.20833333333333334
+clips,spec_g5_nomp3_max,0.5,nam_crunch,240,0.25833333333333336
+clips,spec_g5_nomp3_max,0.5,nam_high,240,0.1
+clips,spec_g5_nomp3_max,0.5,rig_clean,240,0.07083333333333333
+clips,spec_g5_nomp3_max,0.5,rig_crunch,240,0.020833333333333332
+clips,spec_g5_nomp3_max,0.5,rig_high,240,0.016666666666666666
+clips,spec_g5_nomp3_max,95% recall,codec_encodec,240,0.0
+clips,spec_g5_nomp3_max,95% recall,conv_clean,240,0.0
+clips,spec_g5_nomp3_max,95% recall,conv_crunch,240,0.0
+clips,spec_g5_nomp3_max,95% recall,conv_high,240,0.0
+clips,spec_g5_nomp3_max,95% recall,di,240,0.0125
+clips,spec_g5_nomp3_max,95% recall,nam_clean,240,0.0
+clips,spec_g5_nomp3_max,95% recall,nam_crunch,240,0.0
+clips,spec_g5_nomp3_max,95% recall,nam_high,240,0.0
+clips,spec_g5_nomp3_max,95% recall,rig_clean,240,0.0
+clips,spec_g5_nomp3_max,95% recall,rig_crunch,240,0.0
+clips,spec_g5_nomp3_max,95% recall,rig_high,240,0.0
+medleys,spec_a120_nomp3,0.5,codec_encodec,47,0.0
+medleys,spec_a120_nomp3,0.5,conv_clean,47,0.0
+medleys,spec_a120_nomp3,0.5,conv_crunch,47,0.0
+medleys,spec_a120_nomp3,0.5,conv_high,47,0.0
+medleys,spec_a120_nomp3,0.5,di,47,0.0
+medleys,spec_a120_nomp3,0.5,nam_clean,47,0.0
+medleys,spec_a120_nomp3,0.5,nam_crunch,47,0.0
+medleys,spec_a120_nomp3,0.5,nam_high,47,0.0
+medleys,spec_a120_nomp3,0.5,rig_clean,47,0.0
+medleys,spec_a120_nomp3,0.5,rig_crunch,47,0.0
+medleys,spec_a120_nomp3,0.5,rig_high,47,0.0
+medleys,spec_a120_nomp3,95% recall,codec_encodec,47,0.0
+medleys,spec_a120_nomp3,95% recall,conv_clean,47,0.0
+medleys,spec_a120_nomp3,95% recall,conv_crunch,47,0.0
+medleys,spec_a120_nomp3,95% recall,conv_high,47,0.0
+medleys,spec_a120_nomp3,95% recall,di,47,0.0
+medleys,spec_a120_nomp3,95% recall,nam_clean,47,0.0
+medleys,spec_a120_nomp3,95% recall,nam_crunch,47,0.0
+medleys,spec_a120_nomp3,95% recall,nam_high,47,0.0
+medleys,spec_a120_nomp3,95% recall,rig_clean,47,0.0
+medleys,spec_a120_nomp3,95% recall,rig_crunch,47,0.0
+medleys,spec_a120_nomp3,95% recall,rig_high,47,0.0
+medleys,spec_g120_nomp3,0.5,codec_encodec,47,0.0
+medleys,spec_g120_nomp3,0.5,conv_clean,47,0.0
+medleys,spec_g120_nomp3,0.5,conv_crunch,47,0.0
+medleys,spec_g120_nomp3,0.5,conv_high,47,0.0
+medleys,spec_g120_nomp3,0.5,di,47,0.0851063829787234
+medleys,spec_g120_nomp3,0.5,nam_clean,47,0.0
+medleys,spec_g120_nomp3,0.5,nam_crunch,47,0.0
+medleys,spec_g120_nomp3,0.5,nam_high,47,0.0
+medleys,spec_g120_nomp3,0.5,rig_clean,47,0.02127659574468085
+medleys,spec_g120_nomp3,0.5,rig_crunch,47,0.0
+medleys,spec_g120_nomp3,0.5,rig_high,47,0.0
+medleys,spec_g120_nomp3,95% recall,codec_encodec,47,0.0
+medleys,spec_g120_nomp3,95% recall,conv_clean,47,0.0
+medleys,spec_g120_nomp3,95% recall,conv_crunch,47,0.0
+medleys,spec_g120_nomp3,95% recall,conv_high,47,0.0
+medleys,spec_g120_nomp3,95% recall,di,47,0.02127659574468085
+medleys,spec_g120_nomp3,95% recall,nam_clean,47,0.0
+medleys,spec_g120_nomp3,95% recall,nam_crunch,47,0.0
+medleys,spec_g120_nomp3,95% recall,nam_high,47,0.0
+medleys,spec_g120_nomp3,95% recall,rig_clean,47,0.0
+medleys,spec_g120_nomp3,95% recall,rig_crunch,47,0.0
+medleys,spec_g120_nomp3,95% recall,rig_high,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,codec_encodec,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,conv_clean,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,conv_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,conv_high,47,0.02127659574468085
+medleys,spec_a5_nomp3_mean,0.5,di,47,0.0425531914893617
+medleys,spec_a5_nomp3_mean,0.5,nam_clean,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,nam_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,nam_high,47,0.0425531914893617
+medleys,spec_a5_nomp3_mean,0.5,rig_clean,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,rig_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,0.5,rig_high,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,codec_encodec,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,conv_clean,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,conv_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,conv_high,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,di,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,nam_clean,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,nam_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,nam_high,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,rig_clean,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,rig_crunch,47,0.0
+medleys,spec_a5_nomp3_mean,95% recall,rig_high,47,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,codec_encodec,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,conv_clean,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,conv_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,conv_high,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,nam_clean,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,nam_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,nam_high,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,rig_clean,146,0.00684931506849315
+mixes 0 LU,spec_a120_nomp3,0.5,rig_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,0.5,rig_high,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,codec_encodec,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,conv_clean,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,conv_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,conv_high,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,nam_clean,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,nam_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,nam_high,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,rig_clean,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,rig_crunch,146,0.0
+mixes 0 LU,spec_a120_nomp3,95% recall,rig_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,0.5,codec_encodec,146,0.04794520547945205
+mixes 0 LU,spec_g120_nomp3,0.5,conv_clean,146,0.0410958904109589
+mixes 0 LU,spec_g120_nomp3,0.5,conv_crunch,146,0.0273972602739726
+mixes 0 LU,spec_g120_nomp3,0.5,conv_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,0.5,nam_clean,146,0.0410958904109589
+mixes 0 LU,spec_g120_nomp3,0.5,nam_crunch,146,0.0273972602739726
+mixes 0 LU,spec_g120_nomp3,0.5,nam_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,0.5,rig_clean,146,0.08904109589041095
+mixes 0 LU,spec_g120_nomp3,0.5,rig_crunch,146,0.0
+mixes 0 LU,spec_g120_nomp3,0.5,rig_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,codec_encodec,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,conv_clean,146,0.00684931506849315
+mixes 0 LU,spec_g120_nomp3,95% recall,conv_crunch,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,conv_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,nam_clean,146,0.00684931506849315
+mixes 0 LU,spec_g120_nomp3,95% recall,nam_crunch,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,nam_high,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,rig_clean,146,0.00684931506849315
+mixes 0 LU,spec_g120_nomp3,95% recall,rig_crunch,146,0.0
+mixes 0 LU,spec_g120_nomp3,95% recall,rig_high,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,0.5,codec_encodec,146,0.0136986301369863
+mixes 0 LU,spec_a5_nomp3_mean,0.5,conv_clean,146,0.0136986301369863
+mixes 0 LU,spec_a5_nomp3_mean,0.5,conv_crunch,146,0.0273972602739726
+mixes 0 LU,spec_a5_nomp3_mean,0.5,conv_high,146,0.0273972602739726
+mixes 0 LU,spec_a5_nomp3_mean,0.5,nam_clean,146,0.0136986301369863
+mixes 0 LU,spec_a5_nomp3_mean,0.5,nam_crunch,146,0.02054794520547945
+mixes 0 LU,spec_a5_nomp3_mean,0.5,nam_high,146,0.0273972602739726
+mixes 0 LU,spec_a5_nomp3_mean,0.5,rig_clean,146,0.00684931506849315
+mixes 0 LU,spec_a5_nomp3_mean,0.5,rig_crunch,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,0.5,rig_high,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,codec_encodec,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,conv_clean,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,conv_crunch,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,conv_high,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,nam_clean,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,nam_crunch,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,nam_high,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,rig_clean,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,rig_crunch,146,0.0
+mixes 0 LU,spec_a5_nomp3_mean,95% recall,rig_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,codec_encodec,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,conv_clean,146,0.0136986301369863
+mixes -6 LU,spec_a120_nomp3,0.5,conv_crunch,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,conv_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,nam_clean,146,0.0136986301369863
+mixes -6 LU,spec_a120_nomp3,0.5,nam_crunch,146,0.00684931506849315
+mixes -6 LU,spec_a120_nomp3,0.5,nam_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,rig_clean,146,0.02054794520547945
+mixes -6 LU,spec_a120_nomp3,0.5,rig_crunch,146,0.0
+mixes -6 LU,spec_a120_nomp3,0.5,rig_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,codec_encodec,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,conv_clean,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,conv_crunch,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,conv_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,nam_clean,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,nam_crunch,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,nam_high,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,rig_clean,146,0.00684931506849315
+mixes -6 LU,spec_a120_nomp3,95% recall,rig_crunch,146,0.0
+mixes -6 LU,spec_a120_nomp3,95% recall,rig_high,146,0.0
+mixes -6 LU,spec_g120_nomp3,0.5,codec_encodec,146,0.07534246575342465
+mixes -6 LU,spec_g120_nomp3,0.5,conv_clean,146,0.0684931506849315
+mixes -6 LU,spec_g120_nomp3,0.5,conv_crunch,146,0.0958904109589041
+mixes -6 LU,spec_g120_nomp3,0.5,conv_high,146,0.0
+mixes -6 LU,spec_g120_nomp3,0.5,nam_clean,146,0.07534246575342465
+mixes -6 LU,spec_g120_nomp3,0.5,nam_crunch,146,0.07534246575342465
+mixes -6 LU,spec_g120_nomp3,0.5,nam_high,146,0.0
+mixes -6 LU,spec_g120_nomp3,0.5,rig_clean,146,0.08904109589041095
+mixes -6 LU,spec_g120_nomp3,0.5,rig_crunch,146,0.0136986301369863
+mixes -6 LU,spec_g120_nomp3,0.5,rig_high,146,0.00684931506849315
+mixes -6 LU,spec_g120_nomp3,95% recall,codec_encodec,146,0.00684931506849315
+mixes -6 LU,spec_g120_nomp3,95% recall,conv_clean,146,0.00684931506849315
+mixes -6 LU,spec_g120_nomp3,95% recall,conv_crunch,146,0.0
+mixes -6 LU,spec_g120_nomp3,95% recall,conv_high,146,0.0
+mixes -6 LU,spec_g120_nomp3,95% recall,nam_clean,146,0.0136986301369863
+mixes -6 LU,spec_g120_nomp3,95% recall,nam_crunch,146,0.0
+mixes -6 LU,spec_g120_nomp3,95% recall,nam_high,146,0.0
+mixes -6 LU,spec_g120_nomp3,95% recall,rig_clean,146,0.0136986301369863
+mixes -6 LU,spec_g120_nomp3,95% recall,rig_crunch,146,0.0
+mixes -6 LU,spec_g120_nomp3,95% recall,rig_high,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,0.5,codec_encodec,146,0.00684931506849315
+mixes -6 LU,spec_a5_nomp3_mean,0.5,conv_clean,146,0.00684931506849315
+mixes -6 LU,spec_a5_nomp3_mean,0.5,conv_crunch,146,0.02054794520547945
+mixes -6 LU,spec_a5_nomp3_mean,0.5,conv_high,146,0.0273972602739726
+mixes -6 LU,spec_a5_nomp3_mean,0.5,nam_clean,146,0.00684931506849315
+mixes -6 LU,spec_a5_nomp3_mean,0.5,nam_crunch,146,0.0136986301369863
+mixes -6 LU,spec_a5_nomp3_mean,0.5,nam_high,146,0.0273972602739726
+mixes -6 LU,spec_a5_nomp3_mean,0.5,rig_clean,146,0.00684931506849315
+mixes -6 LU,spec_a5_nomp3_mean,0.5,rig_crunch,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,0.5,rig_high,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,codec_encodec,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,conv_clean,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,conv_crunch,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,conv_high,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,nam_clean,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,nam_crunch,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,nam_high,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,rig_clean,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,rig_crunch,146,0.0
+mixes -6 LU,spec_a5_nomp3_mean,95% recall,rig_high,146,0.0

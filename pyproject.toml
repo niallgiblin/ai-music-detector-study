@@ -1,0 +1,19 @@
+[project]
+name = "ai-music-detector-study"
+version = "0.1.0"
+description = "Do open AI-music detectors flag human guitar that passed through neural processing?"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy", "scipy", "pandas", "statsmodels", "scikit-learn", "matplotlib",
+    "torch", "torchaudio", "transformers", "huggingface-hub", "timm", "librosa",
+    "soundfile", "soxr", "pyloudnorm", "pedalboard", "remotezip", "requests", "tqdm",
+    "demucs==4.1.0",
+    "mido",
+    "anticipation @ git+https://github.com/jthickstun/anticipation@af37397",
+    "neural-amp-modeler @ git+https://github.com/sdatkinson/neural-amp-modeler@89d9a19",
+    "sonics @ git+https://github.com/awsaf49/sonics@9156ffa",
+]
+[tool.uv]
+package = false
+# demucs and sonics need incompatible PyTorch versions on Intel Macs
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'", "sys_platform == 'linux'"]
