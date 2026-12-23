@@ -3,7 +3,7 @@
 A paired test of open AI-music detectors on real guitar playing. The same takes go through a conventional amp simulator and through
 Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is the only thing that changes.
 
-> **Status, 22 Dec 2026: complete, except question 2 (Splice Variations), which needs a Splice subscription.**
+> **Status, 23 Dec 2026: complete through Stage D (neural amps, spectral forensics, studio tools, WhyFlagged, automated mastering, vocal pitch correction, and 2025–2026 AI generators), except question 2 (Splice Variations), whose 9-detector + WhyFlagged solo/mix scorer is ready for user-supplied Splice files.**
 
 ## Answers
 
@@ -16,15 +16,16 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
-## The three follow-on stages
+## The four follow-on stages
 
-The study above asks about neural guitar amps. Three later stages widen it:
+The study above asks about neural guitar amps. Four later stages widen it:
 
 | Stage | Question | Short answer |
 | --- | --- | --- |
 | [A: forensics](STAGE_A_FORENSICS.md) | Can the Fourier detector be fooled, and can it say *why* it flagged something? | **Yes, and only partly.** A 1% speed change defeats it. A regular comb alone does not mean AI, because mains hum and held synth notes leave one too. |
 | [B: studio tools](STAGE_B_TOOLCHAIN.md) | Do other tools get human music flagged: LSTM amps, stem separators, voice changers, plain effects? | **Some do.** LSTM amps do not. HTDemucs stems do on one of nine detectors, and a held synth chord on two. Voice conversion was not flagged significantly more, but leaves the clearest mark. |
 | [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. |
+| [D: mastering, tuning & 2025–2026 AI](STAGE_D_PRODUCER_TOOLS.md) | Do automated mastering or vocal pitch correction get human music flagged — and do 2024 detectors still catch Suno v4.5–v5.5, modern Udio, and ACE-Step 3.5B? | **Mastering & pitch correction: no significant increase** (`0%` combs in `WhyFlagged`, even when mastered to a Suno v5.5 reference). **Modern AI:** `SpecTTTra` collapses to `0-18%` on Suno v4.5–v5.5, and `lofcz`/`fourier_sonics` miss `93-100%` of local `ACE-Step 3.5B` WAVs — while frozen `WhyFlagged` catches **`100%` of `ACE-Step 3.5B`** (`86.13 Hz`) and **`92-100%` of `48 kHz` Suno v4.5–v5.5** (`200/400 Hz`) zero-shot. |
 
 ```bash
 .venv/bin/python -m whyflagged scan song.wav --html report.html
@@ -187,15 +188,15 @@ Background and sources are in [RESEARCH.md](RESEARCH.md).
 - **The 5 s SpecTTTra models are the weaker published ones.** The strong 120 s models need long audio, so clips were joined into 47 medleys. That is too few to rule out a 5-point effect.
 - **The composition test covers one generator**, guitar only. Playing and transcription were simulated with error levels I assumed.
 
-## Test your own files
+## Test your own files (including Splice Variations)
 
-Put matching file names in two folders, for example Splice originals and their Variations:
+Put matching `(original, variation)` files in `data/splice/original/` and `data/splice/variation/` (exact filename, exact stem, or `*_variation` / `*_var` / `*_ai` suffix):
 
 ```bash
 .venv/bin/python src/pairs.py data/splice/original data/splice/variation
 ```
 
-It prints flag rates, the paired difference and intervals. Files under 5 s are looped. About 30 pairs will show a large effect. Ruling out a 5-point one takes at least 75, and more if any get flagged.
+[src/pairs.py](src/pairs.py) scores all **nine open study detectors** plus **`WhyFlagged`** physical comb and cutoff diagnostics, both **solo** (looping clips `< 5 s` without zero-padding) and **`-6 LU` inside 30 s human MUSDB mixes**, writing `results/scores_pairs.csv` and `results/summary_pairs.csv`. About 30 pairs will show a large effect; ruling out a `< +5`-point effect takes at least 75.
 
 ## Licence
 

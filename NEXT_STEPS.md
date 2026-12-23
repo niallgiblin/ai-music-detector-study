@@ -1,39 +1,34 @@
 # Decision and next steps
 
-Written 22 Dec 2026. Results and evidence are in [README.md](README.md).
+Updated 23 Dec 2026 after completing Stages A–D ([README.md](README.md), [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md), [STAGE_B_TOOLCHAIN.md](STAGE_B_TOOLCHAIN.md), [whyflagged/README.md](whyflagged/README.md), [STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)).
 
-## Should you build the pre-flight plugin?
+## What the full study + Stages A–D establish
 
-**Not around neural amps.** NAM did not get human guitar or human mixes flagged in any way that would matter to a user.
+1. **Safe studio tools (human music stays safe across open detectors & `WhyFlagged`):**
+   - **Neural guitar amps (WaveNet NAM & LSTM GuitarML/AIDA-X):** No meaningful increase solo or in mixes (`< +4.3` points upper bound; no transposed-convolution upsamplers, `0%` decoder combs).
+   - **Automated reference mastering (`Matchering 2.0`) & aggressive `OTT + -8 LUFS` loudness mastering:** No significant increase (`<= +4.1` points upper bound with human reference or OTT; `0%` decoder combs even when tonal-matched to a **Suno v5.5** AI reference track).
+   - **Non-neural vocal pitch correction (`Praat TD-PSOLA`, natural Melodyne-style & `0 ms` hard Auto-Tune):** No statistically significant binary increase (`p_holm >= 0.25`) and `0%` false decoder attributions in `WhyFlagged` (`WhyFlagged`'s dominance check rejects all `33%` bare-vocal hard Auto-Tune pitch combs as musical notes).
+2. **Genuine false-flag & attribution hazards for human producers (what [WhyFlagged](whyflagged/README.md) now catches locally):**
+   - **Silence padding on short uploads:** Up to `98%` of human songs false-flagged by `120 s` `SpecTTTra` models.
+   - **Neural codecs & transposed-convolution vocoders/separators:** Passing a stem through EnCodec (`+15` to `+21` points in mixes), `HTDemucs` (`14-18%` of bare stems flagged by `AST-60s`; `86.13 Hz` comb), or `BigVGAN` / `Seed-VC` AI voice conversion (`86.13 Hz` comb visible in `51%` of full mixes).
+   - **Sustained sawtooth synth chords:** Fool shift-invariant cepstral detectors (`20-67%` false flags), but **not** `WhyFlagged` (`0%` false decoder attributions).
+   - **Bare stems & low-bitrate `16 kHz` MP3 exports:** Up to `39%` false flags on bare human vocals and `97-100%` on naive band-mismatched Fourier fits.
+3. **The 2025–2026 detector arms race ([STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)):**
+   - Supervised 2024 spectrogram classifiers (`SpecTTTra`) collapse to **`0-18%`** recall on **Suno v4.5, v5 and v5.5**, and empirical Suno/Udio spectral fits (`lofcz`, `fourier_sonics`) drop to **`0-7%`** on uncompressed open-weights **`ACE-Step 3.5B`** WAVs.
+   - Frozen, zero-training **`WhyFlagged`** catches **`100%` (`30 / 30`) of `ACE-Step 3.5B` WAVs** (`86.13 Hz` HiFi-GAN grid) and **`92.5-100%` of `48 kHz` Suno v4.5–v5.5** (`200 / 400 Hz` codec grid), while non-comb decoders (**modern stereo Udio**, `0%` comb) still require learned audio classifiers (`AST-60s`: `98-100%`).
 
-**The broader idea is still open**, with a different list of checks. What did trigger false flags here:
+## Remaining optional tests that require your accounts or hardware
 
-| Check | Evidence | Could a plugin fix it? |
-| --- | --- | --- |
-| Short clip padded with silence | up to 98% of human songs flagged | Yes: warn, or loop instead of padding |
-| Stem that went through a neural codec | Fourier detectors: 100% of solo clips (codec-fitted), 12-25 points more mixes | Warn only |
-| Stem separation (HTDemucs) | leaves clear peaks; not flagged today, but a detector fitted on it gets 98% of vocal pairs right | Warn only |
-| Bare stem scanned instead of the song | 39% of real vocals flagged by one model | Yes: scan the full mix |
-| Low-bitrate 16 kHz MP3 | 97-100% flagged by a detector trained without matching formats | Yes: check the export |
-
-**Two reasons for caution before building**
-1. All of this is on open detectors. Distributors use private ones, and nothing here shows they fail the same way.
-2. Deezer's Fourier method is non-commercial (CC BY-NC) with two patent applications. Get legal advice before shipping anything based on it.
-
-**Cheapest next test:** send a few human tracks that these detectors flag, and a few they pass, to one commercial detector. If its false flags have the same causes, the plugin has a case.
-Use tracks you own. The files in this study are not licensed for upload.
-
-## What needs you
-
-1. **Splice pairs (question 2).** The most valuable missing piece. About 30 originals, each with a Variation, same file name in both folders:
-   `data/splice/original/` and `data/splice/variation/`. Then run `.venv/bin/python src/pairs.py data/splice/original data/splice/variation`.
-   30 pairs show a large effect. Ruling out a small one takes at least 75.
-2. **Your own DI takes (optional).** Around 20, as `data/egdb_di/1001.wav` onwards, then re-render. Tests whether the result holds for your playing and pickups.
-3. **ToneX (optional).** Needs its app. It is a different neural model, so the NAM result may not carry over.
-
-**Not worth your time: playing the AI-written guitar parts.** This was the plan's stretch goal, and the pre-check settles it without manual recording hours. After rendering the MIDI pairs to guitar audio and transcribing them back with Spotify's Basic Pitch, both scores drop to chance (AUC 0.53). See README, follow-up D.
-
-## Housekeeping
-
-- `data/` takes about 44 GB. `data/final*`, `data/amp_raw` and the song folders can be rebuilt from the scripts. Keep `data/fp` (about 0.9 GB) and `data/nam_models`: they are the slow parts to remake.
-- The folder is tracked in git (`4a86e37` untouched Dec 22 baseline, followed by the post-audit DSP, dataset and statistical fixes). `.gitignore` excludes audio, environments and logs.
+1. **Splice Variations (Question 2 — ready drop-in folder):**
+   Download ~30–75 `(original, variation)` sample pairs from Splice into the pre-created folders:
+   - `data/splice/original/<name>.wav`
+   - `data/splice/variation/<name>.wav` (same filename, same stem, or `<stem>_variation.wav`)
+   Then run:
+   ```bash
+   .venv/bin/python src/pairs.py data/splice/original data/splice/variation
+   ```
+   This automatically scores all **9 study detectors + `WhyFlagged`** both **solo** and **`-6 LU` inside 30 s human MUSDB mixes**, outputting `results/scores_pairs.csv` and `results/summary_pairs.csv`.
+2. **Commercial VST3/AU renders (optional):**
+   If you later install commercial **iZotope Ozone**, **Celemony Melodyne**, **Antares Auto-Tune**, or **IK ToneX**, render 30+ before/after pairs and pass the two folders directly to `src/pairs.py` (or `python -m whyflagged compare before.wav after.wav`) to verify they match our open `Matchering` / `OTT` / `TD-PSOLA` / `NAM` findings.
+3. **Commercial distributor detector spot-check (optional):**
+   Submit a handful of your *own* original tracks (never third-party dataset audio) with and without specific neural steps to a commercial detector API (e.g. IRCAM Amplify or ACRCloud) to test whether private classifiers mirror the open detectors studied here.

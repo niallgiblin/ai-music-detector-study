@@ -40,3 +40,13 @@ The same nine detectors and quality gates (at least 80% of AI controls and at mo
 
 - Paired human sets (`master`, n = 135; `pitch`, n = 49): exact McNemar (Holm-corrected across conditions within each set and detector), Newcombe 95% intervals (pairwise and Bonferroni family-wise), and Wilcoxon logit-score shifts, identical to `analyse_stage_b.py`.
 - `modern_gen` (unpaired positive sets, n = 30-40 per generator): flag rate (recall) at threshold 0.5 with Wilson 95% intervals across all 9 detectors + `WhyFlagged` comb/cutoff rates, compared side-by-side against SONICS `chirp-v3`, `chirp-v3.5` and `udio-120s`.
+
+## Later changes
+
+Logged 23 Dec 2026, all made before the affected material was scored:
+
+- **ACE-Step render settings.** Final renders use 27 Euler steps (ACE-Step's fast preset, not 40), 31 s duration (so a full 30 s is available unpadded), the transformer in bfloat16 and the DCAE/vocoder in float32, and `decode_overlap` (the plain decoder ran out of unified memory on the 16 GB M2). Track 01 was re-rendered under these settings. A 48 kHz export of track 01 was only used to check that resampling does not change the WhyFlagged verdict.
+- **ACE-Step track count.** `acestep_wav` is 30 tracks scored at 30 s, and its 120 s rows repeat the same audio looped. Treat its 30 s row as the primary result.
+- **Gate row for WhyFlagged.** WhyFlagged is not a Suno classifier, so its gate row only requires <= 10% human false flags.
+- **Extra scoring outputs.** `_nomp3` SpecTTTra / Fourier / lofcz variants were added for `modern_gen`; these were in the protocol text but not in the table.
+- **Suno comb wording.** Suno v4.5-v5.5 combs were attributed by frozen WhyFlagged to the `encodec_family` label via 400 Hz teeth (dominant spacing 200 Hz). The label names the EnCodec family grid; it is not proof of an EnCodec decoder.
