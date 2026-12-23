@@ -13,6 +13,8 @@ dependencies = [
     "onnxruntime",
     "setuptools<81",
     "vocos",
+    "matchering",
+    "praat-parselmouth",
     "anticipation @ git+https://github.com/jthickstun/anticipation@af37397",
     "neural-amp-modeler @ git+https://github.com/sdatkinson/neural-amp-modeler@89d9a19",
     "sonics @ git+https://github.com/awsaf49/sonics@9156ffa",
