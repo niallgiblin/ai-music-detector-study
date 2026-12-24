@@ -8,7 +8,7 @@ The questions, sample sizes, loudness rules, nine open detectors, frozen `WhyFla
 | Question | Tested material | Result across 9 open detectors | `WhyFlagged` physical trace |
 | --- | --- | --- | --- |
 | **1. Automated mastering (`master`)** | 135 full-length (`>=140 s`) human MUSDB mixes mastered via `Matchering 2.0` (to either a human FMA reference or a **Suno v5.5 AI reference**) or aggressive 3-band `OTT + -8 LUFS` loudness limiting | **No significant increase on any detector** (`0 / 27` tests significant after Holm correction). Human-ref `Matchering` and `OTT + -8 LUFS` stay below **+4.1 points** (95% upper bound) on every detector. Suno-ref `Matchering` nudges `SpecTTTra alpha 120s` logits slightly (`+0.53`), adding `+2.2` points (`0% -> 2.2%`, `p_holm = 0.75`) | **0% decoder combs** (`0 / 135` in all three conditions — FIR match-EQ does **not** copy Suno's comb teeth onto human mixes) |
-| **2. Vocal pitch correction (`pitch`)** | 49 MUSDB 30 s singing excerpts tuned with `Praat TD-PSOLA` at transparent Melodyne-style settings (`70%` pull, `65%` vibrato kept) and `0 ms` hard chromatic Auto-Tune (`0%` vibrato), bare vocal and full mix | **No statistically significant increase** (`p_holm >= 0.25` across all 36 tests). Continuous scores nudge upward on `SpecTTTra 5s` and `AST-60s` (hard Auto-Tune in a mix reaches `+10.2` points on `ast60`, `4% -> 14%`, `p_holm = 0.25`, up to `+22` points open at `n = 49`) | **0% false decoder combs** (`0 / 49` in every condition; hard Auto-Tune raises pitched note combs to `33%` on bare vocals, and `WhyFlagged`'s dominance rule rejects **100%** as musical notes) |
+| **2. Vocal pitch correction (`pitch`)** | 49 MUSDB 30 s singing excerpts tuned with `Praat TD-PSOLA` at transparent Melodyne-style settings (`70%` pull, `65%` vibrato kept) and `0 ms` hard chromatic Auto-Tune (`0%` vibrato), bare vocal and full mix | **Yes, on one of nine detectors (corrected 24 Dec 2026).** The first 49 songs only hinted at it (2 flagged before, 7 after hard Auto-Tune in a mix, Holm p = 0.25). A follow-up on 135 songs with 60 s each confirms it for `AST-60s`: 6.7% flagged before, **14.1%** after hard Auto-Tune (p = 0.002) and **11.9%** after natural tuning (p = 0.016). The other eight detectors showed no significant increase in the first 49 songs. [Details](#follow-up-on-more-and-longer-songs-24-dec-2026) | **0% false decoder combs** (`0 / 49` in every condition; hard Auto-Tune raises pitched note combs to `33%` on bare vocals, and `WhyFlagged`'s dominance rule rejects **100%** as musical notes) |
 | **3. Modern AI generators (`modern_gen`)** | 190 tracks: **Suno v4.5 (`chirp-auk`, 40)**, **Suno v5 (`chirp-crow`, 40)**, **Suno v5.5 (`chirp-fenix`, 40)**, high-bitrate stereo **Udio (40)**, and local uncompressed **ACE-Step 3.5B WAVs (30)** across 10 genres | **`SpecTTTra` collapses** from `96-100%` on 2024 SONICS to **`0-5%`** on Suno v4.5, **`0%`** on Suno v5, **`5-18%`** on Suno v5.5, **`12-58%`** on modern stereo Udio, and **`10-37%`** on ACE-Step 3.5B. `lofcz` and `fourier_sonics` still catch commercial Suno/Udio (`65-100%` at 120 s) **but drop to `0%` and `3-7%` on ACE-Step 3.5B** | **Catches `100%` (`30 / 30`) of local ACE-Step 3.5B WAVs** (`86.13 Hz` HiFi-GAN grid) **and `92-100%` of 48 kHz Suno v4.5, v5 and v5.5** (`200 Hz` / `400 Hz` codec grid), with **zero retraining** (`0%` on Udio, which uses a non-comb decoder) |
 | **4. Paired samples / Splice (`src/pairs.py`)** | Drop-in `(original, variation)` folder scorer | Upgraded to all **9 study detectors + `WhyFlagged`**, evaluated both **solo** and **`-6 LU` inside 30 s human MUSDB mixes** | Reports exact decoder comb family, spacing (`Hz`) and encoder low-pass cutoff (`Hz`) per sample |
 
@@ -31,7 +31,27 @@ Every item is real human music from MUSDB18-HQ, loudness-normalised to `-14 LUFS
 - **Why hard Auto-Tune does not trigger `WhyFlagged` or `cepstral_codec`:** `0 ms` hard chromatic pitch correction (`autotune_hard`, `0%` vibrato) snaps voiced frames to exact 12-TET frequencies. On bare vocals, removing vibrato visibly increases harmonic comb regularity: `WhyFlagged`'s pitched/unidentified comb rate jumped from **`0.0%` (`0 / 49`)** on untouched and naturally tuned vocals (`melodyne_natural`, `70%` pull, `65%` vibrato kept) to **`32.7%` (`16 / 49`)** on `autotune_hard_vocal` (`median_z_other`: `4.48 -> 6.01`). Crucially:
   1. `WhyFlagged`'s dominance check (`SHARE`) rejected **16 of 16 (`100%`)** as musical notes (`unidentified`) rather than neural decoder grids (**`0.0%` false decoder attributions** across all vocal and mix conditions).
   2. Unlike Stage B's continuous held synth chord (`67%` flagged by `cepstral_codec`), a singer changes pitch across syllables, so no single harmonic spacing persists across the 30 s average (`cepstral_codec`: **`0.0%`** across every pitch-correction condition).
-- **Sub-threshold score shifts on spectrogram transformers:** No binary flag increase was statistically significant (`p_holm >= 0.25` across all tests), but TD-PSOLA phase-vocoder resynthesis nudged continuous logits upward on `SpecTTTra alpha 5s` (`4.1% -> 12.2%` on bare vocals, `+8.2` points, `p_holm = 0.50`; `0.0` point change in mixes) and `AST-60s` (`4.1% -> 10.2%` on `melodyne_natural_mix`; `4.1% -> 14.3%` [`2 / 49 -> 7 / 49`, `+10.2` points, raw McNemar `p = 0.063`, `p_holm = 0.25`] on `autotune_hard_mix`). With 49 excerpts, extreme `0 ms` hard Auto-Tune leaves up to `+21.9` points open on `AST-60s`.
+- **Score shifts on spectrogram transformers, first 49 songs:** No binary flag increase was statistically significant (`p_holm >= 0.25` across all tests), but TD-PSOLA phase-vocoder resynthesis nudged continuous logits upward on `SpecTTTra alpha 5s` (`4.1% -> 12.2%` on bare vocals, `+8.2` points, `p_holm = 0.50`; `0.0` point change in mixes) and `AST-60s` (`4.1% -> 10.2%` on `melodyne_natural_mix`; `4.1% -> 14.3%` [`2 / 49 -> 7 / 49`, `+10.2` points, raw McNemar `p = 0.063`, `p_holm = 0.25`] on `autotune_hard_mix`). With 49 excerpts, extreme `0 ms` hard Auto-Tune leaves up to `+21.9` points open on `AST-60s`.
+
+#### Follow-up on more and longer songs (24 Dec 2026)
+
+The hint on `AST-60s` was real. [src/check_autotune.py](src/check_autotune.py) fixed its pass rule before scoring. All rows are full mixes on `AST-60s`:
+
+| Test | Songs | Tuning | Flagged before | Flagged after | Newly flagged / no longer flagged | p |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| New songs, 30 s looped to 60 s | 86 | hard | 9.3% | 16.3% | 6 / 0 | 0.031 |
+| | 86 | natural | 9.3% | 12.8% | 3 / 0 | 0.75 (Holm) |
+| All songs, 60 s without a loop | 135 | hard | 6.7% | **14.1%** | 10 / 0 | 0.002 |
+| | 135 | natural | 6.7% | **11.9%** | 7 / 0 | 0.016 |
+| Control: same tool, pitch unchanged | 135 | none | 6.7% | 6.7% | 0 / 0 | 1.0 |
+
+- **It is the change of pitch.** Running the voice through Praat without moving any note changes no verdict. That leaves two possible reasons: the tuned notes themselves, or the small artefacts this method makes when it moves them.
+- **The effect is modest:** 5 to 7 more songs in 100, with 95% intervals from +1.1 to +12.9 points.
+- **Most of it comes from the 86 songs of the MUSDB training set.** In the 49 test songs hard tuning took 1 flag to 3, and natural tuning changed nothing.
+- **On new songs the second hint did not repeat:** `SpecTTTra alpha 5s` on bare vocals went from 11.6% to 15.1% (4 / 1, Holm p = 0.75).
+- **This is Praat's TD-PSOLA, not Antares Auto-Tune or Melodyne.** The commercial tools may do better or worse.
+
+Tables: [stage_d_check_autotune.csv](results/stage_d_check_autotune.csv).
 
 ---
 
@@ -48,7 +68,20 @@ Every item is real human music from MUSDB18-HQ, loudness-normalised to `-14 LUFS
    - **`5-18%`** on **Suno v5.5 (`chirp-fenix`, `n = 40`, 120 s)**
    - **`12.5%`** (`120 s` models) and **`25-58%`** (`5 s` models) on modern `48 kHz` stereo **Udio (`n = 40`)**
    - **`10-37%`** on local uncompressed **`ACE-Step-v1-3.5B` `44.1 kHz` WAVs (`n = 30`, 30 s)**
-   Skipping the `35 kbps` SONICS MP3 conversion (`_nomp3` in [stage_d_modern.csv](results/stage_d_modern.csv)) raises `SpecTTTra alpha 120s` slightly (to `7.5%` on Suno v4.5, `10%` on Suno v5, `32.5%` on Suno v5.5, `30%` on Udio, and `40%` on ACE-Step), confirming that the collapse is genuinely generational rather than an MP3-transcoding artifact.
+   Skipping the `35 kbps` SONICS MP3 conversion (`_nomp3` in [stage_d_modern.csv](results/stage_d_modern.csv)) raises `SpecTTTra alpha 120s` slightly (to `7.5%` on Suno v4.5, `10%` on Suno v5, `32.5%` on Suno v5.5, `30%` on Udio, and `40%` on ACE-Step), so the MP3 step is not the reason.
+
+   **Like-for-like check (24 Dec 2026).** The 2024 songs above are 16 kHz mono files and the new ones 48 kHz stereo, so the drop could still have come from the files. [src/check_suno.py](src/check_suno.py) therefore scores older Suno songs from the same source and in the same format as the v4.5 set. It is the generation: detection is nearly intact on v3.5, slips on v4 and is gone on v4.5.
+
+   | Suno version, all as 48 kHz stereo MP3 | Songs | SpecTTTra (four models) | `lofcz` | `fourier_sonics` |
+   | --- | ---: | ---: | ---: | ---: |
+   | v3 | 7 | 86-100% | 100% | 100% |
+   | v3.5 | 40 | 90-95% | 100% | 100% |
+   | v4 | 33 | 42-85% | 97% | 100% |
+   | v4.5 | 40 | 0-5% | 100% | 68% |
+   | v5 | 40 | 0% | 100% | 65% |
+   | v5.5 | 40 | 5-18% | 100% | 95% |
+
+   120 s of each song. SpecTTTra and `fourier_sonics` after the SONICS MP3 step, `lofcz` at full quality. Table: [stage_d_check_suno.csv](results/stage_d_check_suno.csv).
 
 2. **Empirical spectral classifiers (`lofcz`, `fourier_sonics`) generalise across commercial Suno/Udio updates, but fail completely on an unseen open foundation generator (`ACE-Step 3.5B`).**
    - `lofcz` (`1-8 kHz` spectral-peak logistic classifier) flags **`100%`** of Suno v4.5, v5 and v5.5 and **`98%`** of modern Udio at 120 s (`80-100%` at 30 s), **yet flags `0%` (`0 / 30`) of uncompressed `ACE-Step 3.5B` WAVs**.
@@ -67,12 +100,14 @@ Every item is real human music from MUSDB18-HQ, loudness-normalised to `-14 LUFS
 | **Udio modern (`40`)** | `48 kHz` stereo MP3 (`~256-320 kbps`) | `20.17 kHz` (`92%` MP3 cutoff) | **None** (`median z_decoder = 1.58`, indistinguishable from human mixes) | **`0.0%` / `0.0%`** |
 
 Two physical insights stand out:
-- **Why SONICS hid Suno's high-frequency decoder comb:** In the 2024 SONICS benchmark, all AI tracks were distributed as `16 kHz` mono MP3s (cutting off around `7.3 kHz`, completely removing the `5-16 kHz` passband where `WhyFlagged` looks). On native `48 kHz` stereo exports, Suno v4.5 (`chirp-auk`), v5 (`chirp-crow`) and v5.5 (`chirp-fenix`) all exhibit a razor-sharp **`200.0 Hz` (`48,000 / 240`, i.e. a `5 ms` latent frame hop)** deconvolution comb across `5-16 kHz`, which frozen Stage C `WhyFlagged` catches at **`92.5-100%`** via its `400.0 Hz` harmonic grid! (The remaining `5-7.5%` of Suno tracks have `200.0 Hz` fundamental energy strong enough to exceed `400.0 Hz` by more than `1 / 0.55`, so frozen `WhyFlagged` conservatively labels them `unidentified` near `200.0 Hz`.)
+- **Why SONICS hid Suno's high-frequency decoder comb:** In the 2024 SONICS benchmark, all AI tracks were distributed as `16 kHz` mono MP3s (cutting off around `7.3 kHz`, completely removing the `5-16 kHz` passband where `WhyFlagged` looks). On native `48 kHz` stereo exports, Suno v4.5 (`chirp-auk`), v5 (`chirp-crow`) and v5.5 (`chirp-fenix`) all exhibit a razor-sharp **`200.0 Hz` (`48,000 / 240`, i.e. a `5 ms` latent frame hop)** deconvolution comb across `5-16 kHz`, which frozen Stage C `WhyFlagged` catches at **`92.5-100%`** via its `400.0 Hz` harmonic grid! (The remaining `5-7.5%` of Suno tracks have `200.0 Hz` fundamental energy strong enough to exceed `400.0 Hz` by more than `1 / 0.55`, so frozen `WhyFlagged` conservatively labels them `unidentified` near `200.0 Hz`.) **Since version 0.2.0 WhyFlagged names this comb:** it recognised 86 of 90 v4.5-v5.5 songs it had never seen, and none of 882 human files, 135 of them saved as 48 kHz MP3 ([validation](whyflagged/README.md#how-far-to-trust-the-comb-test)).
 - **Why `ACE-Step 3.5B` has no `16 kHz` brickwall cutoff despite `f_max = 16,000 Hz`:** `ADaMoSHiFiGANV1` conditions on a `0-16 kHz` mel spectrogram, but its seven time-domain `SnakeBeta` + transposed-convolution upsampling stages generate nonlinear upper harmonics all the way to `22.05 kHz` (`cutoff = None` on `30 / 30` WAVs)—and in doing so stamp an unmistakable `44,100 / 512 = 86.13 Hz` stride comb onto **`30 / 30` (`100%`)** songs across all 10 genres (and identically onto ACE-Step's default `48 kHz` resampled WAV export: `z_decoder = 18.81` vs `18.81`).
 
 ---
 
 ## 4. Scoring your own Splice Variations (Question 2)
+
+The set, the rules and the predictions are fixed in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs).
 
 [src/pairs.py](src/pairs.py) is upgraded and ready for user-supplied Splice `(original, variation)` pairs. Place matching files in the pre-created drop-in folders:
 
@@ -105,7 +140,7 @@ What it automatically runs and writes ([results/scores_pairs.csv](results/) and 
 | --- | --- |
 | 1. `matchering_human` and `ott_loud` stay below `< +5` points upper bound on gated detectors, with `0%` decoder combs in `WhyFlagged` | **Held completely.** Every pairwise 95% upper bound is `<= +4.1` points (`<= +3.5` for `matchering_human`), and `0 / 135` (`0%`) combs in `WhyFlagged` |
 | 2. `matchering_suno` transfers `0%` decoder combs and `< +5` points on Fourier/`WhyFlagged`, while spectrogram transformers might shift slightly from broad tonal tilt | **Held completely.** `0%` combs (`[-2.8, +2.8]` points) and `-2.2` points on `fourier_sonics`; `spec_a120` shifted `+0.53` logits (`+2.2` points binary, `p_holm = 0.75`) |
-| 3. Natural pitch tuning causes no increase; hard `0 ms` Auto-Tune may modestly raise `cepstral_codec` on bare vocals (diluted in mixes), while `WhyFlagged` keeps false decoder attributions near `0%` | **Mostly held (safer than predicted on `cepstral_codec`).** `0.0%` false decoder attributions in `WhyFlagged` (rejecting all `32.7%` musical note combs on bare hard Auto-Tune!), and `0.0%` on `cepstral_codec` too because syllable pitch changes break up the static comb. Continuous scores nudged upward instead on `SpecTTTra 5s` and `AST-60s` (not binary-significant, `p_holm >= 0.25`) |
+| 3. Natural pitch tuning causes no increase; hard `0 ms` Auto-Tune may modestly raise `cepstral_codec` on bare vocals (diluted in mixes), while `WhyFlagged` keeps false decoder attributions near `0%` | **Wrong on natural tuning, partly right on the rest (updated 24 Dec 2026).** On 135 longer mixes both tunings raise flags on `AST-60s` (+5 and +7 points), a detector the prediction did not name. `0.0%` false decoder attributions in `WhyFlagged` (rejecting all `32.7%` musical note combs on bare hard Auto-Tune!), and `0.0%` on `cepstral_codec` too because syllable pitch changes break up the static comb.  |
 | 4. Frozen `WhyFlagged` catches `ACE-Step 3.5B` WAVs via a `"44.1 kHz power-of-two upsampler"` (`86.13 Hz`) comb and/or `~16 kHz` shelf even if `SpecTTTra` misses many | **Held on the comb (`30 / 30 = 100%` at `86.13 Hz`, vs `10-37%` on `SpecTTTra` and `0%` on `lofcz`).** No `16 kHz` cliff exists because `ADaMoSHiFiGANV1`'s time-domain nonlinearities synthesize upper harmonics past `16 kHz` |
 | 5. Suno-trained detectors (`SpecTTTra`, `fourier_sonics`, `lofcz`) lose substantial recall on Suno v5 and v5.5 vs 2024 v3/v3.5 | **Held dramatically for `SpecTTTra` (`96-100% -> 0%` on Suno v5 and `5-18%` on v5.5), partly for `fourier_sonics` (`100% -> 65%` on v5, `18%` at 30 s), and falsified for `lofcz` (`100%` across v4.5-v5.5, though `0%` on ACE-Step 3.5B)** — plus the unexpected bonus that frozen `WhyFlagged` catches `92.5-100%` of `48 kHz` Suno v4.5–v5.5! |
 
@@ -114,7 +149,7 @@ What it automatically runs and writes ([results/scores_pairs.csv](results/) and 
 ## Limits
 
 - **Open DSP approximations for commercial studio plugins.** Because iZotope Ozone, Celemony Melodyne and Antares Auto-Tune plugins were not installed on this test machine, Stage D tested open, reproducible DSP equivalents (`Matchering 2.0`, 3-band Linkwitz-Riley `OTT + -8 LUFS` limiting, and `Praat TD-PSOLA` natural + `0 ms` hard chromatic pitch correction). If a commercial plugin introduces a *neural* resynthesis vocoder (for example an AI voice-timbre or neural harmonic-exciter module), it should be tested directly with `src/pairs.py` or `whyflagged compare`.
-- **Sample size on vocal pitch correction (`n = 49`).** While `master` (`n = 135`) rules out effects above `+4.1` points tightly, 49 singing excerpts leave up to `+19` to `+22` points open on `SpecTTTra alpha 5s` (bare vocal) and `AST-60s` (`0 ms` hard Auto-Tune in a mix).
+- **Sample size on vocal pitch correction.** The follow-up covers `AST-60s` in full mixes, and `SpecTTTra alpha 5s` on bare vocals. For the other detectors there are only the first 49 excerpts, which leave up to `+22` points open.
 - **Commercial vs open detectors.** As in the rest of the study, no closed distributor detector (e.g. Deezer's internal production classifier) was tested.
 
 ---
@@ -136,4 +171,10 @@ PYTHONPATH=data/stage_d/third_party/ACE-Step .venv-acestep/bin/python src/render
 .venv/bin/python src/stage_d_score.py ast  master pitch modern_gen modern_gen30
 .venv/bin/python src/analyse_stage_d.py
 .venv/bin/python src/figures_stage_d.py
+
+# 4. Follow-ups of 24 Dec 2026
+.venv/bin/python src/check_suno.py pull      # then: old, human48, summary
+.venv/bin/python src/check_autotune.py render new_songs && .venv/bin/python src/check_autotune.py score new_songs
+.venv/bin/python src/check_autotune.py render longer && .venv/bin/python src/check_autotune.py score longer
+.venv/bin/python src/check_autotune.py resynth && .venv/bin/python src/check_autotune.py summary
 ```

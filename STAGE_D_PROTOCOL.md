@@ -50,3 +50,43 @@ Logged 23 Dec 2026, all made before the affected material was scored:
 - **Gate row for WhyFlagged.** WhyFlagged is not a Suno classifier, so its gate row only requires <= 10% human false flags.
 - **Extra scoring outputs.** `_nomp3` SpecTTTra / Fourier / lofcz variants were added for `modern_gen`; these were in the protocol text but not in the table.
 - **Suno comb wording.** Suno v4.5-v5.5 combs were attributed by frozen WhyFlagged to the `encodec_family` label via 400 Hz teeth (dominant spacing 200 Hz). The label names the EnCodec family grid; it is not proof of an EnCodec decoder.
+
+Logged 24 Dec 2026:
+
+- **Two follow-ups, added after the results were seen.** `src/check_autotune.py` repeats the hard Auto-Tune hint on new songs and on longer audio. `src/check_suno.py` compares old and new Suno versions in one file format. Their pass rules are written in the scripts and were fixed before scoring.
+- **WhyFlagged 0.2.0** names Suno's 200 Hz comb (`suno_family`). The Stage D numbers come from the version before it, which called most of these combs `encodec_family`.
+
+## Splice Variations: rules for the pairs
+
+Fixed 24 Dec 2026, before any Variation was made or scored.
+
+**Already seen:** 24 guitar originals, measured alone with WhyFlagged and four of the nine detectors (`fourier_codec`, `fourier_sonics`, `cepstral_codec`, `lofcz`). One stood out: `SO_SH_96_guitar_acoustic_rhythm_python_Gmin` is flagged by `lofcz` (0.52) and has a comb at 200 Hz, like Suno songs. The cause is unknown.
+
+**The set:** 80 pairs, one Variation each.
+
+| Guitar | Piano or keys | Drums | Vocals |
+| --- | --- | --- | --- |
+| 25 | 20 | 20 | 15 |
+
+- At least 8 s long. No one-shots, held pads or chords, or bass-only loops.
+- One loop per pack where possible, from packs released before 2023 where the date is known. (The guitar loops already here include a few from the same pack.)
+
+**Making a Variation**
+- Project tempo and plugin key match the original. Every other setting stays at its default.
+- Always the first of the five. Never chosen by ear or by score.
+- The file comes from the plugin's own folder, not from a DAW export, which could stretch it.
+- The first four pairs are checked for format, length, key and tempo before the rest are made. They stay in the set unless the settings have to change.
+
+**Leaving pairs out:** only for technical reasons (exact duplicate, unreadable file, a loop the plugin refuses), never because of a score. Each case is logged here.
+
+**Analysis**
+- Main result: `src/pairs.py`, solo and at -6 LU in a mix, share flagged at 0.5, exact McNemar with Holm correction within each context, Newcombe 95% interval. "No meaningful increase" needs an upper bound below +5 points.
+- Repeated without the pairs whose *original* is flagged by any detector or has a decoder comb, because we cannot be sure those originals are untouched recordings.
+- Instruments are described, not tested: the groups are too small.
+
+**Predictions**
+1. WhyFlagged reports a decoder comb in at least 30% of the solo Variations and in at most 5% of the originals. Splice's researchers describe a diffusion model working on a compressed version of the sound, which needs a neural decoder at the end.
+2. SpecTTTra shows no significant increase on solo loops. It hardly reacted to neural codecs or stem separation either.
+3. At -6 LU in a mix, no detector shows a significant increase.
+
+**Licence:** Splice's terms forbid using its sounds as "source or training material" for AI models. So the pairs are only scored. No detector is fitted on them, unlike in Stage B. The audio stays in `data/`, which is not in git, and Splice should be asked before results are published.
