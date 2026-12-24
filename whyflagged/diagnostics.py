@@ -147,11 +147,13 @@ def residual(avg, top=BAND[1]):
 # ---------- which process left the comb ----------
 
 DECODERS = {"EnCodec family": (150.0, 600.0, 1200.0, 400.0, 75.0),                                   # 48, 32 and 24 kHz models: sample rate / stride products
-            "44.1 kHz power-of-two upsampler": (44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64)}       # HTDemucs; DAC and vocoders with a hop of 512, such as BigVGAN
+            "44.1 kHz power-of-two upsampler": (44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64),       # HTDemucs; DAC and vocoders with a hop of 512, such as BigVGAN
+            "Suno": (200.0,)}                                                                        # measured on Suno v4.5-v5.5 songs; its model is not public. Half of its teeth are also EnCodec's 400 Hz
+LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "Suno": "suno_family"}
 HARDWARE = {"60 Hz mains": ((120.0, 60.0), (60.0, 0.0)), "50 Hz mains": ((100.0, 50.0), (50.0, 0.0)), "converter clock": ((500.0, 0.0), (1000.0, 0.0))}          # (spacing, offset)
 DRIFT = 1 + np.arange(-6, 7) * 3.3e-4            # the mains, and a recorder's clock, are off by up to 0.2%
 T_DECODER, T_HARDWARE, T_OTHER, T_WINDOW = 7.0, 6.0, 8.0, 6.0             # T_WINDOW: decoder threshold in the timeline
-SHARE = {"EnCodec family": .55, "44.1 kHz power-of-two upsampler": .85, "hardware": .75}         # least share of the strongest comb in the file
+SHARE = {"EnCodec family": .55, "44.1 kHz power-of-two upsampler": .85, "Suno": .85, "hardware": .75}         # least share of the strongest comb in the file
 NOTES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -185,22 +187,22 @@ def note_name(f):
 def comb_scores(res, a, full=True):
     """Standardise the residual, then measure every comb. Strength is about 0-5 on ordinary music."""
     c = combs(a, len(res)); x = ndimage.maximum_filter1d(res, 3, mode="nearest"); r = x - ndimage.median_filter(x, 151, mode="nearest"); r = np.clip(r / (r.std() + 1e-3), -3, 4); dec = (0.0, "", 0.0)
+    curve = np.where(c.count >= 4, np.add.reduceat(r[c.flat], c.at) / np.sqrt(np.maximum(c.count, 1)), 0.0); k = int(curve.argmax())
     for name, steps in DECODERS.items():
         for s in steps:
             t = c.teeth(s); z = strength(r, t)
             for overlap, rest in (c.shared[s, l] for ls in HARDWARE.values() for l in ls):          # hum that reaches these teeth: count only what exceeds its other teeth
                 if overlap >= .3 and len(rest) >= 8 and strength(r, rest) >= 3.5: z = min(z, float((r[t].mean() - max(0.0, r[rest].mean())) * np.sqrt(len(t))))
-            if z > dec[0]: dec = (z, name, s)
+            if z > dec[0] and (name != "Suno" or z >= SHARE[name] * curve[k]): dec = (z, name, s)          # a 200 Hz comb must not hide an EnCodec one it overlaps
     hw = max((strength(r, c.teeth(l[0] * q, l[1] * q)), name, l[0], l[1]) for name, ls in HARDWARE.items() for l in ls for q in DRIFT)
-    z = np.where(c.count >= 4, np.add.reduceat(r[c.flat], c.at) / np.sqrt(np.maximum(c.count, 1)), 0.0); k = int(z.argmax())
-    return dict(decoder=dec, hardware=hw, other=(float(z[k]), "", float(c.grids[k])), curve=(c.grids, z) if full else None)
+    return dict(decoder=dec, hardware=hw, other=(float(curve[k]), "", float(c.grids[k])), curve=(c.grids, curve) if full else None)
 
 
 def attribute(s, t_decoder=T_DECODER):
     """Name the source of a comb, or say that it cannot be named. A real decoder's spacing is close to the strongest comb there is. A held chord
     also puts energy on decoder teeth, but its own comb is then clearly stronger: that is what SHARE catches."""
     d, h, o = s["decoder"], s["hardware"], s["other"]
-    if d[0] >= t_decoder and d[0] >= SHARE[d[1]] * o[0]: label, hz, z, detail = ("encodec_family" if d[1].startswith("EnCodec") else "upsampler_44k1"), d[2], d[0], d[1]
+    if d[0] >= t_decoder and d[0] >= SHARE[d[1]] * o[0]: label, hz, z, detail = LABELS[d[1]], d[2], d[0], d[1]
     elif h[0] >= T_HARDWARE and h[0] >= SHARE["hardware"] * o[0]: label, hz, z, detail = "hardware", h[2], h[0], h[1]
     elif o[0] >= T_OTHER: label, hz, z, detail = "unidentified", o[2], o[0], "near %s (%+d cents)" % note_name(o[2])
     else: label, hz, z, detail = "none", 0.0, o[0], ""

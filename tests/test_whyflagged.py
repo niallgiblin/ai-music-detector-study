@@ -1,6 +1,6 @@
 """pytest tests/test_whyflagged.py
 
-Made-up signals run anywhere. The four real files (human song, humming guitar, separated stem, EnCodec) need the study's data folder and are skipped without it.
+Made-up signals run anywhere. The five real files (human song, humming guitar, separated stem, EnCodec, Suno) need the study's data folder and are skipped without it.
 The comparison with the JavaScript version needs node.
 """
 import json, pathlib, shutil, subprocess
@@ -29,13 +29,17 @@ def test_plain_noise_is_clean(tmp_path):
     r = cli.scan(saved(tmp_path, noise())); assert r["comb"]["label"] == "none" and r["cutoff"] is None and ids(r) == {"comb_none", "short"}
 
 
-@pytest.mark.parametrize("spacing,offset,label", [(150, 0, "encodec_family"), (44100 / 256, 0, "upsampler_44k1"), (60.06, 0, "hardware"), (120, 60, "hardware"), (277.18, 0, "unidentified")])
+@pytest.mark.parametrize("spacing,offset,label", [(150, 0, "encodec_family"), (400, 0, "encodec_family"), (200, 0, "suno_family"), (44100 / 256, 0, "upsampler_44k1"), (60.06, 0, "hardware"), (120, 60, "hardware"), (277.18, 0, "unidentified")])
 def test_comb_families(tmp_path, spacing, offset, label):
     x = noise(); c = cli.scan(saved(tmp_path, x + teeth(spacing, len(x), offset=offset)))["comb"]; assert c["label"] == label, c
 
 
 def test_held_chord_is_not_a_decoder(tmp_path):
     x = noise(); t = np.arange(len(x)) / SR; chord = sum(np.sin(2 * np.pi * f * k * t + k) / k for f in (110.0, 138.59, 164.81) for k in range(1, int(18000 // f) + 1)); r = cli.scan(saved(tmp_path, x + .03 * chord)); assert r["comb"]["label"] in ("unidentified", "none"), r["comb"]
+
+
+def test_every_decoder_has_its_words():
+    for l in D.LABELS.values(): assert "comb_" + l in F.texts() and l in (F.ASSETS / "report.js").read_text() and F.is_decoder(l)
 
 
 def test_section_is_located(tmp_path):
@@ -82,9 +86,9 @@ def test_assets_match_web():
 
 # ---------- the browser version gives the same numbers ----------
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
-@pytest.mark.parametrize("sr", [44100, 48000, 24000])
-def test_javascript_agrees(tmp_path, sr):
-    x = noise(13, sr); x = np.stack([x + (teeth(150, len(x), sr, .0015) if sr > 24000 else 0), x * .8], 1).astype("<f4"); x[: sr // 2] = 0; (tmp_path / "x.f32").write_bytes(x.tobytes())
+@pytest.mark.parametrize("sr,spacing", [(44100, 150), (48000, 150), (48000, 200), (44100, 400), (24000, 150)])
+def test_javascript_agrees(tmp_path, sr, spacing):
+    x = noise(13, sr); x = np.stack([x + (teeth(spacing, len(x), sr, .0015) if sr > 24000 else 0), x * .8], 1).astype("<f4"); x[: sr // 2] = 0; (tmp_path / "x.f32").write_bytes(x.tobytes())
     j = json.loads(subprocess.run(["node", ROOT / "tests/measure.js", tmp_path / "x.f32", "2", str(sr)], capture_output=True, text=True, check=True).stdout); m = D.summarise(D.measure(x, sr)); file = dict(name="x", seconds=len(x) / sr, sample_rate=sr, channels=2)
     for part in ("level", "silence"):
         for k, v in m[part].items(): assert j[part][k] == pytest.approx(v, abs=.002), k
@@ -96,10 +100,10 @@ def test_javascript_agrees(tmp_path, sr):
 
 # ---------- real files ----------
 def real(kind):
-    d = ROOT / "data"; found = {"human": sorted((d / "musdb").glob("*/mixture.wav")) or sorted((d / "stage_b/voice").glob("*/rest.wav")), "hum": sorted((d / "final/di").glob("12.wav")), "separated": sorted((d / "final_demucs").glob("*/sep_vocals.wav"))[3:4], "encodec": sorted((d / "final/codec_encodec").glob("12.wav"))}[kind]
+    d = ROOT / "data"; found = {"human": sorted((d / "musdb").glob("*/mixture.wav")) or sorted((d / "stage_b/voice").glob("*/rest.wav")), "hum": sorted((d / "final/di").glob("12.wav")), "separated": sorted((d / "final_demucs").glob("*/sep_vocals.wav"))[3:4], "encodec": sorted((d / "final/codec_encodec").glob("12.wav")), "suno": sorted((d / "stage_d/suno_check/fresh").glob("v5__*.mp3"))}[kind]
     if not found: pytest.skip("study data not here")
     return cli.scan(found[0])["comb"]
 
 
-@pytest.mark.parametrize("kind,label", [("human", "none"), ("hum", "hardware"), ("separated", "upsampler_44k1"), ("encodec", "encodec_family")])
+@pytest.mark.parametrize("kind,label", [("human", "none"), ("hum", "hardware"), ("separated", "upsampler_44k1"), ("encodec", "encodec_family"), ("suno", "suno_family")])
 def test_real_files(kind, label): assert real(kind)["label"] == label

@@ -96,7 +96,7 @@ def score_array(x44: np.ndarray, raw_for_wf=None, raw_sr=M.SR, run_ast=True, dev
     comb = wf_m.get("comb") or {}
     cut = wf_m.get("cutoff") or {}
     out["wf_comb_label"] = comb.get("label", "unmeasured")
-    out["wf_decoder_comb"] = float(comb.get("label") in ("encodec_family", "upsampler_44k1"))
+    out["wf_decoder_comb"] = float(comb.get("label") in WF.LABELS.values())
     out["wf_comb_hz"] = float(comb.get("spacing_hz", 0.0))
     out["wf_z_decoder"] = float(comb.get("z_decoder", 0.0))
     out["wf_cutoff_hz"] = float(cut.get("hz", np.nan)) if cut else np.nan

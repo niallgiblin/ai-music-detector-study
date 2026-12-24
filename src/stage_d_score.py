@@ -122,7 +122,7 @@ def cpu_worker(task):
         lofcz=SBS.lofcz(x16),
         lofcz_mp3=SBS.lofcz(m16),
         comb=comb.get("label", "unmeasured"),
-        wf_decoder_comb=float(comb.get("label") in ("encodec_family", "upsampler_44k1")),
+        wf_decoder_comb=float(comb.get("label") in WF.LABELS.values()),
         comb_hz=float(comb.get("spacing_hz", 0.0)),
         comb_detail=comb.get("detail", ""),
         z_decoder=float(comb.get("z_decoder", 0.0)),

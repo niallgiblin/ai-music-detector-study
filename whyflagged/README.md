@@ -33,6 +33,7 @@ Inside this repository it also runs without installing: `.venv/bin/python -m why
 | FMA songs | 120 | 0% |
 | Other FMA songs with a random held synth chord added | 120 | 0% |
 | MUSDB mixes | 49 | 0% |
+| MUSDB mixes saved as 48 kHz MP3 | 135 | 0% |
 | MUSDB vocals (one was too quiet in the highs to test) | 49 | 0% |
 | Guitar: dry, amp plugin, NAM captures (60 each) | 240 | 0% |
 
@@ -47,6 +48,14 @@ Inside this repository it also runs without installing: `.venv/bin/python -m why
 | Vocals converted to another singer by Seed-VC | 49 | 98% |
 | Full mix with a Seed-VC vocal | 49 | 51% |
 | Full mix with a BigVGAN vocal | 49 | 0% |
+| ACE-Step songs | 30 | 100% |
+| Suno v4.5 to v5.5 songs | 90 | 96% |
+| Suno v4 songs | 33 | 88% |
+| Suno v3 and v3.5 songs | 47 | 91% |
+
+**Suno (since 0.2.0):** its songs leave a 200 Hz comb. I chose the rule on 120 other Suno songs. None of the 882 human files in the validation got this label.
+The 200 Hz spacing is measured, since Suno does not publish its model. One guitar loop from a commercial sample library also carries a 200 Hz comb, and I could not find out why. So the tool names the likeness, not the source.
+**Udio:** nothing found in 40 songs. Its decoder leaves no comb that this test can see.
 
 For BigVGAN I added its 86.13 Hz spacing after looking at these same vocals, so expect a little less on others. The Seed-VC files played no part in the tuning, but were made with a fast setting that makes the comb stronger; expect fewer hits in mixes.
 Stems from Mel-Band RoFormer, a separator without upsampling layers, have no known comb: it reported none in 98 files.

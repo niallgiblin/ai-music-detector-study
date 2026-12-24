@@ -3,9 +3,10 @@
 (function (root) {
   "use strict";
   const SR = 44100, N = 16384, HOP = 8192, BAND = [5000, 16000], MIN_TOP = 9000, WINDOW_S = 4;
-  const DECODERS = { "EnCodec family": [150, 600, 1200, 400, 75], "44.1 kHz power-of-two upsampler": [44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64] };
+  const DECODERS = { "EnCodec family": [150, 600, 1200, 400, 75], "44.1 kHz power-of-two upsampler": [44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64], Suno: [200] };
+  const LABELS = { "EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", Suno: "suno_family" };
   const HARDWARE = { "60 Hz mains": [[120, 60], [60, 0]], "50 Hz mains": [[100, 50], [50, 0]], "converter clock": [[500, 0], [1000, 0]] };
-  const DRIFT = Array.from({ length: 13 }, (_, i) => 1 + (i - 6) * 3.3e-4), T_DECODER = 7, T_HARDWARE = 6, T_OTHER = 8, T_WINDOW = 6, SHARE = { "EnCodec family": 0.55, "44.1 kHz power-of-two upsampler": 0.85, hardware: 0.75 };
+  const DRIFT = Array.from({ length: 13 }, (_, i) => 1 + (i - 6) * 3.3e-4), T_DECODER = 7, T_HARDWARE = 6, T_OTHER = 8, T_WINDOW = 6, SHARE = { "EnCodec family": 0.55, "44.1 kHz power-of-two upsampler": 0.85, Suno: 0.85, hardware: 0.75 };
   const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
   const CAUSES = [[7000, 7700, "a 16 kHz MP3 at a low bitrate"], [7700, 8200, "a 16 kHz sample rate"], [10600, 11700, "a 64 kbps MP3 or a 22 kHz sample rate"], [11700, 12200, "a 24 kHz sample rate"],
     [14800, 16300, "a 96-112 kbps MP3 or a streaming rip"], [16300, 17200, "a 128 kbps MP3 or AAC"], [17200, 18200, "a 160 kbps MP3"], [18200, 19300, "a 192 kbps MP3"], [19300, 21000, "a 256-320 kbps MP3, or Opus"]];
@@ -178,16 +179,16 @@
     const n = res.length, c = combs(a, n), x = slide(res, 3, "max"), med = slide(x, 151, "median"); let r = x.map((v, i) => v - med[i]);
     const mean = r.reduce((s, v) => s + v, 0) / n, sd = Math.sqrt(r.reduce((s, v) => s + (v - mean) ** 2, 0) / n); r = r.map(v => Math.min(4, Math.max(-3, v / (sd + 1e-3))));
     let dec = [0, "", 0], hw = [-Infinity, "", 0], best = 0; const z = new Float64Array(c.grids.length);
+    for (let g = 0; g < z.length; g++) { z[g] = strength(r, c.all[g]); if (z[g] > z[best]) best = g; }
     for (const [name, steps] of Object.entries(DECODERS)) for (const s of steps) {
       const t = c.teeth(s); let v = strength(r, t);
       for (const l of Object.values(HARDWARE).flat()) {
         const [overlap, rest] = c.shared.get(s + "|" + l);
         if (overlap >= 0.3 && rest.length >= 8 && strength(r, rest) >= 3.5) v = Math.min(v, (meanAt(r, t) - Math.max(0, meanAt(r, rest))) * Math.sqrt(t.length));
       }
-      if (v > dec[0]) dec = [v, name, s];
+      if (v > dec[0] && (name !== "Suno" || v >= SHARE[name] * z[best])) dec = [v, name, s];          // a 200 Hz comb must not hide an EnCodec one it overlaps
     }
     for (const [name, ls] of Object.entries(HARDWARE)) for (const l of ls) for (const q of DRIFT) { const v = strength(r, c.teeth(l[0] * q, l[1] * q)); if (v > hw[0]) hw = [v, name, l[0], l[1]]; }
-    for (let g = 0; g < z.length; g++) { z[g] = strength(r, c.all[g]); if (z[g] > z[best]) best = g; }
     return { decoder: dec, hardware: hw, other: [z[best], "", c.grids[best]], curve: { hz: c.grids, z } };
   }
 
@@ -195,7 +196,7 @@
 
   function attribute(s, tDecoder = T_DECODER) {
     const d = s.decoder, h = s.hardware, o = s.other; let q;
-    if (d[0] >= tDecoder && d[0] >= SHARE[d[1]] * o[0]) q = [d[1].startsWith("EnCodec") ? "encodec_family" : "upsampler_44k1", d[2], d[0], d[1]];
+    if (d[0] >= tDecoder && d[0] >= SHARE[d[1]] * o[0]) q = [LABELS[d[1]], d[2], d[0], d[1]];
     else if (h[0] >= T_HARDWARE && h[0] >= SHARE.hardware * o[0]) q = ["hardware", h[2], h[0], h[1]];
     else if (o[0] >= T_OTHER) q = ["unidentified", o[2], o[0], noteName(o[2])];
     else q = ["none", 0, o[0], ""];

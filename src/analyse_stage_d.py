@@ -77,7 +77,7 @@ def _load_merged(folder: pathlib.Path, w: str):
             q["item"] = q["item"].astype(str)
             d = d.merge(q, on=["cond", "item"], how="left")
     if "wf_decoder_comb" not in d and "comb" in d:
-        d["wf_decoder_comb"] = d["comb"].isin(["encodec_family", "upsampler_44k1"]).astype(float)
+        d["wf_decoder_comb"] = d["comb"].isin(["encodec_family", "upsampler_44k1", "suno_family"]).astype(float)
     return d
 
 
@@ -161,7 +161,7 @@ def attribution():
             rows.append(dict(
                 set=w, cond=c, n=len(g),
                 **{l: (g.comb == l).mean() for l in ("none", "hardware", "unidentified", "upsampler_44k1", "encodec_family")},
-                decoder_any=g.comb.isin(["upsampler_44k1", "encodec_family"]).mean(),
+                decoder_any=g.comb.isin(["upsampler_44k1", "encodec_family", "suno_family"]).mean(),
                 median_z_decoder=g.z_decoder.median(),
                 median_z_other=g.z_other.median(),
                 cutoff_any=has_cut.mean(),

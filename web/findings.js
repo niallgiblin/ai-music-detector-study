@@ -4,7 +4,7 @@
   const node = typeof module !== "undefined" && module.exports, T = node ? require("./texts.js") : WHYFLAGGED_TEXTS, cause = node ? require("./forensics.js").cause : root.WhyFlagged.cause;
   const clock = s => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, "0")}`;
   const fill = (id, v = {}) => { const [level, title, text] = T[id], f = s => s.replace(/\{(\w+)\}/g, (_, k) => v[k]); return { id, level, title: f(title), text: f(text) }; };
-  const isDecoder = l => l === "encodec_family" || l === "upsampler_44k1";
+  const isDecoder = l => ["encodec_family", "upsampler_44k1", "suno_family"].includes(l);
 
   /* Stretches of three or more neighbouring windows with a decoder comb. Empty unless the rest of the song is clearly without it. */
   function spans(timeline) {

@@ -11,7 +11,7 @@ def texts(): s = (ASSETS / "texts.js").read_text("utf-8"); return json.loads(s[s
 
 def clock(s): s = int(s + .5); return f"{s // 60}:{s % 60:02d}"
 def fixed(v): return f"{v:.1f}".removesuffix(".0")
-def is_decoder(label): return label in ("encodec_family", "upsampler_44k1")
+def is_decoder(label): return label in D.LABELS.values()
 
 
 def fill(id, **v):

@@ -4,6 +4,7 @@
     python src/check_whyflagged.py            everything: results/whyflagged_validation.csv, whyflagged_validation_items.csv, whyflagged_sections.csv
     python src/check_whyflagged.py add        measures only the kinds of audio missing from the items table. Not after a change of the rules!
 Its rules against held chords (SHARE) were chosen on MUSDB songs with an A major chord and on FMA test songs with random chords. The "new" chord rows use other songs and other random chords.
+The Suno label (24 Dec 2026) was chosen on Stage D's 120 Suno songs, with the other development sets as counter-examples. The v3-v4 songs and the 90 new v4.5-v5.5 songs come from src/check_suno.py and were first measured after the rule was fixed.
 """
 import os
 for v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS"): os.environ.setdefault(v, "1")
@@ -34,6 +35,7 @@ def read(p):
 def job(a):
     name, truth, how, p = a
     if how in ("mix", "whole"): x, sr = M.backing(p), SR
+    elif how == "mp3_48k": import check_suno as K; x, sr = K.as_mp3(p)
     elif how == "stage_b": import stage_b_score as Q; x, sr = Q.build(p), SR
     elif how == "chord":
         x, sr = read(p); m = M.normalise(W.to_analysis_rate(x, sr).astype(np.float32)); sr = SR; x = m + random_chord(len(m), zlib.crc32(p.stem.encode()))[0] * 10 ** (-9 / 20)
@@ -68,12 +70,15 @@ if __name__ == "__main__":
     add("FMA through EnCodec 48k", "encodec_family", "file", sorted((C / "fma_encodec48").glob("*.wav"))); add("Guitar through EnCodec 48k", "encodec_family", "file", clips("codec_encodec")); add("FMA through EnCodec 24k", "encodec_family", "file", sorted((M.DATA / "stage_a_vocoders/encodec_24k").glob("*.wav")))
     add("HTDemucs vocals", "upsampler_44k1", "file", [D / g / "sep_vocals.wav" for g in M.songs()]); add("HTDemucs backing", "upsampler_44k1", "file", [D / g / "sep_novocals.wav" for g in M.songs()]); add("Vocals through BigVGAN 44k", "upsampler_44k1", "file", [V / g / "bigvgan.wav" for g in M.songs()])
     for n, truth, a in (("The same mixes, original vocal", "human", ("voice", "true", 1)), ("Vocals through Seed-VC", "upsampler_44k1", ("voice", "seedvc", 0)), ("Seed-VC vocal in a mix", "upsampler_44k1", ("voice", "seedvc", 1)), ("BigVGAN vocal in a mix", "upsampler_44k1", ("voice", "bigvgan", 1)), ("RoFormer vocals", "no known comb", ("sep", "roformer", "vocals")), ("RoFormer backing", "no known comb", ("sep", "roformer", "novocals"))): add(n, truth, "stage_b", [(a[0], g, *a[1:]) for g in M.songs()])
+    G, K = M.DATA / "stage_d/modern_gen", M.DATA / "stage_d/suno_check"; mp3 = lambda d, q="*": sorted(d.glob(q + ".mp3"))
+    add("MUSDB mixes as 48 kHz MP3", "human", "mp3_48k", M.songs("musdb") + M.songs("musdb_train")); add("Suno v4.5-v5.5 (used for choosing the rule)", "suno_family", "file", mp3(G, "suno_*/*")); add("Suno v3 and v3.5, not seen before", "suno_family", "file", mp3(K / "old", "v3*")); add("Suno v4, not seen before", "suno_family", "file", mp3(K / "old", "v4*")); add("Suno v4.5-v5.5, not seen before", "suno_family", "file", mp3(K / "fresh"))
+    add("Udio songs", "no known comb", "file", mp3(G / "udio_modern")); add("ACE-Step songs", "upsampler_44k1", "file", sorted((G / "acestep_wav").glob("*.wav")))
     items = M.ROOT / "results/whyflagged_validation_items.csv"; kept = pd.read_csv(items) if "add" in sys.argv else pd.DataFrame(); J = [j for j in J if not len(kept) or j[0] not in set(kept.audio)]
     old = set(M.songs()[:16]); S = [("section", "", "section", p) for p in sorted((C / "section").glob("*.wav")) if p.stem not in old] + [("whole", "", "whole", g) for g in M.songs("musdb_train")[16:]]      # the rule was chosen on the first 36 test songs
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex: R = list(ex.map(job, J, chunksize=4)); T = [] if len(kept) else list(ex.map(job, S))
     d = pd.concat([kept, pd.DataFrame(R)]); d.to_csv(items, index=False); rows = []
     for (n, truth), g in d.groupby(["audio", "truth"], sort=False):
-        k = {l: (g.label == l).mean() for l in ("none", "hardware", "unidentified", "upsampler_44k1", "encodec_family", "not testable")}; dec = k["upsampler_44k1"] + k["encodec_family"]
+        k = {l: (g.label == l).mean() for l in ("none", "hardware", "unidentified", *W.LABELS.values(), "not testable")}; dec = sum(k[l] for l in W.LABELS.values())
         rows.append(dict(audio=n, truth=truth, n=len(g), called_a_decoder=dec, named_right=k.get(truth, np.nan), **k))
     r = pd.DataFrame(rows); r.to_csv(M.ROOT / "results/whyflagged_validation.csv", index=False); print(r.to_string(index=False, float_format="%.3f"))
     if not T: sys.exit()
