@@ -10,7 +10,7 @@ The questions, sample sizes, loudness rules, nine open detectors, frozen `WhyFla
 | **1. Automated mastering (`master`)** | 135 full-length (`>=140 s`) human MUSDB mixes mastered via `Matchering 2.0` (to either a human FMA reference or a **Suno v5.5 AI reference**) or aggressive 3-band `OTT + -8 LUFS` loudness limiting | **No significant increase on any detector** (`0 / 27` tests significant after Holm correction). Human-ref `Matchering` and `OTT + -8 LUFS` stay below **+4.1 points** (95% upper bound) on every detector. Suno-ref `Matchering` nudges `SpecTTTra alpha 120s` logits slightly (`+0.53`), adding `+2.2` points (`0% -> 2.2%`, `p_holm = 0.75`) | **0% decoder combs** (`0 / 135` in all three conditions — FIR match-EQ does **not** copy Suno's comb teeth onto human mixes) |
 | **2. Vocal pitch correction (`pitch`)** | 49 MUSDB 30 s singing excerpts tuned with `Praat TD-PSOLA` at transparent Melodyne-style settings (`70%` pull, `65%` vibrato kept) and `0 ms` hard chromatic Auto-Tune (`0%` vibrato), bare vocal and full mix | **Yes, on one of nine detectors (corrected 24 Dec 2026).** The first 49 songs only hinted at it (2 flagged before, 7 after hard Auto-Tune in a mix, Holm p = 0.25). A follow-up on 135 songs with 60 s each confirms it for `AST-60s`: 6.7% flagged before, **14.1%** after hard Auto-Tune (p = 0.002) and **11.9%** after natural tuning (p = 0.016). The other eight detectors showed no significant increase in the first 49 songs. [Details](#follow-up-on-more-and-longer-songs-24-dec-2026) | **0% false decoder combs** (`0 / 49` in every condition; hard Auto-Tune raises pitched note combs to `33%` on bare vocals, and `WhyFlagged`'s dominance rule rejects **100%** as musical notes) |
 | **3. Modern AI generators (`modern_gen`)** | 190 tracks: **Suno v4.5 (`chirp-auk`, 40)**, **Suno v5 (`chirp-crow`, 40)**, **Suno v5.5 (`chirp-fenix`, 40)**, high-bitrate stereo **Udio (40)**, and local uncompressed **ACE-Step 3.5B WAVs (30)** across 10 genres | **`SpecTTTra` collapses** from `96-100%` on 2024 SONICS to **`0-5%`** on Suno v4.5, **`0%`** on Suno v5, **`5-18%`** on Suno v5.5, **`12-58%`** on modern stereo Udio, and **`10-37%`** on ACE-Step 3.5B. `lofcz` and `fourier_sonics` still catch commercial Suno/Udio (`65-100%` at 120 s) **but drop to `0%` and `3-7%` on ACE-Step 3.5B** | **Catches `100%` (`30 / 30`) of local ACE-Step 3.5B WAVs** (`86.13 Hz` HiFi-GAN grid) **and `92-100%` of 48 kHz Suno v4.5, v5 and v5.5** (`200 Hz` / `400 Hz` codec grid), with **zero retraining** (`0%` on Udio, which uses a non-comb decoder) |
-| **4. Paired samples / Splice (`src/pairs.py`)** | Drop-in `(original, variation)` folder scorer | Upgraded to all **9 study detectors + `WhyFlagged`**, evaluated both **solo** and **`-6 LU` inside 30 s human MUSDB mixes** | Reports exact decoder comb family, spacing (`Hz`) and encoder low-pass cutoff (`Hz`) per sample |
+| **4. Splice Variations (`src/pairs.py`)** | 86 Splice loops (25 guitar, 20 keys, 21 drums, 20 vocals), each with its first Variation, cut to equal length, alone and `-6 LU` in a 30 s human mix | **No significant increase on any detector.** One is a hint: `SpecTTTra alpha 5s` flagged 12% of the originals and 24% of the Variations alone (raw p = 0.035, Holm p = 0.35). In a mix almost nothing changed | **None: `0 / 86`.** The Variations share a weak pattern of their own, but it is not a regular comb |
 
 All nine open detectors passed the pre-registered quality gate (`>=80%` AI controls, `<=10%` human controls at `120 s` and `30 s`; [stage_d_gate.csv](results/stage_d_gate.csv)). Full tables: [stage_d_tests.csv](results/stage_d_tests.csv), [stage_d_rates.csv](results/stage_d_rates.csv), [stage_d_attribution.csv](results/stage_d_attribution.csv), [stage_d_modern.csv](results/stage_d_modern.csv).
 
@@ -105,34 +105,59 @@ Two physical insights stand out:
 
 ---
 
-## 4. Scoring your own Splice Variations (Question 2)
+## 4. Splice Variations (Question 2)
 
-The set, the rules and the predictions are fixed in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs).
+Splice's plugin makes AI variations of a loop. Are they flagged more often than the loops they came from?
 
-[src/pairs.py](src/pairs.py) is upgraded and ready for user-supplied Splice `(original, variation)` pairs. Place matching files in the pre-created drop-in folders:
+**No detector flagged them significantly more.** 86 pairs, scored once, with the set, rules and predictions fixed beforehand in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs).
 
-```text
-data/splice/
-  original/
-    kick_loop_120.wav
-    soul_vocal_chop.wav
-  variation/
-    kick_loop_120.wav              # exact filename, exact stem, or *_variation / *_var / *_ai suffix
-    soul_vocal_chop_variation.wav
-```
+![Share of original loops and Splice Variations flagged by each detector](figures/splice_flags.png)
 
-Then run:
+| Loop on its own | Original | Variation | New / lost flags | Change, points (95% interval) | p | Holm p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SpecTTTra alpha 5 s | 11.6% | 24.4% | 17 / 6 | +12.8 (+1.8 to +23.7) | 0.035 | 0.35 |
+| SpecTTTra gamma 120 s | 5.8% | 14.0% | 9 / 2 | +8.1 (+0.2 to +16.8) | 0.065 | 0.59 |
+| SpecTTTra gamma 5 s | 5.8% | 10.5% | 7 / 3 | +4.7 (-3.3 to +13.0) | 0.34 | 1.0 |
+| SpecTTTra alpha 120 s | 19.8% | 17.4% | 4 / 6 | -2.3 (-10.2 to +5.5) | 0.75 | 1.0 |
+| The other five detectors | 0-1% | 0-1% | at most 1 | at most +1.2 (up to +6.3) | 1.0 | 1.0 |
+
+- **In a mix, 6 LU below the other instruments, almost nothing changed:** 0-3.5% flagged before and 0-2.3% after, depending on the detector.
+- **An increase below 5 points is ruled out only for some:** both Fourier detectors and `lofcz` on single loops; `fourier_codec`, `lofcz`, `cepstral_codec` and both 120 s SpecTTTra models in a mix. For the rest it stays open, up to +8.1 points in a mix.
+- **SpecTTTra also flags the originals:** 6-20% of untouched loops, depending on the model. A single loop is a poor thing to give it.
+
+### Is the SpecTTTra rise real? Possibly
+
+Everything in this part was added after the result was seen.
+
+- **For:** the scores of both 5 s models moved up as a whole (Holm p = 0.001 and 0.02 over the ten measures), not only near the threshold. Two stretches of the same human loop hardly ever disagree (1 change in 67 loops on `alpha 5s`), so the detector is not simply jumpy.
+- **Against:** the planned test misses significance after correction, and the two 120 s models point in opposite directions.
+- **The planned repeat does not settle it.** Leaving out the 26 pairs whose original was flagged gives 0% to 18.3% on `alpha 5s` (Holm p = 0.01). That test is biased, and the bias was in my plan: with every flagged original removed, a change can only be an increase. Turned round, leaving out pairs whose *Variation* was flagged gives 8.0% to 0%.
+
+A new set of about 170 pairs, with this one test planned, would have a 9 in 10 chance of confirming an effect of this size.
+
+### A trace, but not a comb
+
+WhyFlagged named a decoder in none of the 86 Variations. I had predicted at least 30%.
+
+![Average fine spectrum of the originals and of the Variations](figures/splice_pattern.png)
+
+There is a shared pattern all the same. Averaged over all 86, the Variations have weak extra lines at the same frequencies, and the originals do not. Lines picked on one half of the Variations measured 0.25 dB in the other half and 0.00 dB in the originals. They are unevenly spaced, so a test for regular combs cannot see them, and they are far too weak to point to in a single file.
+
+I have not tried to build a detector from this pattern, because Splice's terms forbid using its sounds as training material for AI models.
+
+### By instrument (described, not tested)
+
+`SpecTTTra alpha 5s`, loop on its own, original to Variation: keys 5% to 35%, guitar 20% to 32%, vocals 15% to 20%, drums 5% to 10%. The groups are too small to compare. All detectors: [splice_groups.csv](results/splice_groups.csv).
+
+### Scoring your own pairs
+
+Put files with matching names in two folders, then:
 
 ```bash
-.venv/bin/python src/pairs.py data/splice/original data/splice/variation
+.venv/bin/python src/pairs.py path/to/before path/to/after --out-prefix my_test
 ```
 
-Both files of a pair are first cut to the length of the shorter one, from the start. For Splice, `src/collect_splice.py` fills the `variation` folder from the plugin's own files.
-
-What it automatically runs and writes ([results/scores_pairs.csv](results/) and `results/summary_pairs.csv`):
-1. **Solo sample evaluation:** Loops short one-shots/loops (`< 5 s`) cleanly without silence padding, normalises to `-14 LUFS`, and scores all **9 open study detectors** (`spec_a5_mean`, `spec_g5_mean`, `spec_a120`, `spec_g120`, `fourier_codec`, `fourier_sonics`, `cepstral_codec`, `lofcz`, `ast60`) plus **`WhyFlagged`** (`wf_decoder_comb`, `wf_comb_label`, `wf_comb_hz`, `wf_z_decoder`, `wf_cutoff_hz`).
-2. **In-mix evaluation (`-6 LU`):** Places each original and each Variation inside the same 30 s human MUSDB backing track at `-6 LU` (`--mix-level-lu -6`, skippable via `--solo-only`), testing whether any detector trace survives inside a real human arrangement.
-3. **Paired statistics:** Exact McNemar p-values (Holm-corrected across all detectors), paired Newcombe 95% intervals, and Wilcoxon logit-score shifts. About **30 pairs** suffice to detect a large decoder/classifier effect; **75+ pairs** are needed to rule out a `< +5` percentage-point effect.
+It cuts both files of a pair to the shorter length, scores all nine detectors and WhyFlagged, alone and `-6 LU` in a human mix, and writes `results/scores_my_test.csv` and `results/summary_my_test.csv`. About 30 pairs show a large effect. Ruling out a 5-point increase takes at least 75, and almost no false flags on the originals.
 
 ---
 
@@ -145,6 +170,9 @@ What it automatically runs and writes ([results/scores_pairs.csv](results/) and 
 | 3. Natural pitch tuning causes no increase; hard `0 ms` Auto-Tune may modestly raise `cepstral_codec` on bare vocals (diluted in mixes), while `WhyFlagged` keeps false decoder attributions near `0%` | **Wrong on natural tuning, partly right on the rest (updated 24 Dec 2026).** On 135 longer mixes both tunings raise flags on `AST-60s` (+5 and +7 points), a detector the prediction did not name. `0.0%` false decoder attributions in `WhyFlagged` (rejecting all `32.7%` musical note combs on bare hard Auto-Tune!), and `0.0%` on `cepstral_codec` too because syllable pitch changes break up the static comb.  |
 | 4. Frozen `WhyFlagged` catches `ACE-Step 3.5B` WAVs via a `"44.1 kHz power-of-two upsampler"` (`86.13 Hz`) comb and/or `~16 kHz` shelf even if `SpecTTTra` misses many | **Held on the comb (`30 / 30 = 100%` at `86.13 Hz`, vs `10-37%` on `SpecTTTra` and `0%` on `lofcz`).** No `16 kHz` cliff exists because `ADaMoSHiFiGANV1`'s time-domain nonlinearities synthesize upper harmonics past `16 kHz` |
 | 5. Suno-trained detectors (`SpecTTTra`, `fourier_sonics`, `lofcz`) lose substantial recall on Suno v5 and v5.5 vs 2024 v3/v3.5 | **Held dramatically for `SpecTTTra` (`96-100% -> 0%` on Suno v5 and `5-18%` on v5.5), partly for `fourier_sonics` (`100% -> 65%` on v5, `18%` at 30 s), and falsified for `lofcz` (`100%` across v4.5-v5.5, though `0%` on ACE-Step 3.5B)** — plus the unexpected bonus that frozen `WhyFlagged` catches `92.5-100%` of `48 kHz` Suno v4.5–v5.5! |
+| Splice 1. WhyFlagged finds a decoder comb in at least 30% of solo Variations and at most 5% of originals | **Wrong.** None of the 86 Variations, and none of the originals |
+| Splice 2. SpecTTTra shows no significant increase on solo loops | **Held on the planned test**, with a hint of an increase on `alpha 5s` |
+| Splice 3. No significant increase in a mix | **Held** |
 
 ---
 
@@ -152,6 +180,7 @@ What it automatically runs and writes ([results/scores_pairs.csv](results/) and 
 
 - **Open DSP approximations for commercial studio plugins.** Because iZotope Ozone, Celemony Melodyne and Antares Auto-Tune plugins were not installed on this test machine, Stage D tested open, reproducible DSP equivalents (`Matchering 2.0`, 3-band Linkwitz-Riley `OTT + -8 LUFS` limiting, and `Praat TD-PSOLA` natural + `0 ms` hard chromatic pitch correction). If a commercial plugin introduces a *neural* resynthesis vocoder (for example an AI voice-timbre or neural harmonic-exciter module), it should be tested directly with `src/pairs.py` or `whyflagged compare`.
 - **Sample size on vocal pitch correction.** The follow-up covers `AST-60s` in full mixes, and `SpecTTTra alpha 5s` on bare vocals. For the other detectors there are only the first 49 excerpts, which leave up to `+22` points open.
+- **Splice Variations.** One Variation each, default settings, plugin of December 2026. Some loops share a pack, and 37 of the 49 backing songs were used twice, so the pairs are not fully independent. Splice does not say how the originals were made. `SO_SH_96...python`, whose full 20 s carry a 200 Hz comb, shows nothing unusual in the 10 s used here.
 - **Commercial vs open detectors.** As in the rest of the study, no closed distributor detector (e.g. Deezer's internal production classifier) was tested.
 
 ---
@@ -179,4 +208,11 @@ PYTHONPATH=data/stage_d/third_party/ACE-Step .venv-acestep/bin/python src/render
 .venv/bin/python src/check_autotune.py render new_songs && .venv/bin/python src/check_autotune.py score new_songs
 .venv/bin/python src/check_autotune.py render longer && .venv/bin/python src/check_autotune.py score longer
 .venv/bin/python src/check_autotune.py resynth && .venv/bin/python src/check_autotune.py summary
+
+# 5. Splice Variations (needs your own Splice files)
+.venv/bin/python src/collect_splice.py
+.venv/bin/python src/pairs.py data/splice/original data/splice/variation --out-prefix splice
+.venv/bin/python src/analyse_splice.py
+.venv/bin/python src/check_splice.py sections    # then: average, summary
+.venv/bin/python src/figures_splice.py
 ```

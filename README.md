@@ -3,14 +3,14 @@
 A paired test of open AI-music detectors on real guitar playing. The same takes go through a conventional amp simulator and through
 Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is the only thing that changes.
 
-> **Status, 24 Dec 2026: complete through Stage D (neural amps, spectral forensics, studio tools, WhyFlagged, automated mastering, vocal pitch correction, and 2025–2026 AI generators), except question 2 (Splice Variations), whose 9-detector + WhyFlagged solo/mix scorer is ready for user-supplied Splice files.**
+> **Status, 28 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Answers
 
 | Question | Answer |
 | --- | --- |
 | 1. Is guitar through a neural amp flagged more than through a conventional one? | **No meaningful increase** at normal settings: at most +1.2 points on SpecTTTra (intervals below +4) and +3.3 points on the Suno/Udio Fourier detector at clean only (not significant, Holm p = 0.17), and the same at full quality. One harsher 5 s max-window rule leaves up to +5.3 open at high gain. |
-| 2. Are Splice Variations flagged more than their originals? | **Not tested.** Needs a Splice subscription. The scorer is ready (see below). |
+| 2. Are Splice Variations flagged more than their originals? | **Not significantly, on any of nine detectors** (86 pairs). One is a hint: SpecTTTra alpha 5 s flagged 12% of the originals and 24% of the Variations on their own (raw p = 0.035, 0.35 after correction). In a mix almost nothing changed. [Details](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2) |
 | 3. Does a human mix get flagged because it contains such a stem? | **No, across all six detectors at equal loudness** (135 full-length songs, 95% intervals below +4.3 points; five of six below +4.4 even after Bonferroni family-wise adjustment), and five of six at -6 dB (the sixth reaches +6.8 pairwise, +5.3 by medley cluster bootstrap, Holm p = 1.0). A stem through a neural *codec* adds +15 to +21 points at equal loudness. |
 | Stretch goal. Can AI-written guitar parts be told from human ones by their notes alone? | **No, once transcribed from audio.** The planned score found nothing. Comparing two models works on the raw MIDI if the detector owns the generator (AUC 0.73), and vanishes after guitar synthesis and Basic Pitch transcription (AUC 0.53, chance). |
 
@@ -147,7 +147,7 @@ MusicGen-small heard 8 s of a human guitar clip and continued it for 20 s (40 cl
 | Fourier, fitted on Suno/Udio (1-7 kHz) | 5% | 43% | 28% |
 
 The Fourier detectors react about as strongly to human guitar that only passed through the codec, so they detect the decoder, not who composed the part.
-If Splice Variations are made with a similar decoder, they would probably be flagged. That is a guess until real pairs are scored.
+I guessed that Splice Variations would be flagged for the same reason. They were not, at least not significantly: on their own, the two Fourier detectors flagged none of them ([86 pairs](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2)).
 
 ### D. AI-written guitar parts barely stand out once played and transcribed
 
@@ -188,15 +188,15 @@ Background and sources are in [RESEARCH.md](RESEARCH.md).
 - **The 5 s SpecTTTra models are the weaker published ones.** The strong 120 s models need long audio, so clips were joined into 47 medleys. That is too few to rule out a 5-point effect.
 - **The composition test covers one generator**, guitar only. Playing and transcription were simulated with error levels I assumed.
 
-## Test your own files (including Splice Variations)
+## Test your own files
 
-Put matching `(original, variation)` files in `data/splice/original/` and `data/splice/variation/` (exact filename, exact stem, or `*_variation` / `*_var` / `*_ai` suffix):
+Put before and after files with matching names in two folders (the second may add `_variation`, `_var` or `_ai`):
 
 ```bash
-.venv/bin/python src/pairs.py data/splice/original data/splice/variation
+.venv/bin/python src/pairs.py path/to/before path/to/after --out-prefix my_test
 ```
 
-[src/pairs.py](src/pairs.py) scores all **nine open study detectors** plus **`WhyFlagged`** physical comb and cutoff diagnostics, both **solo** (looping clips `< 5 s` without zero-padding) and **`-6 LU` inside 30 s human MUSDB mixes**, writing `results/scores_pairs.csv` and `results/summary_pairs.csv`. About 30 pairs will show a large effect; ruling out a `< +5`-point effect takes at least 75.
+[src/pairs.py](src/pairs.py) scores all **nine open study detectors** plus **`WhyFlagged`** physical comb and cutoff diagnostics, both **solo** (looping clips `< 5 s` without zero-padding) and **`-6 LU` inside 30 s human MUSDB mixes**, writing `results/scores_my_test.csv` and `results/summary_my_test.csv`. Both files of a pair are cut to the shorter length. About 30 pairs will show a large effect; ruling out a `< +5`-point effect takes at least 75.
 
 ## Licence
 

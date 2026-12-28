@@ -118,3 +118,8 @@ Added later the same day, after 23 Variations (20 vocals, one drum loop, one gui
 - **Two loops have a second set:** `SC_SP_105_piano_strange_afternoon_flutter_Cmaj` and `GIO_FET_80_guitar_acoustic_riff_bulerias_fine_12_8_time_A`. The first set is used, as the rule says.
 - **One Variation is not used,** because its original is not in the study: `SOUNDDOCTRINE_beloved_melodic_loop_7_soulful_clean_guitar_lead_60_bpm_F#min`.
 - **The repeat analysis** leaves out a pair when its original, scored alone, is flagged at 0.5 by any of the nine detectors or gets a decoder label from WhyFlagged.
+
+**Logged 28 Dec 2026, after the result:**
+
+- **The repeat analysis planned above is biased.** Leaving out every pair whose original is flagged sets the originals to 0%, so a change can only be an increase. It is reported, but no conclusion rests on it.
+- **Two checks were added** in `src/check_splice.py`: two stretches of the same human loop against each other, and the average fine spectrum of all Variations. Both are exploratory. The second is descriptive: no detector was fitted on Splice audio.

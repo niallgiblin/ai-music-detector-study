@@ -64,7 +64,7 @@ Stems from Mel-Band RoFormer, a separator without upsampling layers, have no kno
 Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyflagged_validation_items.csv), [sections](../results/whyflagged_sections.csv). Script: [src/check_whyflagged.py](../src/check_whyflagged.py).
 
 - **A decoder comb is not proof of AI.** Human guitar through a neural codec, or a human vocal pulled from a mix by a stem separator, carries the same marks.
-- **No comb is not proof of a human.** See the misses above. A 1% speed change is enough to hide a decoder.
+- **No comb is not proof of a human.** See the misses above. It also named nothing in 86 Splice Variations, which are made by AI. A 1% speed change is enough to hide a decoder.
 - **One processed stem in a full mix is hit and miss.** It found half of the Seed-VC vocals and none of the BigVGAN ones. In an earlier test, a guitar that had been through EnCodec stayed hidden.
 - **It knows a few decoder families only,** and it says "unidentified" for the rest.
 - **It says nothing about any company's detector.** Only open ones were tested.

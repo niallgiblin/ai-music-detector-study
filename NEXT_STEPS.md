@@ -1,6 +1,6 @@
 # Decision and next steps
 
-Updated 24 Dec 2026 after completing Stages A–D and two follow-ups to Stage D ([README.md](README.md), [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md), [STAGE_B_TOOLCHAIN.md](STAGE_B_TOOLCHAIN.md), [whyflagged/README.md](whyflagged/README.md), [STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)).
+Updated 28 Dec 2026 after completing Stages A–D, two follow-ups to Stage D and the Splice Variation pairs ([README.md](README.md), [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md), [STAGE_B_TOOLCHAIN.md](STAGE_B_TOOLCHAIN.md), [whyflagged/README.md](whyflagged/README.md), [STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)).
 
 ## What the full study + Stages A–D establish
 
@@ -19,16 +19,9 @@ Updated 24 Dec 2026 after completing Stages A–D and two follow-ups to Stage D 
 
 ## Remaining optional tests that require your accounts or hardware
 
-1. **Splice Variations (question 2, in progress):**
-   The rules, the predictions and the make-up of the 86 pairs are in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs). All 86 originals are here (25 guitar, 20 keys, 21 drums, 20 vocals). Still to do:
-   - 63 Variations: 24 guitar, 19 keys and 20 drums. The 20 vocals and one of each other type are made and checked.
-   - `.venv/bin/python src/collect_splice.py` copies them from the plugin's folder and lists what is missing.
-
-   Files go to `data/splice/original/<name>.wav` and `data/splice/variation/<name>.wav` (same name, or `<name>_variation.wav`). Then:
-   ```bash
-   .venv/bin/python src/pairs.py data/splice/original data/splice/variation
-   ```
-   It scores all nine detectors and WhyFlagged, solo and at -6 LU in a mix, and writes `results/scores_pairs.csv` and `results/summary_pairs.csv`.
+1. **Splice Variations (question 2): done, 28 Dec 2026.** No significant increase on any of nine detectors in 86 pairs ([details](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2)). Two things are left:
+   - **Ask Splice before publishing** the results. Its terms are vague about using sounds as "source" material for AI models. No audio is in this repository.
+   - **Settle the SpecTTTra hint (optional).** It needs about 170 new pairs for a 9 in 10 chance. 25 more would give about 1 in 10, so a handful is not worth the credits.
 2. **Commercial VST3/AU renders (optional):**
    If you later install commercial **iZotope Ozone**, **Celemony Melodyne**, **Antares Auto-Tune**, or **IK ToneX**, render 30+ before/after pairs and pass the two folders directly to `src/pairs.py` (or `python -m whyflagged compare before.wav after.wav`) to verify they match our open `Matchering` / `OTT` / `TD-PSOLA` / `NAM` findings.
 3. **Commercial distributor detector spot-check (optional):**
