@@ -42,7 +42,10 @@ class Stems:
     def swap(self, keep, d):
         k = np.asarray(keep, bool); y = self.own[k].sum(0) if k.any() else np.zeros(self.own.shape[1], np.float32)
         if not k.all(): d = fit(d, len(y)); y = y + d * np.sqrt(self.power[~k].sum() / max(float((d.astype(np.float64) ** 2).mean()), 1e-12))
-        return self.hear(y.astype(np.float32))
+        y = y.astype(np.float32)
+        try: y = even(y)
+        except ValueError: pass
+        return self.hear(y)
 
 
 def shapley(score, parts, donors, pairs=10, rng=None):
@@ -109,7 +112,7 @@ class Sonics:
     def score(self, y):
         import torch
         from .sonics_hook import _model
-        m = _model(self.kind, self.seconds, device()); n = self.seconds * SR; y = fit(y, max(len(y), 120 * SR)); w = y[None, (a := int((len(y) - n) / 4 * 3)): a + n] if self.seconds == 120 else np.stack([y[i: i + n] for i in range(0, len(y) - n + 1, n)])
+        m = _model(self.kind, self.seconds, device()); n = self.seconds * SR; y = fit(y, max(len(y), n)); w = y[None, (a := int((len(y) - n) / 4 * 3)): a + n] if self.seconds == 120 else np.stack([y[i: i + n] for i in range(0, len(y) - n + 1, n)])
         with torch.no_grad(): return float(np.mean([v for i in range(0, len(w), 16) for v in torch.sigmoid(m(torch.from_numpy(w[i: i + 16].copy()).to(device()))).float().cpu().numpy().ravel()]))
 
 
@@ -148,6 +151,7 @@ def music(folder=None):
 def ask(score, parts, top, pairs, swap, check):
     """Effects of all parts, and whether the `top` strongest really matter more than others, on music that did not choose them."""
     e = shapley(score, parts, swap, pairs); o = [int(i) for i in np.argsort(-e)]; best = sorted(o[:top]); full = logit(score(parts.x)); rest = [c for c in itertools.combinations(range(parts.n), top) if set(c) != set(best)]
+    if not rest: raise ValueError(f"need more than {top} parts to compare against alternatives, got {parts.n}")
     if len(rest) > 4: rest = [rest[i] for i in np.random.default_rng(0).choice(len(rest), 4, replace=False)]
     a = without(score, parts, best, check); b = np.stack([without(score, parts, c, check) for c in rest]); better = int((a < b.mean(0)).sum())
     return dict(parts=[dict(name=n, effect=float(v)) for n, v in zip(parts.names, e)], top=[parts.names[i] for i in best], check=dict(tries=len(a), cleared=int((a < 0).sum()), others_tries=int(b.size), others_cleared=int((b < 0).sum()), better=better, drop=float(full - a.mean()), others_drop=float(full - b.mean())), clear=bool(better >= .75 * len(a) and e[best].min() > 0))
@@ -160,6 +164,7 @@ def explain(path, stems=None, folder=None, ast=False, every=False, say=lambda t:
         p = files(stems)
         if not 2 <= len(p) <= 8: raise ValueError(f"{stems} needs 2 to 8 stems, it has {len(p)}")
         s = [mono16(f) for f in p]; n = max(map(len, s)); s = np.stack([np.pad(y, (0, n - len(y))) for y in s])[:, slice(*crop(n))]; t = s.sum(0); g = float(np.abs(even(t)).max() / max(np.abs(t).max(), 1e-9)); own = {f.stem: y * g for f, y in zip(p, s) if np.abs(y).max() > 1e-6}
+        if len(own) < 2: raise ValueError(f"{stems} needs at least 2 non-silent stems in the analysed window, found {len(own)}")
     out = dict(file=dict(name=pathlib.Path(path).name), heard_s=[a / SR, b / SR], detectors=[])
     for d in [*map(Sonics, SONICS), *([Ast()] if ast else [])]:
         say(f"asking {d.name}"); h = d.hear(x); p = d.score(h); r = dict(id=d.id, name=d.name, score=p, flagged=p > LIMIT); out["detectors"].append(r)

@@ -35,6 +35,9 @@ def read(p):
 def job(a):
     name, truth, how, p = a
     if how in ("mix", "whole"): x, sr = M.backing(p), SR
+    elif how == "stereo_mix":
+        home = next(d for d in ("musdb", "musdb_train") if (M.DATA / d / p).exists())
+        x = sum(sf.read(M.DATA / home / p / f"{s}.wav", dtype="float32", start=20 * SR, frames=120 * SR)[0] for s in ("drums", "bass", "vocals")); sr = SR
     elif how == "mp3_48k": import check_suno as K; x, sr = K.as_mp3(p)
     elif how == "stage_b": import stage_b_score as Q; x, sr = Q.build(p), SR
     elif how == "chord":
@@ -64,7 +67,7 @@ if __name__ == "__main__":
     if "codec" in sys.argv: codec(); sys.exit()
     t = time.time(); F = M.DATA / "final"; clips = lambda c: [F / c / f"{i}.wav" for i in range(2, 241, 4)]; V = M.DATA / "stage_b/voice"; D = M.DATA / "final_demucs"; J = []
     add = lambda n, truth, how, ps: J.extend((n, truth, how, p) for p in ps if isinstance(p, (str, tuple)) or p.exists())
-    add("FMA songs", "human", "file", fma()); add("FMA songs + random chord (used for tuning)", "human", "chord", fma()); add("Other FMA songs + new random chord", "human", "chord", fma("train")[:120]); add("MUSDB mixes", "human", "mix", M.songs())
+    add("FMA songs", "human", "file", fma()); add("FMA songs + random chord (used for tuning)", "human", "chord", fma()); add("Other FMA songs + new random chord", "human", "chord", fma("train")[:120]); add("MUSDB mixes", "human", "mix", M.songs()); add("MUSDB mixes (stereo WAV)", "human", "stereo_mix", M.songs())
     add("MUSDB vocals", "human", "file", [V / g / "vocals.wav" for g in M.songs()])
     for n, c in (("Dry guitar", "di"), ("Emissary, crunch", "conv_crunch"), ("NAM copy, crunch", "nam_crunch"), ("NAM copy, high gain", "nam_high")): add(n, "human", "file", clips(c))
     add("FMA through EnCodec 48k", "encodec_family", "file", sorted((C / "fma_encodec48").glob("*.wav"))); add("Guitar through EnCodec 48k", "encodec_family", "file", clips("codec_encodec")); add("FMA through EnCodec 24k", "encodec_family", "file", sorted((M.DATA / "stage_a_vocoders/encodec_24k").glob("*.wav")))
@@ -72,7 +75,7 @@ if __name__ == "__main__":
     for n, truth, a in (("The same mixes, original vocal", "human", ("voice", "true", 1)), ("Vocals through Seed-VC", "upsampler_44k1", ("voice", "seedvc", 0)), ("Seed-VC vocal in a mix", "upsampler_44k1", ("voice", "seedvc", 1)), ("BigVGAN vocal in a mix", "upsampler_44k1", ("voice", "bigvgan", 1)), ("RoFormer vocals", "no known comb", ("sep", "roformer", "vocals")), ("RoFormer backing", "no known comb", ("sep", "roformer", "novocals"))): add(n, truth, "stage_b", [(a[0], g, *a[1:]) for g in M.songs()])
     G, K = M.DATA / "stage_d/modern_gen", M.DATA / "stage_d/suno_check"; mp3 = lambda d, q="*": sorted(d.glob(q + ".mp3"))
     add("MUSDB mixes as 48 kHz MP3", "human", "mp3_48k", M.songs("musdb") + M.songs("musdb_train")); add("Suno v4.5-v5.5 (used for choosing the rule)", "suno_family", "file", mp3(G, "suno_*/*")); add("Suno v3 and v3.5, not seen before", "suno_family", "file", mp3(K / "old", "v3*")); add("Suno v4, not seen before", "suno_family", "file", mp3(K / "old", "v4*")); add("Suno v4.5-v5.5, not seen before", "suno_family", "file", mp3(K / "fresh"))
-    add("Udio songs", "no known comb", "file", mp3(G / "udio_modern")); add("ACE-Step songs", "upsampler_44k1", "file", sorted((G / "acestep_wav").glob("*.wav")))
+    add("Udio songs", "upsampler_48k", "file", mp3(G / "udio_modern")); add("ACE-Step songs", "upsampler_44k1", "file", sorted((G / "acestep_wav").glob("*.wav")))
     items = M.ROOT / "results/whyflagged_validation_items.csv"; kept = pd.read_csv(items) if "add" in sys.argv else pd.DataFrame(); J = [j for j in J if not len(kept) or j[0] not in set(kept.audio)]
     old = set(M.songs()[:16]); S = [("section", "", "section", p) for p in sorted((C / "section").glob("*.wav")) if p.stem not in old] + [("whole", "", "whole", g) for g in M.songs("musdb_train")[16:]]      # the rule was chosen on the first 36 test songs
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex: R = list(ex.map(job, J, chunksize=4)); T = [] if len(kept) else list(ex.map(job, S))

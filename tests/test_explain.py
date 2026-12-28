@@ -69,6 +69,16 @@ def test_nothing_to_explain(song, monkeypatch):
     monkeypatch.setattr(Whistle, "limit", 2); q = X.explain(song / "song<b>.wav"); assert "nothing to explain" in q["summary"] and "bands" not in q["detectors"][0]
 
 
+def test_silent_stem_folder_errors_cleanly(song):
+    d = song / "one_active"; d.mkdir()
+    x, sr = sf.read(song / "song<b>.wav", dtype="float32")
+    sf.write(d / "lead.wav", x, sr, subtype="FLOAT")
+    sf.write(d / "empty.wav", np.zeros_like(x), sr, subtype="FLOAT")
+    with pytest.raises(ValueError, match="non-silent stems"):
+        X.explain(song / "song<b>.wav", d)
+    assert cli.main(["explain", str(song / "song<b>.wav"), "--stems", str(d)]) == 1
+
+
 def test_replacement_music_is_credited():
     j = json.loads((X.MUSIC / "music.json").read_text("utf-8")); credits = (X.MUSIC / "CREDITS.md").read_text("utf-8"); assert sorted(p.name for p in X.MUSIC.glob("*.ogg")) == sorted(q["file"] for q in j) and [q["use"] for q in j].count("check") == 4
     for q in j: assert "/licenses/by/" in q["licence"] or "/publicdomain/zero/" in q["licence"]; assert q["licence"] in credits and q["source"] in credits and q["file"] in credits; assert sf.info(X.MUSIC / q["file"]).duration == pytest.approx(60, abs=.1)

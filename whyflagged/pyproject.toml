@@ -1,11 +1,11 @@
 # The tool on its own, without the study's dependencies:  pip install ./whyflagged
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "whyflagged"
-version = "0.3.0"
+version = "0.3.1"
 description = "Measures what could make an AI-music detector flag a file, and explains it. Gives no AI score."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -13,12 +13,17 @@ license = "MIT AND CC-BY-3.0 AND CC-BY-4.0"
 license-files = ["LICENSE", "assets/music/CREDITS.md"]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "soundfile>=0.12"]
 
+[project.optional-dependencies]
+ast = ["transformers>=4.40", "torch>=2.1"]
+
 [project.scripts]
 whyflagged = "whyflagged.cli:main"
 
 [tool.setuptools]
-packages = ["whyflagged"]
+packages = ["whyflagged", "whyflagged.assets", "whyflagged.assets.music"]
 package-dir = { whyflagged = "." }
+include-package-data = false
 
 [tool.setuptools.package-data]
-whyflagged = ["assets/*", "assets/music/*"]
+"whyflagged.assets" = ["report.js", "styles.css", "texts.js"]
+"whyflagged.assets.music" = ["*.ogg", "CREDITS.md", "music.json"]

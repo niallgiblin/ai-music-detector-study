@@ -29,9 +29,26 @@ def test_plain_noise_is_clean(tmp_path):
     r = cli.scan(saved(tmp_path, noise())); assert r["comb"]["label"] == "none" and r["cutoff"] is None and ids(r) == {"comb_none", "short"}
 
 
-@pytest.mark.parametrize("spacing,offset,label", [(150, 0, "encodec_family"), (400, 0, "encodec_family"), (200, 0, "suno_family"), (44100 / 256, 0, "upsampler_44k1"), (60.06, 0, "hardware"), (120, 60, "hardware"), (277.18, 0, "unidentified")])
+@pytest.mark.parametrize("spacing,offset,label", [(150, 0, "encodec_family"), (400, 0, "encodec_family"), (200, 0, "suno_family"), (44100 / 256, 0, "upsampler_44k1"), (48000 / 1024, 0, "upsampler_48k"), (48000 / 512, 0, "upsampler_48k"), (60.06, 0, "hardware"), (120, 60, "hardware"), (277.18, 0, "unidentified")])
 def test_comb_families(tmp_path, spacing, offset, label):
     x = noise(); c = cli.scan(saved(tmp_path, x + teeth(spacing, len(x), offset=offset)))["comb"]; assert c["label"] == label, c
+
+
+def test_suno_not_suppressed_by_faint_50hz_subharmonics(tmp_path):
+    """200 Hz with weak 50 Hz subharmonics must stay suno_family; equal 50 Hz hum must stay hardware."""
+    x = noise()
+    suno = x + teeth(200, len(x), level=.0025) + teeth(50, len(x), level=.0005)
+    assert cli.scan(saved(tmp_path, suno, name="suno.wav"))["comb"]["label"] == "suno_family"
+    hum = x + teeth(50, len(x), level=.002)
+    assert cli.scan(saved(tmp_path, hum, name="hum50.wav"))["comb"]["label"] == "hardware"
+
+
+def test_stereo_side_channel_comb_detected(tmp_path):
+    """An opposite-polarity (L-R) decoder comb cancels in mono sum but is caught in the stereo side channel."""
+    mid, amb = noise(seed=0), noise(seed=1) * .3; c_sig = teeth(48000 / 1024, len(mid), level=.002)
+    stereo = np.stack([mid + amb + c_sig, mid - amb - c_sig], axis=1)
+    c = cli.scan(saved(tmp_path, stereo, name="side.wav"))["comb"]
+    assert c["label"] == "upsampler_48k" and c["channel"] == "side", c
 
 
 def test_held_chord_is_not_a_decoder(tmp_path):
@@ -72,8 +89,15 @@ def test_mp3_cliff(tmp_path):
 def test_reports(tmp_path):
     x = noise(); a = saved(tmp_path, x, name="dry.wav"); b = saved(tmp_path, x + teeth(150, len(x), level=.0006), name="wet<script>.wav")
     assert cli.main(["compare", str(a), str(b), "--json", str(tmp_path / "c.json"), "--html", str(tmp_path / "c.html")]) == 0; q = json.loads((tmp_path / "c.json").read_text()); assert q["added"]["comb"]["label"] == "encodec_family", q["added"]["comb"]
-    assert cli.main(["scan", str(tmp_path), "--html", str(tmp_path / "s.html"), "--json", str(tmp_path / "s.json")]) == 0; s = (tmp_path / "s.html").read_text(); assert "wet<script>" not in s and "http://" not in s.replace("http://www.w3.org/2000/svg", "") and "https://" not in s
+    assert cli.main(["scan", str(tmp_path), "--html", str(tmp_path / "s.html"), "--json", str(tmp_path / "s.json")]) == 0; s = (tmp_path / "s.html").read_text(); assert "wet<script>" not in s and "http://" not in s.replace("http://www.w3.org/2000/svg", "") and "https://" not in s and 'id="theme"' in s
     assert len(json.loads((tmp_path / "s.json").read_text())["results"]) == 2
+
+
+def test_compare_silent_and_unequal_lengths(tmp_path):
+    x = noise(16); a = saved(tmp_path, x, name="long.wav"); b = saved(tmp_path, x[: 8 * SR] + teeth(150, 8 * SR, level=.001), name="short.wav")
+    q = cli.compare(a, b); assert q["added"]["comb"]["label"] == "encodec_family", q["added"]["comb"]
+    z = saved(tmp_path, np.zeros(4 * SR, np.float32), name="silent.wav")
+    qs = cli.compare(a, z); assert qs["added"] is None and "silent" in qs["summary"].lower()
 
 
 def test_never_claims_ai():
@@ -86,7 +110,7 @@ def test_assets_match_web():
 
 # ---------- the browser version gives the same numbers ----------
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
-@pytest.mark.parametrize("sr,spacing", [(44100, 150), (48000, 150), (48000, 200), (44100, 400), (24000, 150)])
+@pytest.mark.parametrize("sr,spacing", [(44100, 150), (48000, 150), (48000, 200), (44100, 400), (48000, 48000 / 1024), (24000, 150)])
 def test_javascript_agrees(tmp_path, sr, spacing):
     x = noise(13, sr); x = np.stack([x + (teeth(spacing, len(x), sr, .0015) if sr > 24000 else 0), x * .8], 1).astype("<f4"); x[: sr // 2] = 0; (tmp_path / "x.f32").write_bytes(x.tobytes())
     j = json.loads(subprocess.run(["node", ROOT / "tests/measure.js", tmp_path / "x.f32", "2", str(sr)], capture_output=True, text=True, check=True).stdout); m = D.summarise(D.measure(x, sr)); file = dict(name="x", seconds=len(x) / sr, sample_rate=sr, channels=2)
@@ -98,12 +122,30 @@ def test_javascript_agrees(tmp_path, sr, spacing):
         for a, b in zip(j["timeline"]["rows"], m["timeline"]["rows"]): assert a["label"] == b["label"]
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_javascript_side_comb_and_header_rate(tmp_path):
+    mid, amb = noise(13, 48000, seed=0), noise(13, 48000, seed=1) * .3; t = teeth(48000 / 1024, len(mid), 48000, .002); st = np.stack([mid + amb + t, mid - amb - t], 1).astype("<f4"); (tmp_path / "s.f32").write_bytes(st.tobytes())
+    j = json.loads(subprocess.run(["node", ROOT / "tests/measure.js", tmp_path / "s.f32", "2", "48000"], capture_output=True, text=True, check=True).stdout); m = D.summarise(D.measure(st, 48000))
+    assert j["comb"]["label"] == "upsampler_48k" and j["comb"]["channel"] == "side" and m["comb"]["label"] == "upsampler_48k" and m["comb"]["channel"] == "side"
+    # Browser compare() parity check in Node
+    a = noise(10, SR, seed=2).astype("<f4"); b = (a[: 6 * SR] + teeth(150, 6 * SR, SR, .001)).astype("<f4")
+    (tmp_path / "a.f32").write_bytes(a.tobytes()); (tmp_path / "b.f32").write_bytes(b.tobytes())
+    cmp_js = json.loads(subprocess.run(["node", "-e", f'const fs=require("fs"),F=require("./web/forensics.js");const rd=p=>{{const b=fs.readFileSync(p);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));}};const a=rd({json.dumps(str(tmp_path / "a.f32"))}),b=rd({json.dumps(str(tmp_path / "b.f32"))});F.compare([a],44100,{{name:"a",seconds:10,sample_rate:44100,channels:1,format:"WAV"}},[b],44100,{{name:"b",seconds:6,sample_rate:44100,channels:1,format:"WAV"}}).then(r=>console.log(JSON.stringify(r)));'], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
+    assert cmp_js["added"]["comb"]["label"] == "encodec_family"
+    if shutil.which("ffmpeg"):
+        for ext, args, sr in (("m4a", ["-c:a", "aac"], 48000), ("m4a", ["-c:a", "alac"], 96000), ("aiff", [], 48000)):
+            p = tmp_path / f"t_{sr}.{ext}"
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"sine=frequency=440:sample_rate={sr}:duration=1", *args, str(p)], check=True)
+            got = int(subprocess.run(["node", "-e", f'const fs=require("fs"),F=require("./web/forensics.js"),b=fs.readFileSync({json.dumps(str(p))});console.log(F.headerRate(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)));'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip())
+            assert got == sr, (p.name, got)
+
+
 # ---------- real files ----------
 def real(kind):
-    d = ROOT / "data"; found = {"human": sorted((d / "musdb").glob("*/mixture.wav")) or sorted((d / "stage_b/voice").glob("*/rest.wav")), "hum": sorted((d / "final/di").glob("12.wav")), "separated": sorted((d / "final_demucs").glob("*/sep_vocals.wav"))[3:4], "encodec": sorted((d / "final/codec_encodec").glob("12.wav")), "suno": sorted((d / "stage_d/suno_check/fresh").glob("v5__*.mp3"))}[kind]
+    d = ROOT / "data"; found = {"human": sorted((d / "musdb").glob("*/mixture.wav")) or sorted((d / "stage_b/voice").glob("*/rest.wav")), "hum": sorted((d / "final/di").glob("12.wav")), "separated": sorted((d / "final_demucs").glob("*/sep_vocals.wav"))[3:4], "encodec": sorted((d / "final/codec_encodec").glob("12.wav")), "suno": sorted((d / "stage_d/suno_check/fresh").glob("v5__*.mp3")), "udio": sorted((d / "stage_d/modern_gen/udio_modern").glob("*.mp3"))}[kind]
     if not found: pytest.skip("study data not here")
     return cli.scan(found[0])["comb"]
 
 
-@pytest.mark.parametrize("kind,label", [("human", "none"), ("hum", "hardware"), ("separated", "upsampler_44k1"), ("encodec", "encodec_family"), ("suno", "suno_family")])
+@pytest.mark.parametrize("kind,label", [("human", "none"), ("hum", "hardware"), ("separated", "upsampler_44k1"), ("encodec", "encodec_family"), ("suno", "suno_family"), ("udio", "upsampler_48k")])
 def test_real_files(kind, label): assert real(kind)["label"] == label

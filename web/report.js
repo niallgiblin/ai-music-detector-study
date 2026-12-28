@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   const NS = "http://www.w3.org/2000/svg", LEVEL = { caution: ["Could cause a flag", "M12 3 22 20H2Z M12 10v4 M12 17v.5"], info: ["Good to know", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z M12 11v5 M12 7.5v.5"], ok: ["Nothing found", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18Z M8 12.5l3 3 5-6"] };
-  const COMB = { none: "None", hardware: "Hum or converter", unidentified: "Unidentified", upsampler_44k1: "Stem separator or 44.1 kHz decoder", encodec_family: "EnCodec-type decoder", suno_family: "Suno-type decoder", silent: "Silent" };
+  const COMB = { none: "None", hardware: "Hum or converter", unidentified: "Unidentified", upsampler_44k1: "Stem separator or 44.1 kHz decoder", upsampler_48k: "48 kHz neural decoder", encodec_family: "EnCodec-type decoder", suno_family: "Suno-type decoder", silent: "Silent" };
   const node = (ns, tag, attrs = {}, kids = []) => { const e = ns ? document.createElementNS(NS, tag) : document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== null) e.setAttribute(k, v); for (const c of [].concat(kids)) if (c !== null && c !== undefined) e.append(c); return e; };
   const h = (tag, attrs, kids) => node(false, tag, attrs, kids), s = (tag, attrs, kids) => node(true, tag, attrs, kids);
   const num = (v, d = 1) => v.toFixed(d).replace("-", "\u2212"), khz = v => (v / 1000).toFixed(v % 1000 ? 1 : 0), clock = t => `${Math.floor(Math.round(t) / 60)}:${String(Math.round(t) % 60).padStart(2, "0")}`;
@@ -78,7 +78,7 @@
   function tiles(r) {
     const L = r.level, S = r.silence, c = r.comb;
     return h("dl", { class: "tiles" }, [tile("Loudness", L.loudness_lufs === null ? "silent" : num(L.loudness_lufs) + " LUFS"), tile("True peak", num(L.true_peak_db) + " dBTP", L.flat_tops ? `${L.flat_tops} flat tops` : "no flat tops"), tile("Peak to average", num(L.crest_db) + " dB"),
-      tile("Silence", Math.round(S.share * 100) + "%", `${num(S.lead_s)} s at the start, ${num(S.trail_s)} s at the end`), tile("Highs reach", r.cutoff ? khz(r.cutoff.hz) + " kHz" : "full range", r.cutoff ? `drop of ${num(r.cutoff.drop_db, 0)} dB` : null), tile("Regular comb", c ? COMB[c.label] : "not testable", c && c.label !== "none" ? `${num(c.spacing_hz)} Hz apart, strength ${num(c.strength)}` : null)]);
+      tile("Silence", Math.round(S.share * 100) + "%", `${num(S.lead_s)} s at the start, ${num(S.trail_s)} s at the end`), tile("Highs reach", r.cutoff ? khz(r.cutoff.hz) + " kHz" : "full range", r.cutoff ? `drop of ${num(r.cutoff.drop_db, 0)} dB` : null), tile("Regular comb", c ? COMB[c.label] : "not testable", c && c.label !== "none" ? `${num(c.spacing_hz)} Hz apart, strength ${num(c.strength)}${c.channel === "side" ? " (stereo L\u2212R)" : ""}` : null)]);
   }
   const every = (a, b, d) => { const o = []; for (let v = Math.ceil(a / d) * d; v <= b + 1e-6; v += d) o.push(v); return o; };
 

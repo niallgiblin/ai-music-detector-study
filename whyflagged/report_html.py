@@ -4,10 +4,10 @@ from .findings import ASSETS
 
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WhyFlagged report</title><style>{css}</style></head>
-<body><div class="bar"><strong>WhyFlagged report</strong></div><main><section class="intro"><p>{headline}</p></section><div id="results"></div>
+<body><div class="bar"><strong>WhyFlagged report</strong><button type="button" id="theme">Dark mode</button></div><main><section class="intro"><p>{headline}</p></section><div id="results"></div>
 <section class="about"><h2>What this can and cannot tell you</h2>{about}</section></main>
 <script type="application/json" id="data">{data}</script><script>{js}</script>
-<script>const DATA = JSON.parse(document.getElementById("data").textContent), HOST = document.getElementById("results"); DATA.after ? WhyFlagged.renderCompare(HOST, DATA) : DATA.detectors ? WhyFlagged.renderExplain(HOST, DATA) : WhyFlagged.renderAll(HOST, DATA.results);</script></body></html>
+<script>(function(){const r=document.documentElement,b=document.getElementById("theme"),d=()=>r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches,u=()=>{b.textContent=d()?"Light mode":"Dark mode";};b.addEventListener("click",()=>{r.dataset.theme=d()?"light":"dark";u();});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",u);u();})();const DATA = JSON.parse(document.getElementById("data").textContent), HOST = document.getElementById("results"); DATA.after ? WhyFlagged.renderCompare(HOST, DATA) : DATA.detectors ? WhyFlagged.renderExplain(HOST, DATA) : WhyFlagged.renderAll(HOST, DATA.results);</script></body></html>
 """
 
 

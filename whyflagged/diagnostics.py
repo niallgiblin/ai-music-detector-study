@@ -148,12 +148,13 @@ def residual(avg, top=BAND[1]):
 
 DECODERS = {"EnCodec family": (150.0, 600.0, 1200.0, 400.0, 75.0),                                   # 48, 32 and 24 kHz models: sample rate / stride products
             "44.1 kHz power-of-two upsampler": (44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64),       # HTDemucs; DAC and vocoders with a hop of 512, such as BigVGAN
+            "48 kHz power-of-two upsampler": (48000 / 1024, 48000 / 512, 48000 / 256, 48000 / 128),        # 48 kHz codecs/vocoders (DAC/BigVGAN 48k, Vocos 24k hop-256, Udio stereo side)
             "Suno": (200.0,)}                                                                        # measured on Suno v4.5-v5.5 songs; its model is not public. Half of its teeth are also EnCodec's 400 Hz
-LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "Suno": "suno_family"}
+LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "48 kHz power-of-two upsampler": "upsampler_48k", "Suno": "suno_family"}
 HARDWARE = {"60 Hz mains": ((120.0, 60.0), (60.0, 0.0)), "50 Hz mains": ((100.0, 50.0), (50.0, 0.0)), "converter clock": ((500.0, 0.0), (1000.0, 0.0))}          # (spacing, offset)
 DRIFT = 1 + np.arange(-6, 7) * 3.3e-4            # the mains, and a recorder's clock, are off by up to 0.2%
 T_DECODER, T_HARDWARE, T_OTHER, T_WINDOW = 7.0, 6.0, 8.0, 6.0             # T_WINDOW: decoder threshold in the timeline
-SHARE = {"EnCodec family": .55, "44.1 kHz power-of-two upsampler": .85, "Suno": .85, "hardware": .75}         # least share of the strongest comb in the file
+SHARE = {"EnCodec family": .55, "44.1 kHz power-of-two upsampler": .85, "48 kHz power-of-two upsampler": .85, "Suno": .85, "hardware": .75}         # least share of the strongest comb in the file
 NOTES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
 
 
@@ -186,14 +187,15 @@ def note_name(f):
 
 def comb_scores(res, a, full=True):
     """Standardise the residual, then measure every comb. Strength is about 0-5 on ordinary music."""
-    c = combs(a, len(res)); x = ndimage.maximum_filter1d(res, 3, mode="nearest"); r = x - ndimage.median_filter(x, 151, mode="nearest"); r = np.clip(r / (r.std() + 1e-3), -3, 4); dec = (0.0, "", 0.0)
+    c = combs(a, len(res)); x = ndimage.maximum_filter1d(res, 3, mode="nearest"); r = x - ndimage.median_filter(x, 151, mode="nearest"); r = np.clip(r / (r.std() + 1e-3), -3, 4); dec = (0.0, "", 0.0, 0.0)
     curve = np.where(c.count >= 4, np.add.reduceat(r[c.flat], c.at) / np.sqrt(np.maximum(c.count, 1)), 0.0); k = int(curve.argmax())
     for name, steps in DECODERS.items():
         for s in steps:
-            t = c.teeth(s); z = strength(r, t)
+            t = c.teeth(s); z_raw = strength(r, t); z = z_raw
             for overlap, rest in (c.shared[s, l] for ls in HARDWARE.values() for l in ls):          # hum that reaches these teeth: count only what exceeds its other teeth
                 if overlap >= .3 and len(rest) >= 8 and strength(r, rest) >= 3.5: z = min(z, float((r[t].mean() - max(0.0, r[rest].mean())) * np.sqrt(len(t))))
-            if z > dec[0] and (name != "Suno" or z >= SHARE[name] * curve[k]): dec = (z, name, s)          # a 200 Hz comb must not hide an EnCodec one it overlaps
+            z_share = z_raw if name == "Suno" else z                                                # 200 Hz shares teeth with 50/60 Hz: do not let mild subharmonic subtraction reject 200 Hz against its own unpenalised peak
+            if z > dec[0] and (name != "Suno" or z_share >= SHARE[name] * curve[k]): dec = (z, name, s, z_share)          # a 200 Hz comb must not hide an EnCodec one it overlaps
     hw = max((strength(r, c.teeth(l[0] * q, l[1] * q)), name, l[0], l[1]) for name, ls in HARDWARE.items() for l in ls for q in DRIFT)
     return dict(decoder=dec, hardware=hw, other=(float(curve[k]), "", float(c.grids[k])), curve=(c.grids, curve) if full else None)
 
@@ -201,8 +203,8 @@ def comb_scores(res, a, full=True):
 def attribute(s, t_decoder=T_DECODER):
     """Name the source of a comb, or say that it cannot be named. A real decoder's spacing is close to the strongest comb there is. A held chord
     also puts energy on decoder teeth, but its own comb is then clearly stronger: that is what SHARE catches."""
-    d, h, o = s["decoder"], s["hardware"], s["other"]
-    if d[0] >= t_decoder and d[0] >= SHARE[d[1]] * o[0]: label, hz, z, detail = LABELS[d[1]], d[2], d[0], d[1]
+    d, h, o = s["decoder"], s["hardware"], s["other"]; d_share = d[3] if len(d) > 3 else d[0]
+    if d[0] >= t_decoder and d_share >= SHARE[d[1]] * o[0]: label, hz, z, detail = LABELS[d[1]], d[2], d[0], d[1]
     elif h[0] >= T_HARDWARE and h[0] >= SHARE["hardware"] * o[0]: label, hz, z, detail = "hardware", h[2], h[0], h[1]
     elif o[0] >= T_OTHER: label, hz, z, detail = "unidentified", o[2], o[0], "near %s (%+d cents)" % note_name(o[2])
     else: label, hz, z, detail = "none", 0.0, o[0], ""
@@ -224,7 +226,14 @@ def measure(x, sr):
     if sr != SR: P = spectra((to_analysis_rate(x, sr) * gain).astype(np.float32)); loud = P.max(1) > -60; avg = P[loud].mean(0) if loud.any() else P.mean(0)
     top = min(BAND[1], (cut["hz"] if cut else sr / 2) - 300)
     if top < MIN_TOP or lufs is None: out.update(comb=None, residual=None, periodogram=None, timeline=None); return out
-    res, a = residual(avg, top); s = comb_scores(res, a); out["comb"] = dict(attribute(s), band=[BAND[0], top]); out["residual"] = dict(f0=a * SR / N, df=SR / N, db=res); out["periodogram"] = dict(hz=s["curve"][0], z=s["curve"][1])
+    res, a = residual(avg, top); s = comb_scores(res, a); comb = dict(attribute(s), band=[BAND[0], top], channel="mid")
+    if x.shape[1] >= 2 and comb["label"] not in LABELS.values():                                       # mono sum cancels stereo-difference combs (e.g. Udio 46.875 Hz in L-R)
+        side = (x[:, 0] - x[:, 1])[:, None]; ls = loudness(side, sr) if float(np.abs(side).max(initial=0.0)) > 1e-4 else None
+        if ls is not None:
+            gs = 10 ** ((-14 - ls) / 20); Ps = spectra((to_analysis_rate(side, sr) * gs).astype(np.float32)); louds = Ps.max(1) > -60
+            avgs = Ps[louds].mean(0) if louds.any() else Ps.mean(0); res_s, a_s = residual(avgs, top); s_s = comb_scores(res_s, a_s); cs = attribute(s_s)
+            if cs["label"] in LABELS.values(): comb, res, a, s, P = dict(cs, band=[BAND[0], top], channel="side"), res_s, a_s, s_s, Ps
+    out["comb"] = comb; out["residual"] = dict(f0=a * SR / N, df=SR / N, db=res); out["periodogram"] = dict(hz=s["curve"][0], z=s["curve"][1])
     out["timeline"] = timeline(P, top); return out
 
 

@@ -3,7 +3,7 @@
 Your song was called AI and it isn't? This tool looks for things in the file that make AI-music detectors go wrong, and explains each one.
 **It gives no AI score of its own.** It comes out of [a study of open detectors](../README.md).
 
-- **In the browser:** open [`web/index.html`](../web/index.html) and drop files in. Nothing is uploaded, and it works offline.
+- **In the browser:** open [`web/index.html`](../web/index.html) and drop files in to scan or compare before & after. Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
 - **On the command line:** `pip install ./whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
 
 ```bash
@@ -61,7 +61,8 @@ whyflagged explain song.wav --music my_other_songs/                    # swap in
 | --- | --- | --- |
 | FMA songs | 120 | 0% |
 | Other FMA songs with a random held synth chord added | 120 | 0% |
-| MUSDB mixes | 49 | 0% |
+| MUSDB mixes (mono) | 49 | 0% |
+| MUSDB mixes (stereo WAV) | 49 | 0% |
 | MUSDB mixes saved as 48 kHz MP3 | 135 | 0% |
 | MUSDB vocals (one was too quiet in the highs to test) | 49 | 0% |
 | Guitar: dry, amp plugin, NAM captures (60 each) | 240 | 0% |
@@ -78,13 +79,14 @@ whyflagged explain song.wav --music my_other_songs/                    # swap in
 | Full mix with a Seed-VC vocal | 49 | 51% |
 | Full mix with a BigVGAN vocal | 49 | 0% |
 | ACE-Step songs | 30 | 100% |
-| Suno v4.5 to v5.5 songs | 90 | 96% |
-| Suno v4 songs | 33 | 88% |
-| Suno v3 and v3.5 songs | 47 | 91% |
+| Udio songs (v1, stereo side channel) | 40 | 100% |
+| Suno v4.5 to v5.5 songs | 90 | 100% |
+| Suno v4 songs | 33 | 97% |
+| Suno v3 and v3.5 songs | 47 | 98% |
 
-**Suno (since 0.2.0):** its songs leave a 200 Hz comb. I chose the rule on 120 other Suno songs. None of the 882 human files in the validation got this label.
+**Suno (since 0.2.0; fixed 200 Hz hum-overlap suppression in 0.3.1):** its songs leave a 200 Hz comb. The rule was chosen on 120 other Suno songs; none of the 931 human files in the validation got this label.
 The 200 Hz spacing is measured, since Suno does not publish its model. One guitar loop from a commercial sample library also carries a 200 Hz comb, and I could not find out why. So the tool names the likeness, not the source.
-**Udio:** nothing found in 40 songs. Its decoder leaves no comb that this test can see.
+**Udio (since 0.3.1):** Udio songs leave a 46.875 Hz (48 kHz / 1024) comb concentrated in the stereo side channel (`L - R`), which mono downmixing hides. When stereo mid (`L + R`) finds no decoder comb, `scan` checks the side channel too (`40/40` Udio v1 songs in this dataset, replicated on `10/10` Udio v1 and `19/20` Udio v1.5 from an independent corpus, with `0/49` stereo human mixes flagged). If a track has already been summed to mono, this comb is gone.
 
 For BigVGAN I added its 86.13 Hz spacing after looking at these same vocals, so expect a little less on others. The Seed-VC files played no part in the tuning, but were made with a fast setting that makes the comb stronger; expect fewer hits in mixes.
 Stems from Mel-Band RoFormer, a separator without upsampling layers, have no known comb: it reported none in 98 files.
@@ -101,7 +103,7 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 
 ## Optional second opinion
 
-`whyflagged scan song.wav --sonics` also runs the open SpecTTTra models from [SONICS](https://github.com/awsaf49/sonics) (MIT). They are not included; install the package yourself, see `sonics_hook.py`.
+`whyflagged scan song.wav --sonics` also runs the 5 s SpecTTTra models from [SONICS](https://github.com/awsaf49/sonics) (MIT), using the same loudness normalisation, MP3 format (when ffmpeg is installed) and mean-probability score as `whyflagged explain`. Nothing is bundled; install the package yourself, see `sonics_hook.py`.
 
 ## Licence and patents
 
