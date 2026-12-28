@@ -111,3 +111,10 @@ Added later the same day, after 23 Variations (20 vocals, one drum loop, one gui
 
 - **The first four passed the check.** They were first exported from REAPER. The plugin's own copies replace those exports in the analysis; the two differ very little, mostly above 20 kHz.
 - **Equal-length rule.** All 23 Variations last 8 to 16 s, and 21 are shorter than their original. Wherever the file name gives a tempo, they last exactly 4 or 8 bars of four beats. Length alone changes detection: on 60 guitar clips sent through a neural codec, WhyFlagged found the trace in 37% at 4 s, 67% at 8 s and 78% at 16 s. Without this rule the longer originals would not be a fair comparison.
+
+**All 86 pairs complete, 28 Dec 2026, logged before scoring:**
+
+- **Nothing is left out.** No Variation is silent, damaged or the same recording as its original. All last 8 to 16 s. Wherever the file name gives a tempo, they last exactly 2, 4 or 8 bars of four beats.
+- **Two loops have a second set:** `SC_SP_105_piano_strange_afternoon_flutter_Cmaj` and `GIO_FET_80_guitar_acoustic_riff_bulerias_fine_12_8_time_A`. The first set is used, as the rule says.
+- **One Variation is not used,** because its original is not in the study: `SOUNDDOCTRINE_beloved_melodic_loop_7_soulful_clean_guitar_lead_60_bpm_F#min`.
+- **The repeat analysis** leaves out a pair when its original, scored alone, is flagged at 0.5 by any of the nine detectors or gets a decoder label from WhyFlagged.
