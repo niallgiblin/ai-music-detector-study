@@ -1,0 +1,161 @@
+detector,item,axis,swap,parts,donor,before,after
+ast60,075692,time,top,2 3 0,0,0.27539065238539034,-11.210937422148703
+ast60,075692,time,top,2 3 0,1,0.27539065238539034,-9.933593711868685
+ast60,075692,time,top,2 3 0,2,0.27539065238539034,-9.021484361470286
+ast60,075692,time,top,2 3 0,3,0.27539065238539034,-6.650390633097706
+ast60,075692,time,random,11 4 7,0,0.27539065238539034,0.44402706461891045
+ast60,075692,time,random,11 4 7,1,0.27539065238539034,5.193356161965524
+ast60,075692,time,random,11 4 7,2,0.27539065238539034,1.2128906016803902
+ast60,075692,time,random,11 4 7,3,0.27539065238539034,-4.99999999428459
+ast60,075692,time,random,5 7 9,0,0.27539065238539034,2.0576173981808776
+ast60,075692,time,random,5 7 9,1,0.27539065238539034,5.3125128346643296
+ast60,075692,time,random,5 7 9,2,0.27539065238539034,2.5458973846607926
+ast60,075692,time,random,5 7 9,3,0.27539065238539034,4.173825177080466
+ast60,075692,time,random,0 5 1,0,0.27539065238539034,-9.121093741039314
+ast60,075692,time,random,0 5 1,1,0.27539065238539034,-5.087890583761099
+ast60,075692,time,random,0 5 1,2,0.27539065238539034,-5.929687561336013
+ast60,075692,time,random,0 5 1,3,0.27539065238539034,-0.09814455757046932
+ast60,075692,time,random,7 4 10,0,0.27539065238539034,-3.473632831836414
+ast60,075692,time,random,7 4 10,1,0.27539065238539034,5.996086347832439
+ast60,075692,time,random,7 4 10,2,0.27539065238539034,2.4677735037541515
+ast60,075692,time,random,7 4 10,3,0.27539065238539034,3.5722646302110515
+ast60,Motor Tapes - Shore,time,top,9 2 4,0,0.6877439888936415,-6.529296923360733
+ast60,Motor Tapes - Shore,time,top,9 2 4,1,0.6877439888936415,-10.910156224212233
+ast60,Motor Tapes - Shore,time,top,9 2 4,2,0.6877439888936415,-9.773437517609223
+ast60,Motor Tapes - Shore,time,top,9 2 4,3,0.6877439888936415,-10.058593728924457
+ast60,Motor Tapes - Shore,time,random,8 10 3,0,0.6877439888936415,3.5839865807094915
+ast60,Motor Tapes - Shore,time,random,8 10 3,1,0.6877439888936415,-8.992187480560904
+ast60,Motor Tapes - Shore,time,random,8 10 3,2,0.6877439888936415,-2.104492231805009
+ast60,Motor Tapes - Shore,time,random,8 10 3,3,0.6877439888936415,-5.880859282579804
+ast60,Motor Tapes - Shore,time,random,9 7 4,0,0.6877439888936415,-4.902343744517603
+ast60,Motor Tapes - Shore,time,random,9 7 4,1,0.6877439888936415,-6.667968821062204
+ast60,Motor Tapes - Shore,time,random,9 7 4,2,0.6877439888936415,-5.744140628751727
+ast60,Motor Tapes - Shore,time,random,9 7 4,3,0.6877439888936415,-8.171875172446322
+ast60,Motor Tapes - Shore,time,random,1 11 4,0,0.6877439888936415,-3.333007861522733
+ast60,Motor Tapes - Shore,time,random,1 11 4,1,0.6877439888936415,-9.699218668266273
+ast60,Motor Tapes - Shore,time,random,1 11 4,2,0.6877439888936415,-6.693359284847519
+ast60,Motor Tapes - Shore,time,random,1 11 4,3,0.6877439888936415,-9.859374942344097
+ast60,Motor Tapes - Shore,time,random,7 5 0,0,0.6877439888936415,0.468383756771304
+ast60,Motor Tapes - Shore,time,random,7 5 0,1,0.6877439888936415,8.240242990655233
+ast60,Motor Tapes - Shore,time,random,7 5 0,2,0.6877439888936415,-4.992187482454621
+ast60,Motor Tapes - Shore,time,random,7 5 0,3,0.6877439888936415,-6.232421901690334
+ast60,Angela Thomas Wade - Milk Cow Blues,time,top,4 2 5,0,1.3374021526535207,-3.926757817281734
+ast60,Angela Thomas Wade - Milk Cow Blues,time,top,4 2 5,1,1.3374021526535207,-6.9277343892482
+ast60,Angela Thomas Wade - Milk Cow Blues,time,top,4 2 5,2,1.3374021526535207,-6.785156394823694
+ast60,Angela Thomas Wade - Milk Cow Blues,time,top,4 2 5,3,1.3374021526535207,-5.888671969898874
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,11 8 0,0,1.3374021526535207,-4.777343809014191
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,11 8 0,1,1.3374021526535207,-4.576171828979249
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,11 8 0,2,1.3374021526535207,-3.045898385632562
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,11 8 0,3,1.3374021526535207,-5.0546874834666005
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,7 10 4,0,1.3374021526535207,-4.621093705830815
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,7 10 4,1,1.3374021526535207,-4.896484311593989
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,7 10 4,2,1.3374021526535207,-3.99511727251399
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,7 10 4,3,1.3374021526535207,-5.599609338788333
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,2 5 10,0,1.3374021526535207,-2.4990235451556773
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,2 5 10,1,1.3374021526535207,-7.591796928058755
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,2 5 10,2,1.3374021526535207,-5.517578154976945
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,2 5 10,3,1.3374021526535207,-4.436523457356247
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,0 1 6,0,1.3374021526535207,-4.21874994216247
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,0 1 6,1,1.3374021526535207,-1.9272461364224436
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,0 1 6,2,1.3374021526535207,-4.693359400269219
+ast60,Angela Thomas Wade - Milk Cow Blues,time,random,0 1 6,3,1.3374021526535207,-2.843750046259282
+ast60,Clara Berry And Wooldog - Stella,time,top,5 7 1,0,5.078126293504779,2.9775393588423795
+ast60,Clara Berry And Wooldog - Stella,time,top,5 7 1,1,5.078126293504779,-3.4248046199796094
+ast60,Clara Berry And Wooldog - Stella,time,top,5 7 1,2,5.078126293504779,-5.841796872781437
+ast60,Clara Berry And Wooldog - Stella,time,top,5 7 1,3,5.078126293504779,-3.6181640225732186
+ast60,Clara Berry And Wooldog - Stella,time,random,8 7 6,0,5.078126293504779,-1.2187500570516465
+ast60,Clara Berry And Wooldog - Stella,time,random,8 7 6,1,5.078126293504779,1.671874678474643
+ast60,Clara Berry And Wooldog - Stella,time,random,8 7 6,2,5.078126293504779,-6.644531334162083
+ast60,Clara Berry And Wooldog - Stella,time,random,8 7 6,3,5.078126293504779,-5.927734464864872
+ast60,Clara Berry And Wooldog - Stella,time,random,1 0 9,0,5.078126293504779,1.588379230464281
+ast60,Clara Berry And Wooldog - Stella,time,random,1 0 9,1,5.078126293504779,-1.0725099422475177
+ast60,Clara Berry And Wooldog - Stella,time,random,1 0 9,2,5.078126293504779,-3.565429683312112
+ast60,Clara Berry And Wooldog - Stella,time,random,1 0 9,3,5.078126293504779,0.2709044099786005
+ast60,Clara Berry And Wooldog - Stella,time,random,1 10 4,0,5.078126293504779,-0.4849853909134772
+ast60,Clara Berry And Wooldog - Stella,time,random,1 10 4,1,5.078126293504779,-4.433593689638046
+ast60,Clara Berry And Wooldog - Stella,time,random,1 10 4,2,5.078126293504779,-5.296874978959776
+ast60,Clara Berry And Wooldog - Stella,time,random,1 10 4,3,5.078126293504779,-4.324218770543127
+ast60,Clara Berry And Wooldog - Stella,time,random,9 0 8,0,5.078126293504779,-0.13452132015129067
+ast60,Clara Berry And Wooldog - Stella,time,random,9 0 8,1,5.078126293504779,4.562497933952824
+ast60,Clara Berry And Wooldog - Stella,time,random,9 0 8,2,5.078126293504779,-3.283203108999897
+ast60,Clara Berry And Wooldog - Stella,time,random,9 0 8,3,5.078126293504779,-4.815429610031877
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,top,10 7 11,0,4.949223767919936,6.412132710438292
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,top,10 7 11,1,4.949223767919936,-2.597167936669701
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,top,10 7 11,2,4.949223767919936,-3.9785155593912287
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,top,10 7 11,3,4.949223767919936,-5.751953111916651
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,5 11 7,0,4.949223767919936,8.074202239330958
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,5 11 7,1,4.949223767919936,5.652345398197046
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,5 11 7,2,4.949223767919936,-2.027831910355751
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,5 11 7,3,4.949223767919936,-4.6181640605070875
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,0 2 5,0,4.949223767919936,7.6719064699447825
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,0 2 5,1,4.949223767919936,4.0019541478912695
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,0 2 5,2,4.949223767919936,-3.300781201995185
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,0 2 5,3,4.949223767919936,0.15679935016282356
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,3 2 4,0,4.949223767919936,7.548755720222873
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,3 2 4,1,4.949223767919936,6.599612689963397
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,3 2 4,2,4.949223767919936,-0.8967285389990267
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,3 2 4,3,4.949223767919936,-1.9389649355812069
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,10 2 4,0,4.949223767919936,6.789025269996602
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,10 2 4,1,4.949223767919936,-4.383789084086362
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,10 2 4,2,4.949223767919936,0.37689218151270976
+ast60,Clara Berry And Wooldog - Waltz For My Victims,time,random,10 2 4,3,4.949223767919936,-3.997070338479592
+ast60,Hop Along - Sister Cities,time,top,3 9 5,0,5.50196610091738,-5.6406249937676725
+ast60,Hop Along - Sister Cities,time,top,3 9 5,1,5.50196610091738,-6.171875043875482
+ast60,Hop Along - Sister Cities,time,top,3 9 5,2,5.50196610091738,-5.136718675881227
+ast60,Hop Along - Sister Cities,time,top,3 9 5,3,5.50196610091738,-4.133789005038522
+ast60,Hop Along - Sister Cities,time,random,4 5 0,0,5.50196610091738,-6.279296880309736
+ast60,Hop Along - Sister Cities,time,random,4 5 0,1,5.50196610091738,0.14663689218998668
+ast60,Hop Along - Sister Cities,time,random,4 5 0,2,5.50196610091738,2.211914183343102
+ast60,Hop Along - Sister Cities,time,random,4 5 0,3,5.50196610091738,1.3061525842680046
+ast60,Hop Along - Sister Cities,time,random,2 10 3,0,5.50196610091738,-4.05175795900993
+ast60,Hop Along - Sister Cities,time,random,2 10 3,1,5.50196610091738,-7.246093744852109
+ast60,Hop Along - Sister Cities,time,random,2 10 3,2,5.50196610091738,-2.5800780626279765
+ast60,Hop Along - Sister Cities,time,random,2 10 3,3,5.50196610091738,-4.564453107843001
+ast60,Hop Along - Sister Cities,time,random,1 11 2,0,5.50196610091738,1.2299804642002525
+ast60,Hop Along - Sister Cities,time,random,1 11 2,1,5.50196610091738,-2.3852539931674674
+ast60,Hop Along - Sister Cities,time,random,1 11 2,2,5.50196610091738,4.769533692945074
+ast60,Hop Along - Sister Cities,time,random,1 11 2,3,5.50196610091738,1.8945309008656022
+ast60,Hop Along - Sister Cities,time,random,8 9 4,0,5.50196610091738,-6.406249904260596
+ast60,Hop Along - Sister Cities,time,random,8 9 4,1,5.50196610091738,-2.401855540722029
+ast60,Hop Along - Sister Cities,time,random,8 9 4,2,5.50196610091738,-3.199218696028971
+ast60,Hop Along - Sister Cities,time,random,8 9 4,3,5.50196610091738,-4.921874999858465
+ast60,Leaf - Wicked,time,top,2 7 9,0,7.244241890686428,6.537129646317841
+ast60,Leaf - Wicked,time,top,2 7 9,1,7.244241890686428,4.957022487435251
+ast60,Leaf - Wicked,time,top,2 7 9,2,7.244241890686428,7.091896273494406
+ast60,Leaf - Wicked,time,top,2 7 9,3,7.244241890686428,4.560546314770704
+ast60,Leaf - Wicked,time,random,5 6 1,0,7.244241890686428,5.003902263470265
+ast60,Leaf - Wicked,time,random,5 6 1,1,7.244241890686428,3.8789072069990733
+ast60,Leaf - Wicked,time,random,5 6 1,2,7.244241890686428,-0.469726596455831
+ast60,Leaf - Wicked,time,random,5 6 1,3,7.244241890686428,2.79785126261024
+ast60,Leaf - Wicked,time,random,6 3 9,0,7.244241890686428,5.751957906499061
+ast60,Leaf - Wicked,time,random,6 3 9,1,7.244241890686428,-0.8319092480728855
+ast60,Leaf - Wicked,time,random,6 3 9,2,7.244241890686428,5.113294160953993
+ast60,Leaf - Wicked,time,random,6 3 9,3,7.244241890686428,2.7089854388249903
+ast60,Leaf - Wicked,time,random,0 11 9,0,7.244241890686428,0.805419945576096
+ast60,Leaf - Wicked,time,random,0 11 9,1,7.244241890686428,-2.7509765485681776
+ast60,Leaf - Wicked,time,random,0 11 9,2,7.244241890686428,6.171859250380636
+ast60,Leaf - Wicked,time,random,0 11 9,3,7.244241890686428,4.957022487435251
+ast60,Leaf - Wicked,time,random,5 9 4,0,7.244241890686428,2.078125451965355
+ast60,Leaf - Wicked,time,random,5 9 4,1,7.244241890686428,-0.7061766218919924
+ast60,Leaf - Wicked,time,random,5 9 4,2,7.244241890686428,5.220702381419435
+ast60,Leaf - Wicked,time,random,5 9 4,3,7.244241890686428,0.44287102681214113
+ast60,Secret Mountains - High Horse,time,top,3 9 4,0,4.558586800382485,-5.085937558406732
+ast60,Secret Mountains - High Horse,time,top,3 9 4,1,4.558586800382485,-7.68164056951328
+ast60,Secret Mountains - High Horse,time,top,3 9 4,2,4.558586800382485,-4.78515620940751
+ast60,Secret Mountains - High Horse,time,top,3 9 4,3,4.558586800382485,-4.388671874312006
+ast60,Secret Mountains - High Horse,time,random,6 4 9,0,4.558586800382485,-3.654296931676975
+ast60,Secret Mountains - High Horse,time,random,6 4 9,1,4.558586800382485,-0.4241942721729425
+ast60,Secret Mountains - High Horse,time,random,6 4 9,2,4.558586800382485,-4.6455078027027445
+ast60,Secret Mountains - High Horse,time,random,6 4 9,3,4.558586800382485,-4.843750082240954
+ast60,Secret Mountains - High Horse,time,random,3 2 0,0,4.558586800382485,-5.230468824513902
+ast60,Secret Mountains - High Horse,time,random,3 2 0,1,4.558586800382485,-5.228515609615809
+ast60,Secret Mountains - High Horse,time,random,3 2 0,2,4.558586800382485,-4.029297025492688
+ast60,Secret Mountains - High Horse,time,random,3 2 0,3,4.558586800382485,1.4082029927330282
+ast60,Secret Mountains - High Horse,time,random,0 1 11,0,4.558586800382485,-4.2714843730350776
+ast60,Secret Mountains - High Horse,time,random,0 1 11,1,4.558586800382485,-5.335937469889324
+ast60,Secret Mountains - High Horse,time,random,0 1 11,2,4.558586800382485,-1.9658203220428667
+ast60,Secret Mountains - High Horse,time,random,0 1 11,3,4.558586800382485,2.0615234997649607
+ast60,Secret Mountains - High Horse,time,random,6 0 8,0,4.558586800382485,-4.730468678070069
+ast60,Secret Mountains - High Horse,time,random,6 0 8,1,4.558586800382485,7.492164338389805
+ast60,Secret Mountains - High Horse,time,random,6 0 8,2,4.558586800382485,-1.3325195851967317
+ast60,Secret Mountains - High Horse,time,random,6 0 8,3,4.558586800382485,-1.2824706330592195

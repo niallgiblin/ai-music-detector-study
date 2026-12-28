@@ -1,0 +1,161 @@
+detector,item,axis,swap,parts,donor,before,after
+ast60,075692,bands,top,6 0,0,0.27539065238539034,-8.650390599124751
+ast60,075692,bands,top,6 0,1,0.27539065238539034,-6.669921977089148
+ast60,075692,bands,top,6 0,2,0.27539065238539034,-7.224609416274355
+ast60,075692,bands,top,6 0,3,0.27539065238539034,-9.769531269437774
+ast60,075692,bands,random,6 2,0,0.27539065238539034,-7.474609344457925
+ast60,075692,bands,random,6 2,1,0.27539065238539034,-7.34374990994065
+ast60,075692,bands,random,6 2,2,0.27539065238539034,-6.833984410721986
+ast60,075692,bands,random,6 2,3,0.27539065238539034,-8.818359417114747
+ast60,075692,bands,random,1 0,0,0.27539065238539034,-9.199218731952328
+ast60,075692,bands,random,1 0,1,0.27539065238539034,5.011726658060901
+ast60,075692,bands,random,1 0,2,0.27539065238539034,2.7275393066764426
+ast60,075692,bands,random,1 0,3,0.27539065238539034,-1.535156327165072
+ast60,075692,bands,random,5 3,0,0.27539065238539034,-5.486328028520121
+ast60,075692,bands,random,5 3,1,0.27539065238539034,-5.609374931486958
+ast60,075692,bands,random,5 3,2,0.27539065238539034,-6.607421891802728
+ast60,075692,bands,random,5 3,3,0.27539065238539034,-9.39453129623941
+ast60,075692,bands,random,0 5,0,0.27539065238539034,-5.87890620648076
+ast60,075692,bands,random,0 5,1,0.27539065238539034,3.002930397867169
+ast60,075692,bands,random,0 5,2,0.27539065238539034,-7.1542969365362366
+ast60,075692,bands,random,0 5,3,0.27539065238539034,-9.929687586854062
+ast60,Motor Tapes - Shore,bands,top,6 4,0,0.6877439888936415,-5.460937490543842
+ast60,Motor Tapes - Shore,bands,top,6 4,1,0.6877439888936415,-10.81640628473655
+ast60,Motor Tapes - Shore,bands,top,6 4,2,0.6877439888936415,-11.292968809406174
+ast60,Motor Tapes - Shore,bands,top,6 4,3,0.6877439888936415,-11.699218747345883
+ast60,Motor Tapes - Shore,bands,random,1 6,0,0.6877439888936415,3.855468281432785
+ast60,Motor Tapes - Shore,bands,random,1 6,1,0.6877439888936415,-8.197265632825076
+ast60,Motor Tapes - Shore,bands,random,1 6,2,0.6877439888936415,-6.7695312483856105
+ast60,Motor Tapes - Shore,bands,random,1 6,3,0.6877439888936415,-10.156250019210606
+ast60,Motor Tapes - Shore,bands,random,4 5,0,0.6877439888936415,3.586913611137085
+ast60,Motor Tapes - Shore,bands,random,4 5,1,0.6877439888936415,-9.414062485241523
+ast60,Motor Tapes - Shore,bands,random,4 5,2,0.6877439888936415,-10.757812459341402
+ast60,Motor Tapes - Shore,bands,random,4 5,3,0.6877439888936415,-11.3320312912547
+ast60,Motor Tapes - Shore,bands,random,6 3,0,0.6877439888936415,-5.171874937523591
+ast60,Motor Tapes - Shore,bands,random,6 3,1,0.6877439888936415,-8.888671832081277
+ast60,Motor Tapes - Shore,bands,random,6 3,2,0.6877439888936415,-9.648437432291026
+ast60,Motor Tapes - Shore,bands,random,6 3,3,0.6877439888936415,-10.972656313222341
+ast60,Motor Tapes - Shore,bands,random,4 1,0,0.6877439888936415,-4.824218738583207
+ast60,Motor Tapes - Shore,bands,random,4 1,1,0.6877439888936415,-9.265625029758809
+ast60,Motor Tapes - Shore,bands,random,4 1,2,0.6877439888936415,-8.417968773057911
+ast60,Motor Tapes - Shore,bands,random,4 1,3,0.6877439888936415,-9.769531269437774
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,top,0 4,0,1.3374021526535207,-9.937499870258751
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,top,0 4,1,1.3374021526535207,-11.136718743636443
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,top,0 4,2,1.3374021526535207,-9.480468596778826
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,top,0 4,3,1.3374021526535207,-9.578125045044493
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,5 0,0,1.3374021526535207,2.5878894907270684
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,5 0,1,1.3374021526535207,-2.8925781025861763
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,5 0,2,1.3374021526535207,-5.624999971520825
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,5 0,3,1.3374021526535207,-4.473632883358967
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,3 1,0,1.3374021526535207,-7.392578071189286
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,3 1,1,1.3374021526535207,-7.822265524753415
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,3 1,2,1.3374021526535207,-4.433593689638046
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,3 1,3,1.3374021526535207,-5.535156191295174
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,1 2,0,1.3374021526535207,-7.341796885892551
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,1 2,1,1.3374021526535207,-6.578125093835033
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,1 2,2,1.3374021526535207,1.6826169798578863
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,1 2,3,1.3374021526535207,-2.8876952343227655
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,6 4,0,1.3374021526535207,-8.79687504520859
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,6 4,1,1.3374021526535207,-11.0273437490872
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,6 4,2,1.3374021526535207,-11.214843774062475
+ast60,Angela Thomas Wade - Milk Cow Blues,bands,random,6 4,3,1.3374021526535207,-11.289062456866379
+ast60,Clara Berry And Wooldog - Stella,bands,top,6 0,0,5.078126293504779,-7.505859411425248
+ast60,Clara Berry And Wooldog - Stella,bands,top,6 0,1,5.078126293504779,-5.908203101690632
+ast60,Clara Berry And Wooldog - Stella,bands,top,6 0,2,5.078126293504779,-8.380859416132516
+ast60,Clara Berry And Wooldog - Stella,bands,top,6 0,3,5.078126293504779,-9.312499946908881
+ast60,Clara Berry And Wooldog - Stella,bands,random,5 4,0,5.078126293504779,6.107445080887128
+ast60,Clara Berry And Wooldog - Stella,bands,random,5 4,1,5.078126293504779,-7.425781227107261
+ast60,Clara Berry And Wooldog - Stella,bands,random,5 4,2,5.078126293504779,-9.871093740351844
+ast60,Clara Berry And Wooldog - Stella,bands,random,5 4,3,5.078126293504779,-9.113281208301537
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 0,0,5.078126293504779,-2.6582031504359174
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 0,1,5.078126293504779,-4.514648471679857
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 0,2,5.078126293504779,-6.445312559237011
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 0,3,5.078126293504779,-3.220703091141191
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 6,0,5.078126293504779,-3.8154295894291943
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 6,1,5.078126293504779,-8.794921829381948
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 6,2,5.078126293504779,-11.24609372960908
+ast60,Clara Berry And Wooldog - Stella,bands,random,4 6,3,5.078126293504779,-11.355468734799636
+ast60,Clara Berry And Wooldog - Stella,bands,random,3 1,0,5.078126293504779,-3.27636716608166
+ast60,Clara Berry And Wooldog - Stella,bands,random,3 1,1,5.078126293504779,-4.74609379160461
+ast60,Clara Berry And Wooldog - Stella,bands,random,3 1,2,5.078126293504779,-2.456542995826859
+ast60,Clara Berry And Wooldog - Stella,bands,random,3 1,3,5.078126293504779,2.832032025403877
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,top,6 5,0,4.949223767919936,-7.687499895586397
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,top,6 5,1,4.949223767919936,-6.638671920651645
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,top,6 5,2,4.949223767919936,-10.164062511735073
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,top,6 5,3,4.949223767919936,-10.433593752024407
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,6 0,0,4.949223767919936,-4.910156212519724
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,6 0,1,4.949223767919936,-3.657226493580904
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,6 0,2,4.949223767919936,-5.4667969037465785
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,6 0,3,4.949223767919936,-7.144531262354267
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 5,0,4.949223767919936,3.500975863505047
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 5,1,4.949223767919936,-3.2089842759854887
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 5,2,4.949223767919936,-5.435547007194566
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 5,3,4.949223767919936,-6.039062460268888
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,3 2,0,4.949223767919936,-3.3437500368573425
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,3 2,1,4.949223767919936,2.7753903524966392
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,3 2,2,4.949223767919936,5.976586136144713
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,3 2,3,4.949223767919936,3.7099637373209635
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 0,0,4.949223767919936,-2.384765538605476
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 0,1,4.949223767919936,5.621106457529891
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 0,2,4.949223767919936,5.775379316315513
+ast60,Clara Berry And Wooldog - Waltz For My Victims,bands,random,1 0,3,4.949223767919936,8.972467636248364
+ast60,Hop Along - Sister Cities,bands,top,4 6,0,5.50196610091738,-8.554687418375392
+ast60,Hop Along - Sister Cities,bands,top,4 6,1,5.50196610091738,-11.199218769926942
+ast60,Hop Along - Sister Cities,bands,top,4 6,2,5.50196610091738,-10.515624943517942
+ast60,Hop Along - Sister Cities,bands,top,4 6,3,5.50196610091738,-11.26171880244314
+ast60,Hop Along - Sister Cities,bands,random,2 4,0,5.50196610091738,-7.021484417849798
+ast60,Hop Along - Sister Cities,bands,random,2 4,1,5.50196610091738,-10.578124973479476
+ast60,Hop Along - Sister Cities,bands,random,2 4,2,5.50196610091738,-8.681640655761944
+ast60,Hop Along - Sister Cities,bands,random,2 4,3,5.50196610091738,-10.070312477145894
+ast60,Hop Along - Sister Cities,bands,random,5 0,0,5.50196610091738,-3.9189453345125416
+ast60,Hop Along - Sister Cities,bands,random,5 0,1,5.50196610091738,4.07031173994739
+ast60,Hop Along - Sister Cities,bands,random,5 0,2,5.50196610091738,-5.2324219435667185
+ast60,Hop Along - Sister Cities,bands,random,5 0,3,5.50196610091738,-7.214843833437936
+ast60,Hop Along - Sister Cities,bands,random,6 5,0,5.50196610091738,-9.121093741039314
+ast60,Hop Along - Sister Cities,bands,random,6 5,1,5.50196610091738,-6.552734451254888
+ast60,Hop Along - Sister Cities,bands,random,6 5,2,5.50196610091738,-8.060546872517083
+ast60,Hop Along - Sister Cities,bands,random,6 5,3,5.50196610091738,-9.535156369781546
+ast60,Hop Along - Sister Cities,bands,random,2 6,0,5.50196610091738,-7.7539061638217355
+ast60,Hop Along - Sister Cities,bands,random,2 6,1,5.50196610091738,-7.986328159843594
+ast60,Hop Along - Sister Cities,bands,random,2 6,2,5.50196610091738,-5.869140550198701
+ast60,Hop Along - Sister Cities,bands,random,2 6,3,5.50196610091738,-8.353515586007035
+ast60,Leaf - Wicked,bands,top,4 6,0,7.244241890686428,-5.966796892677838
+ast60,Leaf - Wicked,bands,top,4 6,1,7.244241890686428,-11.101562556608169
+ast60,Leaf - Wicked,bands,top,4 6,2,7.244241890686428,-10.906250024844805
+ast60,Leaf - Wicked,bands,top,4 6,3,7.244241890686428,-11.042968709924953
+ast60,Leaf - Wicked,bands,random,4 2,0,7.244241890686428,-4.005859429758373
+ast60,Leaf - Wicked,bands,random,4 2,1,7.244241890686428,-9.492187438862931
+ast60,Leaf - Wicked,bands,random,4 2,2,7.244241890686428,-6.509765568887677
+ast60,Leaf - Wicked,bands,random,4 2,3,7.244241890686428,-6.849609340079332
+ast60,Leaf - Wicked,bands,random,1 2,0,7.244241890686428,2.468749371941455
+ast60,Leaf - Wicked,bands,random,1 2,1,7.244241890686428,6.773391677539707
+ast60,Leaf - Wicked,bands,random,1 2,2,7.244241890686428,8.870671350263109
+ast60,Leaf - Wicked,bands,random,1 2,3,7.244241890686428,8.988576122092365
+ast60,Leaf - Wicked,bands,random,2 3,0,7.244241890686428,-3.983398442445361
+ast60,Leaf - Wicked,bands,random,2 3,1,7.244241890686428,4.648436604132207
+ast60,Leaf - Wicked,bands,random,2 3,2,7.244241890686428,6.464860620887382
+ast60,Leaf - Wicked,bands,random,2 3,3,7.244241890686428,6.433562185396581
+ast60,Leaf - Wicked,bands,random,1 0,0,7.244241890686428,-1.1374511368658826
+ast60,Leaf - Wicked,bands,random,1 0,1,7.244241890686428,3.350587156431734
+ast60,Leaf - Wicked,bands,random,1 0,2,7.244241890686428,5.976586136144713
+ast60,Leaf - Wicked,bands,random,1 0,3,7.244241890686428,7.85944243230199
+ast60,Secret Mountains - High Horse,bands,top,4 6,0,4.558586800382485,-11.269531227484034
+ast60,Secret Mountains - High Horse,bands,top,4 6,1,4.558586800382485,-11.449218721772468
+ast60,Secret Mountains - High Horse,bands,top,4 6,2,4.558586800382485,-11.453125003093243
+ast60,Secret Mountains - High Horse,bands,top,4 6,3,4.558586800382485,-11.7460937580668
+ast60,Secret Mountains - High Horse,bands,random,6 0,0,4.558586800382485,-7.701171881519637
+ast60,Secret Mountains - High Horse,bands,random,6 0,1,4.558586800382485,-3.891601578110397
+ast60,Secret Mountains - High Horse,bands,random,6 0,2,4.558586800382485,-2.2641600887575284
+ast60,Secret Mountains - High Horse,bands,random,6 0,3,4.558586800382485,-5.375000089257136
+ast60,Secret Mountains - High Horse,bands,random,5 1,0,4.558586800382485,5.328128533693557
+ast60,Secret Mountains - High Horse,bands,random,5 1,1,4.558586800382485,-5.486328028520121
+ast60,Secret Mountains - High Horse,bands,random,5 1,2,4.558586800382485,-2.638671890314965
+ast60,Secret Mountains - High Horse,bands,random,5 1,3,4.558586800382485,-6.333984290211515
+ast60,Secret Mountains - High Horse,bands,random,2 3,0,4.558586800382485,-8.312500018381888
+ast60,Secret Mountains - High Horse,bands,random,2 3,1,4.558586800382485,-7.443359285012786
+ast60,Secret Mountains - High Horse,bands,random,2 3,2,4.558586800382485,0.3683472916405872
+ast60,Secret Mountains - High Horse,bands,random,2 3,3,4.558586800382485,-3.9335936568898986
+ast60,Secret Mountains - High Horse,bands,random,6 1,0,4.558586800382485,-6.007812418040843
+ast60,Secret Mountains - High Horse,bands,random,6 1,1,4.558586800382485,-5.162109366617471
+ast60,Secret Mountains - High Horse,bands,random,6 1,2,4.558586800382485,1.8608400331212742
+ast60,Secret Mountains - High Horse,bands,random,6 1,3,4.558586800382485,-6.455078074328301

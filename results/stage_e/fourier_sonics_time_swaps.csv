@@ -1,0 +1,529 @@
+detector,item,axis,swap,parts,donor,before,after
+fourier_sonics,105364,time,top,0 8 5,0,0.3999570346000399,0.4025178794441954
+fourier_sonics,105364,time,top,0 8 5,1,0.3999570346000399,-0.46584486171322326
+fourier_sonics,105364,time,top,0 8 5,2,0.3999570346000399,-1.4907833219053848
+fourier_sonics,105364,time,top,0 8 5,3,0.3999570346000399,0.6990913129289114
+fourier_sonics,105364,time,top,0 8 5,4,0.3999570346000399,-0.797479226568932
+fourier_sonics,105364,time,top,0 8 5,5,0.3999570346000399,0.5525548557122895
+fourier_sonics,105364,time,top,0 8 5,6,0.3999570346000399,0.4585250667997517
+fourier_sonics,105364,time,top,0 8 5,7,0.3999570346000399,-0.05836044604554193
+fourier_sonics,105364,time,random,9 8 2,0,0.3999570346000399,-1.0905262067300379
+fourier_sonics,105364,time,random,9 8 2,1,0.3999570346000399,0.2792543777558838
+fourier_sonics,105364,time,random,9 8 2,2,0.3999570346000399,-2.919028091363793
+fourier_sonics,105364,time,random,9 8 2,3,0.3999570346000399,-1.4448452710725932
+fourier_sonics,105364,time,random,9 8 2,4,0.3999570346000399,0.6506032653090534
+fourier_sonics,105364,time,random,9 8 2,5,0.3999570346000399,-1.0013155993190266
+fourier_sonics,105364,time,random,9 8 2,6,0.3999570346000399,-0.7275165039762432
+fourier_sonics,105364,time,random,9 8 2,7,0.3999570346000399,-0.5716641183269744
+fourier_sonics,105364,time,random,3 2 6,0,0.3999570346000399,0.6376912114641076
+fourier_sonics,105364,time,random,3 2 6,1,0.3999570346000399,0.6691474042930209
+fourier_sonics,105364,time,random,3 2 6,2,0.3999570346000399,0.49428921580400215
+fourier_sonics,105364,time,random,3 2 6,3,0.3999570346000399,0.12080222996123297
+fourier_sonics,105364,time,random,3 2 6,4,0.3999570346000399,-0.12225597742348443
+fourier_sonics,105364,time,random,3 2 6,5,0.3999570346000399,0.08503359594062328
+fourier_sonics,105364,time,random,3 2 6,6,0.3999570346000399,2.114005807768442
+fourier_sonics,105364,time,random,3 2 6,7,0.3999570346000399,-0.6863044259530101
+fourier_sonics,105364,time,random,4 8 9,0,0.3999570346000399,-3.447305925828868
+fourier_sonics,105364,time,random,4 8 9,1,0.3999570346000399,-0.5135840938274496
+fourier_sonics,105364,time,random,4 8 9,2,0.3999570346000399,-3.369034494438919
+fourier_sonics,105364,time,random,4 8 9,3,0.3999570346000399,-0.6206793556145552
+fourier_sonics,105364,time,random,4 8 9,4,0.3999570346000399,0.40804998657845776
+fourier_sonics,105364,time,random,4 8 9,5,0.3999570346000399,-1.0460043864326842
+fourier_sonics,105364,time,random,4 8 9,6,0.3999570346000399,-0.7851871858530604
+fourier_sonics,105364,time,random,4 8 9,7,0.3999570346000399,-0.35447475996695266
+fourier_sonics,105364,time,random,7 11 8,0,0.3999570346000399,0.9778998684292072
+fourier_sonics,105364,time,random,7 11 8,1,0.3999570346000399,-1.158066045357591
+fourier_sonics,105364,time,random,7 11 8,2,0.3999570346000399,-2.03363664248081
+fourier_sonics,105364,time,random,7 11 8,3,0.3999570346000399,-0.1717157448217661
+fourier_sonics,105364,time,random,7 11 8,4,0.3999570346000399,-0.6569267749674317
+fourier_sonics,105364,time,random,7 11 8,5,0.3999570346000399,1.3677293264190622
+fourier_sonics,105364,time,random,7 11 8,6,0.3999570346000399,0.18704372575499542
+fourier_sonics,105364,time,random,7 11 8,7,0.3999570346000399,-0.9265458098671824
+fourier_sonics,105364,time,random,6 11 9,0,0.3999570346000399,1.4764161256860981
+fourier_sonics,105364,time,random,6 11 9,1,0.3999570346000399,-2.6224007642154277
+fourier_sonics,105364,time,random,6 11 9,2,0.3999570346000399,-1.437352072042296
+fourier_sonics,105364,time,random,6 11 9,3,0.3999570346000399,-0.6762255927992766
+fourier_sonics,105364,time,random,6 11 9,4,0.3999570346000399,-2.210669479282371
+fourier_sonics,105364,time,random,6 11 9,5,0.3999570346000399,-2.378100641233382
+fourier_sonics,105364,time,random,6 11 9,6,0.3999570346000399,0.2254669402667444
+fourier_sonics,105364,time,random,6 11 9,7,0.3999570346000399,-1.380716022934527
+fourier_sonics,105364,time,random,10 0 4,0,0.3999570346000399,0.7733118802863198
+fourier_sonics,105364,time,random,10 0 4,1,0.3999570346000399,-1.6553572216883676
+fourier_sonics,105364,time,random,10 0 4,2,0.3999570346000399,-1.0463713777818124
+fourier_sonics,105364,time,random,10 0 4,3,0.3999570346000399,0.3537737406753063
+fourier_sonics,105364,time,random,10 0 4,4,0.3999570346000399,0.21785566940375303
+fourier_sonics,105364,time,random,10 0 4,5,0.3999570346000399,2.18510334063235
+fourier_sonics,105364,time,random,10 0 4,6,0.3999570346000399,2.094498684867552
+fourier_sonics,105364,time,random,10 0 4,7,0.3999570346000399,2.057074580791404
+fourier_sonics,105364,time,random,7 4 5,0,0.3999570346000399,0.03394047359007397
+fourier_sonics,105364,time,random,7 4 5,1,0.3999570346000399,1.4623536157012844
+fourier_sonics,105364,time,random,7 4 5,2,0.3999570346000399,0.10163129154112492
+fourier_sonics,105364,time,random,7 4 5,3,0.3999570346000399,-1.3411025000930323
+fourier_sonics,105364,time,random,7 4 5,4,0.3999570346000399,0.5817405553217365
+fourier_sonics,105364,time,random,7 4 5,5,0.3999570346000399,0.3922938665089946
+fourier_sonics,105364,time,random,7 4 5,6,0.3999570346000399,-0.4711464279036552
+fourier_sonics,105364,time,random,7 4 5,7,0.3999570346000399,0.578924547431731
+fourier_sonics,105364,time,random,5 0 7,0,0.3999570346000399,0.6508593608936947
+fourier_sonics,105364,time,random,5 0 7,1,0.3999570346000399,-2.989095702319004
+fourier_sonics,105364,time,random,5 0 7,2,0.3999570346000399,-1.7090848804547978
+fourier_sonics,105364,time,random,5 0 7,3,0.3999570346000399,0.9139181349723143
+fourier_sonics,105364,time,random,5 0 7,4,0.3999570346000399,1.0994930418993731
+fourier_sonics,105364,time,random,5 0 7,5,0.3999570346000399,1.2360765896129347
+fourier_sonics,105364,time,random,5 0 7,6,0.3999570346000399,1.6401083966651797
+fourier_sonics,105364,time,random,5 0 7,7,0.3999570346000399,-2.03362266261753
+fourier_sonics,105364,time,random,5 7 8,0,0.3999570346000399,-1.4641948388051642
+fourier_sonics,105364,time,random,5 7 8,1,0.3999570346000399,0.05040902145222906
+fourier_sonics,105364,time,random,5 7 8,2,0.3999570346000399,-1.9152183112856538
+fourier_sonics,105364,time,random,5 7 8,3,0.3999570346000399,0.28650331587396194
+fourier_sonics,105364,time,random,5 7 8,4,0.3999570346000399,-1.0150600257657891
+fourier_sonics,105364,time,random,5 7 8,5,0.3999570346000399,0.24320856721100545
+fourier_sonics,105364,time,random,5 7 8,6,0.3999570346000399,0.9308580551856178
+fourier_sonics,105364,time,random,5 7 8,7,0.3999570346000399,-0.8960478209551849
+fourier_sonics,105364,time,random,10 8 1,0,0.3999570346000399,-1.1108537212777185
+fourier_sonics,105364,time,random,10 8 1,1,0.3999570346000399,-1.090359833648694
+fourier_sonics,105364,time,random,10 8 1,2,0.3999570346000399,-0.041387504316473
+fourier_sonics,105364,time,random,10 8 1,3,0.3999570346000399,-1.3782964317529987
+fourier_sonics,105364,time,random,10 8 1,4,0.3999570346000399,-0.9902353740265816
+fourier_sonics,105364,time,random,10 8 1,5,0.3999570346000399,0.5892846464204856
+fourier_sonics,105364,time,random,10 8 1,6,0.3999570346000399,0.9348091749167559
+fourier_sonics,105364,time,random,10 8 1,7,0.3999570346000399,-0.1549233308723697
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,0,0.17021651451629155,-1.032564526005914
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,1,0.17021651451629155,-1.7407272342531406
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,2,0.17021651451629155,-0.5213464862868763
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,3,0.17021651451629155,0.29417094599150007
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,4,0.17021651451629155,-0.6371304227669167
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,5,0.17021651451629155,-1.6175634670652688
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,6,0.17021651451629155,-1.2728264339165065
+fourier_sonics,M_E_R_C_ Music - Knockout,time,top,2 1 8,7,0.17021651451629155,-1.3224262238096336
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,0,0.17021651451629155,-1.490309599762845
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,1,0.17021651451629155,0.7580874892987653
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,2,0.17021651451629155,0.6734679163342169
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,3,0.17021651451629155,1.6587792390158604
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,4,0.17021651451629155,1.7735099500969416
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,5,0.17021651451629155,0.5586048898197784
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,6,0.17021651451629155,0.5364781679654013
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 5 4,7,0.17021651451629155,-1.7744942108718478
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,0,0.17021651451629155,-1.6674026170156868
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,1,0.17021651451629155,-0.7793524119416467
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,2,0.17021651451629155,-2.708908130576376
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,3,0.17021651451629155,-1.112486919406053
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,4,0.17021651451629155,-0.48685552068691496
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,5,0.17021651451629155,-0.8137647918901584
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,6,0.17021651451629155,-1.1957212898754817
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,3 7 11,7,0.17021651451629155,-2.4734879285055484
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,0,0.17021651451629155,-1.5159520448233041
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,1,0.17021651451629155,-0.5150568401767046
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,2,0.17021651451629155,-1.3988215026342954
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,3,0.17021651451629155,0.816744282985771
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,4,0.17021651451629155,0.04868014138039493
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,5,0.17021651451629155,1.2230898567513684
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,6,0.17021651451629155,-0.7469892517220009
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,9 1 0,7,0.17021651451629155,-0.3874228397987149
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,0,0.17021651451629155,-1.5175241266543988
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,1,0.17021651451629155,1.3199774465830618
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,2,0.17021651451629155,-0.8293627014222901
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,3,0.17021651451629155,-1.2367941089284844
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,4,0.17021651451629155,1.0097352313105257
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,5,0.17021651451629155,1.6723107377039732
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,6,0.17021651451629155,0.18911303327065335
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 8 4,7,0.17021651451629155,-1.9484309123713859
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,0,0.17021651451629155,-1.3746875546356687
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,1,0.17021651451629155,-0.4913229752534268
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,2,0.17021651451629155,-2.393924732774474
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,3,0.17021651451629155,0.20889383066920675
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,4,0.17021651451629155,-2.7522371498547855
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,5,0.17021651451629155,0.7075745928571071
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,6,0.17021651451629155,-0.23527031244791394
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 1 9,7,0.17021651451629155,-2.3407233001174577
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,0,0.17021651451629155,-1.808025478122558
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,1,0.17021651451629155,0.6007662165658904
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,2,0.17021651451629155,-1.426812550142573
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,3,0.17021651451629155,-1.7895728449275339
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,4,0.17021651451629155,-0.9474409802014817
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,5,0.17021651451629155,1.18253916707977
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,6,0.17021651451629155,0.9273107142594241
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,10 9 11,7,0.17021651451629155,-2.9227444471985535
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,0,0.17021651451629155,-3.104171754316801
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,1,0.17021651451629155,1.4390517523981565
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,2,0.17021651451629155,-0.8349950834293383
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,3,0.17021651451629155,0.23930253112469602
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,4,0.17021651451629155,-1.512402705373354
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,5,0.17021651451629155,0.4266111541822981
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,6,0.17021651451629155,-0.4383057896423595
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 10 0,7,0.17021651451629155,-0.8390978495150597
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,0,0.17021651451629155,-0.9656623665365188
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,1,0.17021651451629155,0.8380613527192656
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,2,0.17021651451629155,-2.14156985520288
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,3,0.17021651451629155,0.9985202775337148
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,4,0.17021651451629155,-0.056295237171858394
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,5,0.17021651451629155,0.04897166255990364
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,6,0.17021651451629155,-1.0581499489685868
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,7 5 2,7,0.17021651451629155,-2.27901191350048
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,0,0.17021651451629155,0.5236795702669815
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,1,0.17021651451629155,-1.6785709135066647
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,2,0.17021651451629155,-1.0795948975979535
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,3,0.17021651451629155,-0.28661416027467473
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,4,0.17021651451629155,0.5461579158952645
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,5,0.17021651451629155,-0.7114587426942546
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,6,0.17021651451629155,-1.4339097229207813
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 6 8,7,0.17021651451629155,-1.6296804985389737
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,0,0.17021651451629155,0.46005044117697624
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,1,0.17021651451629155,0.3319905171084374
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,2,0.17021651451629155,1.1735829384254324
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,3,0.17021651451629155,0.45753706891088025
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,4,0.17021651451629155,-1.2910167614145898
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,5,0.17021651451629155,-0.045464000498102175
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,6,0.17021651451629155,-1.2306276216238237
+fourier_sonics,M_E_R_C_ Music - Knockout,time,random,11 0 7,7,0.17021651451629155,-1.5857799666227212
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,0,0.13544964654872996,-3.7739975180505128
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,1,0.13544964654872996,-3.516422055945278
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,2,0.13544964654872996,-3.0142555235627966
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,3,0.13544964654872996,-0.8647320137270653
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,4,0.13544964654872996,-1.6253512855110661
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,5,0.13544964654872996,-0.08149362642504733
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,6,0.13544964654872996,-0.3598395619407856
+fourier_sonics,Creepoid - OldTree,time,top,4 10 0,7,0.13544964654872996,-4.753521893171826
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,0,0.13544964654872996,-3.9882480982979303
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,1,0.13544964654872996,-2.896482224534471
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,2,0.13544964654872996,-8.437292044061357
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,3,0.13544964654872996,-3.3264777450513856
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,4,0.13544964654872996,-3.3940680298838455
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,5,0.13544964654872996,-2.6307113628204792
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,6,0.13544964654872996,-2.822946261912013
+fourier_sonics,Creepoid - OldTree,time,random,1 10 3,7,0.13544964654872996,-4.049629700046334
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,0,0.13544964654872996,-5.237238875880263
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,1,0.13544964654872996,-3.2328824861891503
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,2,0.13544964654872996,-4.415479250661756
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,3,0.13544964654872996,-1.518017444995837
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,4,0.13544964654872996,-4.0463877007671485
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,5,0.13544964654872996,-1.1665112627677376
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,6,0.13544964654872996,-2.772221250499701
+fourier_sonics,Creepoid - OldTree,time,random,6 5 3,7,0.13544964654872996,-1.7156176868491664
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,0,0.13544964654872996,-3.5192918704643867
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,1,0.13544964654872996,-3.0981266898394786
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,2,0.13544964654872996,-5.964789927830135
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,3,0.13544964654872996,-4.961076222719502
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,4,0.13544964654872996,-2.417621594703669
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,5,0.13544964654872996,-4.9858737146344545
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,6,0.13544964654872996,-2.2849185461027
+fourier_sonics,Creepoid - OldTree,time,random,7 9 2,7,0.13544964654872996,-2.670656456282102
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,0,0.13544964654872996,-2.0458882065551185
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,1,0.13544964654872996,-3.6966323751169425
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,2,0.13544964654872996,-6.074165784054636
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,3,0.13544964654872996,-4.669913812394848
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,4,0.13544964654872996,-3.0845057961969387
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,5,0.13544964654872996,-3.967794588748668
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,6,0.13544964654872996,-2.9877037746580744
+fourier_sonics,Creepoid - OldTree,time,random,9 11 5,7,0.13544964654872996,-3.298959491329698
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,0,0.13544964654872996,-4.401870743375143
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,1,0.13544964654872996,-2.8056941017605923
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,2,0.13544964654872996,-5.633903538077384
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,3,0.13544964654872996,-3.8312089514969436
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,4,0.13544964654872996,-4.000897816550137
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,5,0.13544964654872996,-2.6111188152049007
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,6,0.13544964654872996,-1.3848021935298582
+fourier_sonics,Creepoid - OldTree,time,random,9 3 7,7,0.13544964654872996,-2.739425884278395
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,0,0.13544964654872996,-0.5480302187888827
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,1,0.13544964654872996,-4.204948912539517
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,2,0.13544964654872996,-5.295639500079669
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,3,0.13544964654872996,-5.329637563599151
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,4,0.13544964654872996,-0.6566137315056234
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,5,0.13544964654872996,-1.4936136145651455
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,6,0.13544964654872996,-1.1384993670925285
+fourier_sonics,Creepoid - OldTree,time,random,2 11 8,7,0.13544964654872996,-2.841751780444571
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,0,0.13544964654872996,-1.227385623009033
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,1,0.13544964654872996,-4.924702234657441
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,2,0.13544964654872996,-4.730107330745581
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,3,0.13544964654872996,-3.78538348236242
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,4,0.13544964654872996,-3.810137510135999
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,5,0.13544964654872996,-4.194471854068796
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,6,0.13544964654872996,-3.9195759360960647
+fourier_sonics,Creepoid - OldTree,time,random,1 2 6,7,0.13544964654872996,-3.897612114535009
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,0,0.13544964654872996,-2.8170535656801894
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,1,0.13544964654872996,-3.9601962679111673
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,2,0.13544964654872996,-3.7482621695926803
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,3,0.13544964654872996,-3.329501145308257
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,4,0.13544964654872996,-3.48583814075
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,5,0.13544964654872996,-2.3376073956389294
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,6,0.13544964654872996,-1.9480062011033705
+fourier_sonics,Creepoid - OldTree,time,random,3 11 7,7,0.13544964654872996,-1.0258479908165443
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,0,0.13544964654872996,-2.935285642935273
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,1,0.13544964654872996,-4.366637747615189
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,2,0.13544964654872996,-5.008391886469344
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,3,0.13544964654872996,-3.8487591339808027
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,4,0.13544964654872996,-3.310442205518713
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,5,0.13544964654872996,-3.281740605068302
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,6,0.13544964654872996,-4.101788110824449
+fourier_sonics,Creepoid - OldTree,time,random,2 7 1,7,0.13544964654872996,-2.6973409025037127
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,0,0.13544964654872996,-1.1899152850803
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,1,0.13544964654872996,-1.0985450557588627
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,2,0.13544964654872996,-5.631509247847626
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,3,0.13544964654872996,-2.9669480163253756
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,4,0.13544964654872996,0.6914686764233744
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,5,0.13544964654872996,0.5472038873656245
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,6,0.13544964654872996,-3.893784506377146
+fourier_sonics,Creepoid - OldTree,time,random,0 4 2,7,0.13544964654872996,-2.5213212392386564
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,0,0.3037668672046126,-5.703177052045511
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,1,0.3037668672046126,-3.9560010605458786
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,2,0.3037668672046126,-4.546084865157564
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,3,0.3037668672046126,-2.596084383939183
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,4,0.3037668672046126,-1.5462027729957868
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,5,0.3037668672046126,-2.290678044972498
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,6,0.3037668672046126,-2.3972899939993964
+fourier_sonics,Hollow Ground - Left Blind,time,top,6 10 0,7,0.3037668672046126,-1.5138008727764156
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,0,0.3037668672046126,-0.7972853436980617
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,1,0.3037668672046126,-3.44479150673836
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,2,0.3037668672046126,-1.1118712721159694
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,3,0.3037668672046126,0.12069311432712354
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,4,0.3037668672046126,-0.935158814019642
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,5,0.3037668672046126,-1.1185755295928106
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,6,0.3037668672046126,-0.5645458714440548
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 4 7,7,0.3037668672046126,-1.0829075632408214
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,0,0.3037668672046126,-2.1060907555021218
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,1,0.3037668672046126,-1.626624656358096
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,2,0.3037668672046126,-2.9431645473447516
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,3,0.3037668672046126,-2.1612720761636477
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,4,0.3037668672046126,-2.617396853721784
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,5,0.3037668672046126,-0.8469936965186121
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,6,0.3037668672046126,-0.07521585195493156
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 11 10,7,0.3037668672046126,-5.088139122403162
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,0,0.3037668672046126,-2.8528259066748807
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,1,0.3037668672046126,-4.692455773622334
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,2,0.3037668672046126,-4.573619349274172
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,3,0.3037668672046126,-0.21144751202129172
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,4,0.3037668672046126,-2.550607165850186
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,5,0.3037668672046126,-2.4964129602945793
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,6,0.3037668672046126,0.43123737986386484
+fourier_sonics,Hollow Ground - Left Blind,time,random,7 3 0,7,0.3037668672046126,-0.8588158940912763
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,0,0.3037668672046126,-2.704845900525419
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,1,0.3037668672046126,-4.428869201033468
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,2,0.3037668672046126,-5.501751460351828
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,3,0.3037668672046126,-0.9164158215347732
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,4,0.3037668672046126,-2.947155233674309
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,5,0.3037668672046126,-3.34848687488157
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,6,0.3037668672046126,-2.3948695267305418
+fourier_sonics,Hollow Ground - Left Blind,time,random,0 9 2,7,0.3037668672046126,-0.0958758011074047
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,0,0.3037668672046126,-3.6359035947109164
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,1,0.3037668672046126,-5.2916526569278
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,2,0.3037668672046126,-1.8275104873802714
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,3,0.3037668672046126,-0.25914023993529045
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,4,0.3037668672046126,-0.5076740159335561
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,5,0.3037668672046126,-1.1774033927785705
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,6,0.3037668672046126,-2.0898363936371918
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 10 1,7,0.3037668672046126,-1.9610229867962972
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,0,0.3037668672046126,-0.252062628371946
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,1,0.3037668672046126,-2.5621878686283828
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,2,0.3037668672046126,-2.0190072413464004
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,3,0.3037668672046126,-1.1516991229029172
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,4,0.3037668672046126,-1.578200900276784
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,5,0.3037668672046126,-2.3085439223771247
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,6,0.3037668672046126,-2.2305457504499153
+fourier_sonics,Hollow Ground - Left Blind,time,random,3 11 6,7,0.3037668672046126,-1.9029866716214865
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,0,0.3037668672046126,-3.625500636290548
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,1,0.3037668672046126,-4.80567499688998
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,2,0.3037668672046126,-3.1644835616535216
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,3,0.3037668672046126,-2.698590717618846
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,4,0.3037668672046126,-2.559577179615134
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,5,0.3037668672046126,-0.5375687078331324
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,6,0.3037668672046126,-0.371526733989274
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 7 6,7,0.3037668672046126,-3.698340231678628
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,0,0.3037668672046126,-2.581720554058878
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,1,0.3037668672046126,-1.2863433058813458
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,2,0.3037668672046126,-1.6539627360379614
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,3,0.3037668672046126,0.029086732997989747
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,4,0.3037668672046126,-2.543021453012413
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,5,0.3037668672046126,-0.31925345348067186
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,6,0.3037668672046126,-3.6921718348581036
+fourier_sonics,Hollow Ground - Left Blind,time,random,9 5 1,7,0.3037668672046126,-0.3458252429923455
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,0,0.3037668672046126,-2.096785970977137
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,1,0.3037668672046126,-2.2924182580581207
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,2,0.3037668672046126,-2.388394601810639
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,3,0.3037668672046126,-1.3169263948716017
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,4,0.3037668672046126,-1.0860334207575686
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,5,0.3037668672046126,0.6910612360427378
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,6,0.3037668672046126,-0.9960293250166825
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 4 3,7,0.3037668672046126,-1.7756312144915902
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,0,0.3037668672046126,-1.1887499299152455
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,1,0.3037668672046126,-3.174287075554757
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,2,0.3037668672046126,-4.160201972765217
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,3,0.3037668672046126,-0.2778562191140163
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,4,0.3037668672046126,-1.0113562553510764
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,5,0.3037668672046126,-1.270497383674064
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,6,0.3037668672046126,-1.525808726539313
+fourier_sonics,Hollow Ground - Left Blind,time,random,2 10 5,7,0.3037668672046126,-1.8440230273465898
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,0,0.666596382789586,-1.738483036987288
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,1,0.666596382789586,-1.4917735317272554
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,2,0.666596382789586,-4.352897153870254
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,3,0.666596382789586,-1.0981806386729696
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,4,0.666596382789586,-3.3621142035269402
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,5,0.666596382789586,-1.864507598475514
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,6,0.666596382789586,-0.35300493211292955
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,top,6 9 5,7,0.666596382789586,-0.9707471408310349
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,0,0.666596382789586,-1.440229394830819
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,1,0.666596382789586,-1.3197223001204035
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,2,0.666596382789586,-4.569160930714445
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,3,0.666596382789586,-0.3495589792966936
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,4,0.666596382789586,-1.062941234839857
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,5,0.666596382789586,0.3121241803026955
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,6,0.666596382789586,1.3357187012634293
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 8 1,7,0.666596382789586,-2.160789247999744
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,0,0.666596382789586,-0.3937511005140539
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,1,0.666596382789586,-2.6028860387960613
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,2,0.666596382789586,-3.819039147332905
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,3,0.666596382789586,-3.2244284324029775
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,4,0.666596382789586,-3.177841222437349
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,5,0.666596382789586,-0.9326692200924922
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,6,0.666596382789586,0.42971060963823043
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,6 4 5,7,0.666596382789586,-1.2910362289293094
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,0,0.666596382789586,-2.59617357406463
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,1,0.666596382789586,-2.71982652348315
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,2,0.666596382789586,-2.4249079095770307
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,3,0.666596382789586,-2.6580731312521726
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,4,0.666596382789586,-0.7252861999473802
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,5,0.666596382789586,-0.11710250576929118
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,6,0.666596382789586,-2.455718075106771
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 3 1,7,0.666596382789586,-1.7254624893830994
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,0,0.666596382789586,0.16331948604655847
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,1,0.666596382789586,0.27428596192270827
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,2,0.666596382789586,-2.712840744583156
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,3,0.666596382789586,-0.8490506529509191
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,4,0.666596382789586,-1.7805125361861658
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,5,0.666596382789586,0.9751789717851144
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,6,0.666596382789586,0.6512408968998803
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,1 6 11,7,0.666596382789586,-0.631277620638631
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,0,0.666596382789586,-1.367226964729685
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,1,0.666596382789586,0.3473868477623368
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,2,0.666596382789586,-1.7568279061357122
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,3,0.666596382789586,1.4695638390766028
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,4,0.666596382789586,-3.5388400957004262
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,5,0.666596382789586,-0.6836046146570609
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,6,0.666596382789586,-1.5578961026987808
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 4 9,7,0.666596382789586,0.8221829622920424
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,0,0.666596382789586,1.1873841910518992
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,1,0.666596382789586,-0.021479001852535685
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,2,0.666596382789586,-3.0127303617017764
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,3,0.666596382789586,0.5845538805767202
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,4,0.666596382789586,-1.0357269742686384
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,5,0.666596382789586,1.8420936750305625
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,6,0.666596382789586,-0.5847148247605448
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,11 6 8,7,0.666596382789586,-0.2629556701371232
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,0,0.666596382789586,-1.1235522700838438
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,1,0.666596382789586,-1.1516757701895353
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,2,0.666596382789586,-1.7755099545077984
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,3,0.666596382789586,-1.6941424177565028
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,4,0.666596382789586,-1.3218159006534302
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,5,0.666596382789586,-0.45642288369534956
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,6,0.666596382789586,-4.0226435073730356
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 5 3,7,0.666596382789586,-0.16699870499007702
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,0,0.666596382789586,-2.378536392987159
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,1,0.666596382789586,-1.3152379932681844
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,2,0.666596382789586,-3.0813968062544856
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,3,0.666596382789586,-1.1723946127117097
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,4,0.666596382789586,0.4076039822760568
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,5,0.666596382789586,-0.5552337460016269
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,6,0.666596382789586,-1.5815009938555578
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,9 2 8,7,0.666596382789586,-1.3009385113633123
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,0,0.666596382789586,1.1873841910518992
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,1,0.666596382789586,-0.021479001852535685
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,2,0.666596382789586,-3.0127303617017764
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,3,0.666596382789586,0.5845538805767202
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,4,0.666596382789586,-1.0357269742686384
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,5,0.666596382789586,1.8420936750305625
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,6,0.666596382789586,-0.5847148247605448
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,8 6 11,7,0.666596382789586,-0.2629556701371232
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,0,0.666596382789586,-1.0343965400646673
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,1,0.666596382789586,1.7228238231730086
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,2,0.666596382789586,-1.81850349186162
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,3,0.666596382789586,-1.4641399424925765
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,4,0.666596382789586,-0.7629287198530299
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,5,0.666596382789586,-2.227259394066057
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,6,0.666596382789586,-0.3367389716340064
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,time,random,0 10 4,7,0.666596382789586,-0.13441043261439356
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,0,1.8657025260476385,0.659171208091002
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,1,1.8657025260476385,2.8593131394373024
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,2,1.8657025260476385,1.8428201951462078
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,3,1.8657025260476385,-0.25741253558945415
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,4,1.8657025260476385,0.8852010950547221
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,5,1.8657025260476385,-0.26756383728282956
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,6,1.8657025260476385,2.8567256336609694
+fourier_sonics,Titanium - Haunted Age,time,top,11 10 4,7,1.8657025260476385,2.7854788806325033
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,0,1.8657025260476385,6.11156818029272
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,1,1.8657025260476385,4.319959970645491
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,2,1.8657025260476385,3.417505710044783
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,3,1.8657025260476385,4.828181326343671
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,4,1.8657025260476385,4.750366820162817
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,5,1.8657025260476385,6.022376506551628
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,6,1.8657025260476385,5.7164855147882605
+fourier_sonics,Titanium - Haunted Age,time,random,7 3 9,7,1.8657025260476385,5.268419149933758
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,0,1.8657025260476385,3.0715293074128875
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,1,1.8657025260476385,4.805990041529633
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,2,1.8657025260476385,2.609179252099791
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,3,1.8657025260476385,5.155231370265877
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,4,1.8657025260476385,2.6221978929296763
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,5,1.8657025260476385,5.030742497817551
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,6,1.8657025260476385,5.049284015391992
+fourier_sonics,Titanium - Haunted Age,time,random,8 2 7,7,1.8657025260476385,2.1698304332367724
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,0,1.8657025260476385,4.326570426855315
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,1,1.8657025260476385,3.1103308176431117
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,2,1.8657025260476385,2.5938926683531136
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,3,1.8657025260476385,4.96691889783582
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,4,1.8657025260476385,4.576187896716244
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,5,1.8657025260476385,3.598273577831804
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,6,1.8657025260476385,8.070761453185519
+fourier_sonics,Titanium - Haunted Age,time,random,2 6 9,7,1.8657025260476385,5.640595143856797
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,0,1.8657025260476385,4.387271137498593
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,1,1.8657025260476385,4.820309565753331
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,2,1.8657025260476385,1.2825766194267
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,3,1.8657025260476385,5.453696404860104
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,4,1.8657025260476385,6.407951988646434
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,5,1.8657025260476385,2.0400570253931427
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,6,1.8657025260476385,5.593627074579063
+fourier_sonics,Titanium - Haunted Age,time,random,9 1 10,7,1.8657025260476385,4.1021078895302425
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,0,1.8657025260476385,0.945010558232567
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,1,1.8657025260476385,6.551133102209728
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,2,1.8657025260476385,2.6639351653592107
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,3,1.8657025260476385,3.1628919838359564
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,4,1.8657025260476385,2.9377942053482546
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,5,1.8657025260476385,3.8998378565543614
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,6,1.8657025260476385,6.722874259078945
+fourier_sonics,Titanium - Haunted Age,time,random,2 4 10,7,1.8657025260476385,1.348419797310321
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,0,1.8657025260476385,5.462257532828135
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,1,1.8657025260476385,6.5886495697986005
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,2,1.8657025260476385,4.121123231255181
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,3,1.8657025260476385,6.648340312405902
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,4,1.8657025260476385,3.8553097044375573
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,5,1.8657025260476385,6.60892234774735
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,6,1.8657025260476385,7.050626265730369
+fourier_sonics,Titanium - Haunted Age,time,random,0 8 5,7,1.8657025260476385,3.91250067339597
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,0,1.8657025260476385,1.797711277073507
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,1,1.8657025260476385,5.224467004537346
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,2,1.8657025260476385,1.5202990230816382
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,3,1.8657025260476385,5.00519913752875
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,4,1.8657025260476385,3.1908533344842938
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,5,1.8657025260476385,5.452812001252046
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,6,1.8657025260476385,6.198945940604482
+fourier_sonics,Titanium - Haunted Age,time,random,0 10 5,7,1.8657025260476385,1.7526918491104087
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,0,1.8657025260476385,2.660360104992735
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,1,1.8657025260476385,4.067696650209006
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,2,1.8657025260476385,3.37127014895427
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,3,1.8657025260476385,3.498017252386473
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,4,1.8657025260476385,4.151676139624908
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,5,1.8657025260476385,6.431628793426374
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,6,1.8657025260476385,5.901569735816567
+fourier_sonics,Titanium - Haunted Age,time,random,7 10 5,7,1.8657025260476385,2.4458655684247135
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,0,1.8657025260476385,6.3199928176087665
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,1,1.8657025260476385,3.305072290584177
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,2,1.8657025260476385,3.286565977642533
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,3,1.8657025260476385,5.484729422732
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,4,1.8657025260476385,2.516125830927949
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,5,1.8657025260476385,5.202732793199509
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,6,1.8657025260476385,7.028689489503919
+fourier_sonics,Titanium - Haunted Age,time,random,1 7 5,7,1.8657025260476385,3.904731170990706
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,0,1.8657025260476385,6.955548817837821
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,1,1.8657025260476385,5.468452035570756
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,2,1.8657025260476385,2.350932665737481
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,3,1.8657025260476385,4.58107534409793
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,4,1.8657025260476385,5.837462675493244
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,5,1.8657025260476385,2.3859358646371045
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,6,1.8657025260476385,5.717835394787499
+fourier_sonics,Titanium - Haunted Age,time,random,8 5 2,7,1.8657025260476385,5.081443829211406

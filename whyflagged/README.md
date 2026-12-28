@@ -67,6 +67,7 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 - **No comb is not proof of a human.** See the misses above. It also named nothing in 86 Splice Variations, which are made by AI. A 1% speed change is enough to hide a decoder.
 - **One processed stem in a full mix is hit and miss.** It found half of the Seed-VC vocals and none of the BigVGAN ones. In an earlier test, a guitar that had been through EnCodec stayed hidden.
 - **It knows a few decoder families only,** and it says "unidentified" for the rest.
+- **It does not explain most ordinary false flags.** Open detectors flagged 26 of 195 human songs in the study. This tool had a warning for none of them ([Stage E](../STAGE_E_EXPLAIN.md)).
 - **It says nothing about any company's detector.** Only open ones were tested.
 
 ## Optional second opinion

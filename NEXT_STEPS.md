@@ -17,6 +17,14 @@ Updated 28 Dec 2026 after completing Stages A–D, two follow-ups to Stage D and
    - Supervised 2024 spectrogram classifiers (`SpecTTTra`) collapse to **`0-18%`** recall on **Suno v4.5, v5 and v5.5**, and empirical Suno/Udio spectral fits (`lofcz`, `fourier_sonics`) drop to **`0-7%`** on uncompressed open-weights **`ACE-Step 3.5B`** WAVs. The drop is real and not a file-format effect: in the same format they still flag `90-95%` of v3.5 and `42-85%` of v4.
    - Frozen, zero-training **`WhyFlagged`** catches **`100%` (`30 / 30`) of `ACE-Step 3.5B` WAVs** (`86.13 Hz` HiFi-GAN grid) and **`92.5-100%` of `48 kHz` Suno v4.5–v5.5** (`200 / 400 Hz` codec grid), while non-comb decoders (**modern stereo Udio**, `0%` comb) still require learned audio classifiers (`AST-60s`: `98-100%`). Since version 0.2.0 it names Suno's comb: 86 of 90 unseen v4.5–v5.5 songs, and none of 882 human files.
 
+## Next for WhyFlagged (added after Stage E, 28 Dec 2026)
+
+[Stage E](STAGE_E_EXPLAIN.md) showed that WhyFlagged warns about none of the 26 human songs that open detectors flag, and that swapping parts can explain such flags by frequency range and stem.
+
+1. **Add `whyflagged explain` to the command line,** for frequency and stems. It needs replacement music that may be redistributed.
+2. **Measure how often 16-bit rounding or dither flips a verdict.** It did for two songs, found by accident.
+3. **Try it on songs that a distributor really rejected.**
+
 ## Remaining optional tests that require your accounts or hardware
 
 1. **Splice Variations (question 2): done, 28 Dec 2026.** No significant increase on any of nine detectors in 86 pairs ([details](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2)). Two things are left:

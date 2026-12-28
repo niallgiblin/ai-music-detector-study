@@ -1,0 +1,683 @@
+detector,item,pool,donor,drums,bass,vocals,logit
+fourier_sonics,M_E_R_C_ Music - Knockout,A,,1,1,1,0.17021651451629155
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,1,1,0,-3.2986290950869286
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,1,0,1,-0.6644045485956762
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,1,0,0,-2.4545104540721683
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,0,1,1,-2.073316311507823
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.298367431604166
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,0,0,1,-2.1455471872294045
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.8268616335849472
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,1,1,0,-3.519179080432146
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,1,0,1,-1.4215702273177404
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,1,0,0,-3.763959685079141
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,0,1,1,-0.5273585339848487
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,0,1,0,-9.312071809889941
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,0,0,1,0.02833484428328821
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Triviul feat_ The Fiend - Widow,0,0,0,-6.495382809208365
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,1,1,0,-5.655890953073349
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,1,0,1,-0.3846192988864044
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,1,0,0,-4.861441634299441
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,0,1,1,-2.6758086571538717
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,0,1,0,-4.423871502378888
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,0,0,1,-2.6863405453741165
+fourier_sonics,M_E_R_C_ Music - Knockout,A,Young Griffo - Blood To Bone,0,0,0,-4.095327772867393
+fourier_sonics,M_E_R_C_ Music - Knockout,B,Traffic Experiment - Sirens,1,1,0,-5.330577434859407
+fourier_sonics,M_E_R_C_ Music - Knockout,B,Traffic Experiment - Sirens,1,0,1,-2.1223539961917197
+fourier_sonics,M_E_R_C_ Music - Knockout,B,Traffic Experiment - Sirens,0,1,1,-2.6960346943066726
+fourier_sonics,M_E_R_C_ Music - Knockout,B,James May - On The Line,1,1,0,-3.9923527121445725
+fourier_sonics,M_E_R_C_ Music - Knockout,B,James May - On The Line,1,0,1,-0.08182701393609358
+fourier_sonics,M_E_R_C_ Music - Knockout,B,James May - On The Line,0,1,1,-1.897365696549657
+fourier_sonics,M_E_R_C_ Music - Knockout,B,The Doppler Shift - Atrophy,1,1,0,-2.060103327054357
+fourier_sonics,M_E_R_C_ Music - Knockout,B,The Doppler Shift - Atrophy,1,0,1,-0.7463780511569132
+fourier_sonics,M_E_R_C_ Music - Knockout,B,The Doppler Shift - Atrophy,0,1,1,-1.760368993125038
+spec_g120,PR - Happy Daze,A,,1,1,1,0.6583086727705385
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,1,0,-0.34711131951052837
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,0,1,2.374889809397065
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,0,0,0.11614103973993177
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,1,1,-2.761551388597233
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.085896200701759
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,0,1,-2.769081175999563
+spec_g120,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.9104945071988495
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,1,0,-0.7888980983616434
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,0,1,0.6144842231960927
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,0,0,-0.8337677235464338
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,1,1,-2.3572294338425714
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.3017640510804163
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,0,1,-2.589316948076772
+spec_g120,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.6239838863363953
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,1,0,-0.9380258058288968
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,0,1,2.1703754872393124
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,0,0,-0.6659931157142173
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,1,1,-3.87912245574018
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,1,0,-4.083880904974415
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,0,1,-3.5932139957671603
+spec_g120,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,0,0,-3.7919523524096257
+spec_g120,PR - Happy Daze,B,Traffic Experiment - Sirens,1,1,0,0.27644059105725605
+spec_g120,PR - Happy Daze,B,Traffic Experiment - Sirens,1,0,1,-1.0678064885083973
+spec_g120,PR - Happy Daze,B,Traffic Experiment - Sirens,0,1,1,-2.9449510539920447
+spec_g120,PR - Happy Daze,B,James May - On The Line,1,1,0,1.8118996317939575
+spec_g120,PR - Happy Daze,B,James May - On The Line,1,0,1,1.9202897970147363
+spec_g120,PR - Happy Daze,B,James May - On The Line,0,1,1,-2.3096297079784573
+spec_g120,PR - Happy Daze,B,The Doppler Shift - Atrophy,1,1,0,-1.0251113915979768
+spec_g120,PR - Happy Daze,B,The Doppler Shift - Atrophy,1,0,1,1.3005287528066996
+spec_g120,PR - Happy Daze,B,The Doppler Shift - Atrophy,0,1,1,-1.974932168292176
+spec_a5_mean,PR - Happy Daze,A,,1,1,1,1.3567990793274913
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,1,0,1.4067804801986936
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,0,1,0.4276755995489452
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,1,0,0,0.22537277079528098
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.9337373973306438
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,1,0,-1.9395567997788254
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,0,1,-2.7579784442715307
+spec_a5_mean,PR - Happy Daze,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.965150468705031
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,1,0,1.2556973981859418
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,0,1,0.8744848569741208
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,1,0,0,0.27038892155954874
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,1,1,-1.6990868013050138
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,1,0,-1.9596345264854846
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,0,1,-1.9896391837315652
+spec_a5_mean,PR - Happy Daze,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.1640348216441545
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,1,0,1.2604570085805595
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,0,1,0.020800386759540622
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,1,0,0,-0.1412638054540984
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,1,1,-3.447485429475003
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,1,0,-3.556609320366357
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,0,1,-3.296249356152331
+spec_a5_mean,PR - Happy Daze,A,Young Griffo - Blood To Bone,0,0,0,-3.4272485194337143
+spec_a5_mean,PR - Happy Daze,B,Traffic Experiment - Sirens,1,1,0,1.2791427026970088
+spec_a5_mean,PR - Happy Daze,B,Traffic Experiment - Sirens,1,0,1,0.2908242627888096
+spec_a5_mean,PR - Happy Daze,B,Traffic Experiment - Sirens,0,1,1,-3.096207202059672
+spec_a5_mean,PR - Happy Daze,B,James May - On The Line,1,1,0,1.5199873205006031
+spec_a5_mean,PR - Happy Daze,B,James May - On The Line,1,0,1,1.0426121953346437
+spec_a5_mean,PR - Happy Daze,B,James May - On The Line,0,1,1,-3.367640356544617
+spec_a5_mean,PR - Happy Daze,B,The Doppler Shift - Atrophy,1,1,0,1.1612352965763917
+spec_a5_mean,PR - Happy Daze,B,The Doppler Shift - Atrophy,1,0,1,0.9434150668345853
+spec_a5_mean,PR - Happy Daze,B,The Doppler Shift - Atrophy,0,1,1,-2.66903241794749
+spec_g120,Raft Monk - Tiring,A,,1,1,1,0.1804456580306389
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,1,1,0,-2.158318083238774
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,1,0,1,0.03837698763370622
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,1,0,0,-1.2634582748757812
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,0,1,1,-3.4961263759662238
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.4860432569473665
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.7477740912426938
+spec_g120,Raft Monk - Tiring,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.2445825392227596
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,1,1,0,-0.8741252982785656
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,1,0,1,-1.4744775974487203
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,1,0,0,-2.685330624151122
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,0,1,1,-2.628327446786897
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,0,1,0,-1.8692025948418796
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,0,0,1,-2.8038709779580584
+spec_g120,Raft Monk - Tiring,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.4636838545419146
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,1,1,0,-0.25832639906578786
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,1,0,1,-1.2152167104468286
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,1,0,0,-1.069119689713213
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,0,1,1,-3.4596258966312976
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,0,1,0,-2.9639890275216025
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,0,0,1,-3.7508242686066557
+spec_g120,Raft Monk - Tiring,A,Young Griffo - Blood To Bone,0,0,0,-3.4697904737236227
+spec_g120,Raft Monk - Tiring,B,Traffic Experiment - Sirens,1,1,0,-0.31671301375893374
+spec_g120,Raft Monk - Tiring,B,Traffic Experiment - Sirens,1,0,1,-3.0247683783812396
+spec_g120,Raft Monk - Tiring,B,Traffic Experiment - Sirens,0,1,1,-2.9338018135082504
+spec_g120,Raft Monk - Tiring,B,James May - On The Line,1,1,0,0.2587033686788529
+spec_g120,Raft Monk - Tiring,B,James May - On The Line,1,0,1,-0.5532014799359386
+spec_g120,Raft Monk - Tiring,B,James May - On The Line,0,1,1,-2.6084321115614233
+spec_g120,Raft Monk - Tiring,B,The Doppler Shift - Atrophy,1,1,0,-0.21592073600166622
+spec_g120,Raft Monk - Tiring,B,The Doppler Shift - Atrophy,1,0,1,-1.3754116139470576
+spec_g120,Raft Monk - Tiring,B,The Doppler Shift - Atrophy,0,1,1,-2.5796735750012036
+spec_g120,The Mountaineering Club - Mallory,A,,1,1,1,1.4580814602730667
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,1,1,0,1.3878568096668846
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,1,0,1,-2.427597096465764
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,1,0,0,-2.5343700238780418
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.2995449625410158
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.73546341830679
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.865109807868286
+spec_g120,The Mountaineering Club - Mallory,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.1986724674213125
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,1,1,0,0.6062136734149628
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,1,0,1,-2.8456097251406187
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,1,0,0,-3.4402445853584163
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,0,1,1,-1.124098640520349
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.520912229285711
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,0,0,1,-2.0715880297696456
+spec_g120,The Mountaineering Club - Mallory,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.447036994048274
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,1,1,0,1.2058091240448843
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,1,0,1,-2.850940472907038
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,1,0,0,-3.139364730826743
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,0,1,1,-1.7765809643848258
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,0,1,0,-1.7185345670046634
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,0,0,1,-2.8575144343123884
+spec_g120,The Mountaineering Club - Mallory,A,Young Griffo - Blood To Bone,0,0,0,-3.393416137745428
+spec_g120,The Mountaineering Club - Mallory,B,Traffic Experiment - Sirens,1,1,0,-0.15678903502486924
+spec_g120,The Mountaineering Club - Mallory,B,Traffic Experiment - Sirens,1,0,1,-1.7577650902645616
+spec_g120,The Mountaineering Club - Mallory,B,Traffic Experiment - Sirens,0,1,1,-0.33814424739925203
+spec_g120,The Mountaineering Club - Mallory,B,James May - On The Line,1,1,0,3.699474205589593
+spec_g120,The Mountaineering Club - Mallory,B,James May - On The Line,1,0,1,-2.615197947799619
+spec_g120,The Mountaineering Club - Mallory,B,James May - On The Line,0,1,1,-1.6371672309735248
+spec_g120,The Mountaineering Club - Mallory,B,The Doppler Shift - Atrophy,1,1,0,1.9652985691867793
+spec_g120,The Mountaineering Club - Mallory,B,The Doppler Shift - Atrophy,1,0,1,-2.9633086048260844
+spec_g120,The Mountaineering Club - Mallory,B,The Doppler Shift - Atrophy,0,1,1,-0.12732417360902334
+spec_g120,Actions - South Of The Water,A,,1,1,1,2.228782225122011
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,1,1,0,2.4270730858533622
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,1,0,1,1.958757699955789
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,1,0,0,2.1627371351509392
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.9301231143306863
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.4564140530412915
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.6220941625833583
+spec_g120,Actions - South Of The Water,A,Juliet_s Rescue - Heartbeats,0,0,0,-1.9771666490401505
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,1,1,0,-0.3618453833163847
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,1,0,1,-0.7869503563800853
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,1,0,0,-1.2507868149484453
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,0,1,1,-0.3355246588372186
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,0,1,0,-3.005387140194622
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,0,0,1,-1.967059607970748
+spec_g120,Actions - South Of The Water,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.2250551680947033
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,1,1,0,-0.9696996543662254
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,1,0,1,0.12519569507045591
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,1,0,0,-2.7261836570581743
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,0,1,1,-2.2752785145184444
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,0,1,0,-3.120577064642823
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,0,0,1,-2.1673131107313317
+spec_g120,Actions - South Of The Water,A,Young Griffo - Blood To Bone,0,0,0,-3.3492171291178088
+spec_g120,Actions - South Of The Water,B,Traffic Experiment - Sirens,1,1,0,1.3895244118233212
+spec_g120,Actions - South Of The Water,B,Traffic Experiment - Sirens,1,0,1,0.5162115438741
+spec_g120,Actions - South Of The Water,B,Traffic Experiment - Sirens,0,1,1,-1.2533371485974527
+spec_g120,Actions - South Of The Water,B,James May - On The Line,1,1,0,3.0806908770445105
+spec_g120,Actions - South Of The Water,B,James May - On The Line,1,0,1,3.9111955260666975
+spec_g120,Actions - South Of The Water,B,James May - On The Line,0,1,1,-0.2728469796281141
+spec_g120,Actions - South Of The Water,B,The Doppler Shift - Atrophy,1,1,0,2.0077892798879384
+spec_g120,Actions - South Of The Water,B,The Doppler Shift - Atrophy,1,0,1,3.3423199168598337
+spec_g120,Actions - South Of The Water,B,The Doppler Shift - Atrophy,0,1,1,-0.8691236721194707
+spec_g120,AvaLuna - Waterduct,A,,1,1,1,0.35193206827216067
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,1,1,0,-1.72524534675346
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,1,0,1,-0.40217077411485064
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,1,0,0,-1.347400040126412
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.8656804453160984
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.591911341200946
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.458790717519784
+spec_g120,AvaLuna - Waterduct,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.2037662959420823
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,1,1,0,-1.1766596810754373
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,1,0,1,-1.9815432743210033
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,1,0,0,-3.2548516128689404
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,0,1,1,-1.9955659202176055
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.93349905671989
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,0,0,1,-1.0929768566693907
+spec_g120,AvaLuna - Waterduct,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.474492335508903
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,1,1,0,-0.16962744197321472
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,1,0,1,-1.3885240230965006
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,1,0,0,-1.765196971214697
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,0,1,1,-1.9805433711832243
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,0,1,0,-2.817656814084338
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,0,0,1,-3.2488646702440604
+spec_g120,AvaLuna - Waterduct,A,Young Griffo - Blood To Bone,0,0,0,-3.458090444204825
+spec_g120,AvaLuna - Waterduct,B,Traffic Experiment - Sirens,1,1,0,-2.7736432761739285
+spec_g120,AvaLuna - Waterduct,B,Traffic Experiment - Sirens,1,0,1,-3.139543758195328
+spec_g120,AvaLuna - Waterduct,B,Traffic Experiment - Sirens,0,1,1,-0.5600661425265772
+spec_g120,AvaLuna - Waterduct,B,James May - On The Line,1,1,0,-0.9163563843337775
+spec_g120,AvaLuna - Waterduct,B,James May - On The Line,1,0,1,-0.112210323473
+spec_g120,AvaLuna - Waterduct,B,James May - On The Line,0,1,1,-1.6624312679321438
+spec_g120,AvaLuna - Waterduct,B,The Doppler Shift - Atrophy,1,1,0,-2.413623636709557
+spec_g120,AvaLuna - Waterduct,B,The Doppler Shift - Atrophy,1,0,1,-0.7821462904311883
+spec_g120,AvaLuna - Waterduct,B,The Doppler Shift - Atrophy,0,1,1,-0.2388745916311835
+fourier_sonics,Creepoid - OldTree,A,,1,1,1,0.13544964654872996
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,1,1,0,-5.168904756308878
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,1,0,1,-4.803934582735525
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,1,0,0,-2.298405372834438
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,0,1,1,-5.561829583162579
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,0,1,0,-2.355105185773283
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.8513631959965156
+fourier_sonics,Creepoid - OldTree,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.565394677676757
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,1,1,0,-9.976339362150926
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,1,0,1,-3.7016348987676957
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,1,0,0,-8.12385752714162
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,0,1,1,-7.6540565612929905
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,0,1,0,-5.410032807617264
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,0,0,1,-6.794643362377757
+fourier_sonics,Creepoid - OldTree,A,Triviul feat_ The Fiend - Widow,0,0,0,-6.24834491688479
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,1,1,0,-6.4501824360973155
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,1,0,1,-1.337403238351613
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,1,0,0,-7.453083489179175
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,0,1,1,-4.454303776355707
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,0,1,0,-4.437486673496517
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,0,0,1,-5.330462452185211
+fourier_sonics,Creepoid - OldTree,A,Young Griffo - Blood To Bone,0,0,0,-4.606740499528073
+fourier_sonics,Creepoid - OldTree,B,Traffic Experiment - Sirens,1,1,0,-5.732975465593783
+fourier_sonics,Creepoid - OldTree,B,Traffic Experiment - Sirens,1,0,1,-4.548381343199804
+fourier_sonics,Creepoid - OldTree,B,Traffic Experiment - Sirens,0,1,1,-3.873458119981582
+fourier_sonics,Creepoid - OldTree,B,James May - On The Line,1,1,0,-4.415972267874768
+fourier_sonics,Creepoid - OldTree,B,James May - On The Line,1,0,1,-3.160276646365581
+fourier_sonics,Creepoid - OldTree,B,James May - On The Line,0,1,1,-4.619590781383082
+fourier_sonics,Creepoid - OldTree,B,The Doppler Shift - Atrophy,1,1,0,-5.374220351246456
+fourier_sonics,Creepoid - OldTree,B,The Doppler Shift - Atrophy,1,0,1,-0.4896230050258647
+fourier_sonics,Creepoid - OldTree,B,The Doppler Shift - Atrophy,0,1,1,-3.3082256289624627
+spec_g120,Giselle - Moss,A,,1,1,1,0.2986749057212681
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,1,1,0,-2.5217753205001547
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,1,0,1,-1.4125568308676477
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,1,0,0,-1.0422222076813437
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,0,1,1,-3.873627885925995
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.753396474939694
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,0,0,1,-2.565242981671172
+spec_g120,Giselle - Moss,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.6028589981710115
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,1,1,0,-3.095039087999127
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,1,0,1,-1.7243548254870882
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,1,0,0,-3.2602434681551236
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,0,1,1,-1.6780967932078172
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.685396195874351
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,0,0,1,-2.1317030962540606
+spec_g120,Giselle - Moss,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.912799576810902
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,1,1,0,-2.4258768807322286
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,1,0,1,-2.1972329220143414
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,1,0,0,-2.4916999008909
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,0,1,1,-4.010253521096732
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,0,1,0,-3.894957038976622
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,0,0,1,-3.248261689452293
+spec_g120,Giselle - Moss,A,Young Griffo - Blood To Bone,0,0,0,-3.813364244993012
+spec_g120,Giselle - Moss,B,Traffic Experiment - Sirens,1,1,0,-3.2686942022704226
+spec_g120,Giselle - Moss,B,Traffic Experiment - Sirens,1,0,1,-1.0572794634197
+spec_g120,Giselle - Moss,B,Traffic Experiment - Sirens,0,1,1,-2.8067897101874353
+spec_g120,Giselle - Moss,B,James May - On The Line,1,1,0,-0.39606774368775277
+spec_g120,Giselle - Moss,B,James May - On The Line,1,0,1,0.6542855666910614
+spec_g120,Giselle - Moss,B,James May - On The Line,0,1,1,-3.057741857090525
+spec_g120,Giselle - Moss,B,The Doppler Shift - Atrophy,1,1,0,-2.545316551510758
+spec_g120,Giselle - Moss,B,The Doppler Shift - Atrophy,1,0,1,0.7489039080516503
+spec_g120,Giselle - Moss,B,The Doppler Shift - Atrophy,0,1,1,-0.6495748575234503
+fourier_sonics,Hollow Ground - Left Blind,A,,1,1,1,0.3037668672046126
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,1,1,0,-1.018165858082756
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,1,0,1,-2.415702811791641
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,1,0,0,-0.3416567397909102
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,0,1,1,-4.290778665426142
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.8333489984211777
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,0,0,1,-4.9492430888695305
+fourier_sonics,Hollow Ground - Left Blind,A,Juliet_s Rescue - Heartbeats,0,0,0,-4.511417926927289
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,1,1,0,-1.8671614151067866
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,1,0,1,-0.7408729987502354
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,1,0,0,-4.734326775445339
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,0,1,1,-5.637902784063462
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,0,1,0,-7.935105812149164
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,0,0,1,-5.666830522020659
+fourier_sonics,Hollow Ground - Left Blind,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.628825215516502
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,1,1,0,-3.8764050251185473
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,1,0,1,-2.4485056476675
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,1,0,0,-4.607077102594019
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,0,1,1,-2.510003765532546
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,0,1,0,-4.249365373438591
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,0,0,1,-2.851382058093573
+fourier_sonics,Hollow Ground - Left Blind,A,Young Griffo - Blood To Bone,0,0,0,-5.631688126477677
+fourier_sonics,Hollow Ground - Left Blind,B,Traffic Experiment - Sirens,1,1,0,-1.195721457019643
+fourier_sonics,Hollow Ground - Left Blind,B,Traffic Experiment - Sirens,1,0,1,-1.6535555228249508
+fourier_sonics,Hollow Ground - Left Blind,B,Traffic Experiment - Sirens,0,1,1,0.33209441861455835
+fourier_sonics,Hollow Ground - Left Blind,B,James May - On The Line,1,1,0,-1.9854525040916369
+fourier_sonics,Hollow Ground - Left Blind,B,James May - On The Line,1,0,1,-2.5418236059772514
+fourier_sonics,Hollow Ground - Left Blind,B,James May - On The Line,0,1,1,-3.80455946465518
+fourier_sonics,Hollow Ground - Left Blind,B,The Doppler Shift - Atrophy,1,1,0,-1.5672098408845998
+fourier_sonics,Hollow Ground - Left Blind,B,The Doppler Shift - Atrophy,1,0,1,-3.227042508529931
+fourier_sonics,Hollow Ground - Left Blind,B,The Doppler Shift - Atrophy,0,1,1,-4.387369563676167
+spec_g120,Meaxic - You Listen,A,,1,1,1,0.6102516897096858
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,1,1,0,-0.689556865031648
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,1,0,1,0.6190854776516079
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,1,0,0,-0.017576789366281435
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,0,1,1,-2.6270952595247676
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,0,1,0,-3.7482163637568777
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,0,0,1,-0.6273152005334195
+spec_g120,Meaxic - You Listen,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.780594610010604
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,1,1,0,-0.409392465217658
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,1,0,1,1.0296587148892178
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,1,0,0,-0.5773132783010033
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,0,1,1,-2.239839994737083
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.2827145625484593
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,0,0,1,-2.4677074196000715
+spec_g120,Meaxic - You Listen,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.1846646259981366
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,1,1,0,-1.8939526209780106
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,1,0,1,-0.9639355727720887
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,1,0,0,-2.0655656261829267
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,0,1,1,-1.665340193582134
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,0,1,0,-3.6157553131791627
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,0,0,1,-3.2282379596188404
+spec_g120,Meaxic - You Listen,A,Young Griffo - Blood To Bone,0,0,0,-3.5715391756506865
+spec_g120,Meaxic - You Listen,B,Traffic Experiment - Sirens,1,1,0,-1.5105380085750635
+spec_g120,Meaxic - You Listen,B,Traffic Experiment - Sirens,1,0,1,-2.337086258369397
+spec_g120,Meaxic - You Listen,B,Traffic Experiment - Sirens,0,1,1,-0.7433469673534493
+spec_g120,Meaxic - You Listen,B,James May - On The Line,1,1,0,1.5363090885326154
+spec_g120,Meaxic - You Listen,B,James May - On The Line,1,0,1,1.5044772855471713
+spec_g120,Meaxic - You Listen,B,James May - On The Line,0,1,1,-2.059218924695591
+spec_g120,Meaxic - You Listen,B,The Doppler Shift - Atrophy,1,1,0,0.8248820067671537
+spec_g120,Meaxic - You Listen,B,The Doppler Shift - Atrophy,1,0,1,1.8291818714643522
+spec_g120,Meaxic - You Listen,B,The Doppler Shift - Atrophy,0,1,1,-0.8358521735782468
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,,1,1,1,0.666596382789586
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,1,1,0,-0.26251894650036356
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,1,0,1,-1.3621795273109794
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,1,0,0,-6.195372635972339
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.3857303358485404
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,0,1,0,-4.197552148401731
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,0,0,1,-2.335466577440653
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Juliet_s Rescue - Heartbeats,0,0,0,-4.461440594523151
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,1,1,0,-8.711324736713156
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,1,0,1,0.1543385848284669
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,1,0,0,-4.771444869759133
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,0,1,1,-6.606588804072379
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,0,1,0,-5.373803642374609
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,0,0,1,-5.464834249113049
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Triviul feat_ The Fiend - Widow,0,0,0,-8.133411411351464
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,1,1,0,-6.516666470875405
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,1,0,1,-2.922462906305648
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,1,0,0,-6.485107373252403
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,0,1,1,-2.531787633803327
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,0,1,0,-6.017903304437516
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,0,0,1,-2.840369960398657
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,A,Young Griffo - Blood To Bone,0,0,0,-5.1009478049138615
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,Traffic Experiment - Sirens,1,1,0,-5.9558539655801095
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,Traffic Experiment - Sirens,1,0,1,-0.037461250386744305
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,Traffic Experiment - Sirens,0,1,1,-1.0293049324385177
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,James May - On The Line,1,1,0,-2.7188905841884825
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,James May - On The Line,1,0,1,-1.2262696130059203
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,James May - On The Line,0,1,1,-3.428492954332929
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,The Doppler Shift - Atrophy,1,1,0,-2.670345491401338
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,The Doppler Shift - Atrophy,1,0,1,-3.438335582364093
+fourier_sonics,Phre The Eon - Everybody_s Falling Apart,B,The Doppler Shift - Atrophy,0,1,1,-1.20673490479197
+spec_g120,Snowmine - Curfews,A,,1,1,1,0.625577415865569
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,1,1,0,1.4453253089284224
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,1,0,1,-0.05457825847800756
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,1,0,0,0.3856349965511105
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,0,1,1,-0.755749819901426
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,0,1,0,-1.8749353884144102
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,0,0,1,-1.3834273106578556
+spec_g120,Snowmine - Curfews,A,Juliet_s Rescue - Heartbeats,0,0,0,-2.2879674970454658
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,1,1,0,-1.5501763877203065
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,1,0,1,-0.6469789951371141
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,1,0,0,-0.8378577521261776
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,0,1,1,-1.4334510698351446
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.094464108987176
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,0,0,1,-1.9249480255100329
+spec_g120,Snowmine - Curfews,A,Triviul feat_ The Fiend - Widow,0,0,0,-1.4440922472571718
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,1,1,0,0.6516859919139232
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,1,0,1,-0.04422682068021588
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,1,0,0,0.35522556113441844
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,0,1,1,-0.34123679979184446
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,0,1,0,-1.9984390040223237
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,0,0,1,-2.1139952675812137
+spec_g120,Snowmine - Curfews,A,Young Griffo - Blood To Bone,0,0,0,-2.978192115015173
+spec_g120,Snowmine - Curfews,B,Traffic Experiment - Sirens,1,1,0,-0.5414582297736057
+spec_g120,Snowmine - Curfews,B,Traffic Experiment - Sirens,1,0,1,-2.7129230443147248
+spec_g120,Snowmine - Curfews,B,Traffic Experiment - Sirens,0,1,1,-0.8500543359895523
+spec_g120,Snowmine - Curfews,B,James May - On The Line,1,1,0,0.9820536670657267
+spec_g120,Snowmine - Curfews,B,James May - On The Line,1,0,1,-1.049243704282185
+spec_g120,Snowmine - Curfews,B,James May - On The Line,0,1,1,-1.0835131018283755
+spec_g120,Snowmine - Curfews,B,The Doppler Shift - Atrophy,1,1,0,-0.1381901795049755
+spec_g120,Snowmine - Curfews,B,The Doppler Shift - Atrophy,1,0,1,-1.8216146954834795
+spec_g120,Snowmine - Curfews,B,The Doppler Shift - Atrophy,0,1,1,-0.18262020992302522
+spec_a5_mean,Steven Clark - Bounty,A,,1,1,1,0.06779405030478401
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,1,1,0,-1.9357382908315452
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,1,0,1,-0.9762320518036293
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,1,0,0,-2.6947347509225645
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,0,1,1,0.408343203413571
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,0,1,0,-1.7731391831371714
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,0,0,1,-0.9320020691360121
+spec_a5_mean,Steven Clark - Bounty,A,Juliet_s Rescue - Heartbeats,0,0,0,-3.0369886248381697
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,1,1,0,-2.471735246952904
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,1,0,1,-1.9331481029626805
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,1,0,0,-3.1054644738237402
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,0,1,1,-0.35696518341873823
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,0,1,0,-2.0092549179447072
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,0,0,1,-1.5922030935353724
+spec_a5_mean,Steven Clark - Bounty,A,Triviul feat_ The Fiend - Widow,0,0,0,-2.7100659473029363
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,1,1,0,-2.448417428448485
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,1,0,1,-0.6375872665617547
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,1,0,0,-2.387626908950447
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,0,1,1,-0.4661330665146506
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,0,1,0,-2.7287368427102714
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,0,0,1,-1.1040206595787079
+spec_a5_mean,Steven Clark - Bounty,A,Young Griffo - Blood To Bone,0,0,0,-2.6077594556338
+spec_a5_mean,Steven Clark - Bounty,B,Traffic Experiment - Sirens,1,1,0,-1.3671716266217069
+spec_a5_mean,Steven Clark - Bounty,B,Traffic Experiment - Sirens,1,0,1,-1.8468762362759923
+spec_a5_mean,Steven Clark - Bounty,B,Traffic Experiment - Sirens,0,1,1,-0.23188236719951788
+spec_a5_mean,Steven Clark - Bounty,B,James May - On The Line,1,1,0,-1.1339707116218982
+spec_a5_mean,Steven Clark - Bounty,B,James May - On The Line,1,0,1,-0.3740258080969676
+spec_a5_mean,Steven Clark - Bounty,B,James May - On The Line,0,1,1,-0.46876062139134644
+spec_a5_mean,Steven Clark - Bounty,B,The Doppler Shift - Atrophy,1,1,0,-0.9093928384484565
+spec_a5_mean,Steven Clark - Bounty,B,The Doppler Shift - Atrophy,1,0,1,0.1482854262290167
+spec_a5_mean,Steven Clark - Bounty,B,The Doppler Shift - Atrophy,0,1,1,0.2627923051713332
+fourier_sonics,Titanium - Haunted Age,A,,1,1,1,1.8657025260476385
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,1,1,0,5.76967443574076
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,1,0,1,5.805334667885904
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,1,0,0,8.742547173208035
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,0,1,1,-5.194561016195059
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,0,1,0,-4.047275090698714
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,0,0,1,-6.660039957272461
+fourier_sonics,Titanium - Haunted Age,A,Juliet_s Rescue - Heartbeats,0,0,0,-1.4925192314763376
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,1,1,0,1.6089962355192993
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,1,0,1,4.744431307245397
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,1,0,0,1.3231875020804809
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,0,1,1,-5.743532731233764
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,0,1,0,-5.867135471983116
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,0,0,1,-8.25043299500884
+fourier_sonics,Titanium - Haunted Age,A,Triviul feat_ The Fiend - Widow,0,0,0,-7.1243671619514854
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,1,1,0,1.0944176578392661
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,1,0,1,4.8240568809431155
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,1,0,0,1.6074186743121344
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,0,1,1,-3.9909312684549514
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,0,1,0,-5.449288894412075
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,0,0,1,-2.624247477990709
+fourier_sonics,Titanium - Haunted Age,A,Young Griffo - Blood To Bone,0,0,0,-4.925390704089596
+fourier_sonics,Titanium - Haunted Age,B,Traffic Experiment - Sirens,1,1,0,2.813363542657262
+fourier_sonics,Titanium - Haunted Age,B,Traffic Experiment - Sirens,1,0,1,3.3525886919480477
+fourier_sonics,Titanium - Haunted Age,B,Traffic Experiment - Sirens,0,1,1,-1.4194819284982472
+fourier_sonics,Titanium - Haunted Age,B,James May - On The Line,1,1,0,3.426027274759146
+fourier_sonics,Titanium - Haunted Age,B,James May - On The Line,1,0,1,5.469564249953158
+fourier_sonics,Titanium - Haunted Age,B,James May - On The Line,0,1,1,-5.579390055074065
+fourier_sonics,Titanium - Haunted Age,B,The Doppler Shift - Atrophy,1,1,0,2.006371486073313
+fourier_sonics,Titanium - Haunted Age,B,The Doppler Shift - Atrophy,1,0,1,2.7297496507277335
+fourier_sonics,Titanium - Haunted Age,B,The Doppler Shift - Atrophy,0,1,1,-3.7482912444979752
+ast60,Motor Tapes - Shore,A,,1,1,1,0.6877439888936415
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,1,1,0,2.7626949784415777
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,1,0,1,-9.75000000611972
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,1,0,0,-7.710937497784594
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,0,1,1,-10.281249995166085
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,0,1,0,-7.34374990994065
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,0,0,1,-11.343749928459353
+ast60,Motor Tapes - Shore,A,Juliet_s Rescue - Heartbeats,0,0,0,-10.828124986276226
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,1,1,0,4.781247193643015
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,1,0,1,-10.343750059465037
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,1,0,0,-6.4160156643027415
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,0,1,1,-7.927734413317355
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,0,1,0,-11.05859370292346
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,0,0,1,-10.582031250154035
+ast60,Motor Tapes - Shore,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.496093704984736
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,1,1,0,5.3984424732565
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,1,0,1,-1.9770508811669067
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,1,0,0,5.187512641823238
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,0,1,1,-11.820312560339106
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,0,1,0,-11.144531207719899
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,0,0,1,-11.582031162592807
+ast60,Motor Tapes - Shore,A,Young Griffo - Blood To Bone,0,0,0,-10.664062478599739
+ast60,Motor Tapes - Shore,B,Traffic Experiment - Sirens,1,1,0,-9.13281245473721
+ast60,Motor Tapes - Shore,B,Traffic Experiment - Sirens,1,0,1,-4.892578185171699
+ast60,Motor Tapes - Shore,B,Traffic Experiment - Sirens,0,1,1,-11.828125007915556
+ast60,Motor Tapes - Shore,B,James May - On The Line,1,1,0,-9.843749959819913
+ast60,Motor Tapes - Shore,B,James May - On The Line,1,0,1,-6.0781250781258835
+ast60,Motor Tapes - Shore,B,James May - On The Line,0,1,1,-7.54101567428348
+ast60,Motor Tapes - Shore,B,The Doppler Shift - Atrophy,1,1,0,-9.851562541381856
+ast60,Motor Tapes - Shore,B,The Doppler Shift - Atrophy,1,0,1,-4.367187466035231
+ast60,Motor Tapes - Shore,B,The Doppler Shift - Atrophy,0,1,1,-6.621093746873374
+ast60,Angela Thomas Wade - Milk Cow Blues,A,,1,1,1,1.3374021526535207
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,1,1,0,-5.212890645221165
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,1,0,1,-6.650390633097706
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,1,0,0,-9.597656231398267
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,0,1,1,-3.9755858973722367
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,0,1,0,-7.2031249930638115
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,0,0,1,-8.00195323515634
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Juliet_s Rescue - Heartbeats,0,0,0,-10.140625063720323
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,1,1,0,-7.7734375089717265
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,1,0,1,-4.7656248750631205
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,1,0,0,-10.500000018475085
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,0,1,1,-6.285156191239615
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,0,1,0,-9.968750036203835
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,0,0,1,-8.902343776136355
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Triviul feat_ The Fiend - Widow,0,0,0,-10.937500025507322
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,1,1,0,-4.6455078027027445
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,1,0,1,2.159179709455317
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,1,0,0,-4.343749999448699
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,0,1,1,-9.300781174941351
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,0,1,0,-10.519531288680168
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,0,0,1,-9.238281290193662
+ast60,Angela Thomas Wade - Milk Cow Blues,A,Young Griffo - Blood To Bone,0,0,0,-10.457031254575123
+ast60,Angela Thomas Wade - Milk Cow Blues,B,Traffic Experiment - Sirens,1,1,0,-11.304687426538441
+ast60,Angela Thomas Wade - Milk Cow Blues,B,Traffic Experiment - Sirens,1,0,1,2.3300784234038416
+ast60,Angela Thomas Wade - Milk Cow Blues,B,Traffic Experiment - Sirens,0,1,1,-7.480468855206478
+ast60,Angela Thomas Wade - Milk Cow Blues,B,James May - On The Line,1,1,0,-9.421874937642032
+ast60,Angela Thomas Wade - Milk Cow Blues,B,James May - On The Line,1,0,1,4.294918513784973
+ast60,Angela Thomas Wade - Milk Cow Blues,B,James May - On The Line,0,1,1,-4.0068359026355385
+ast60,Angela Thomas Wade - Milk Cow Blues,B,The Doppler Shift - Atrophy,1,1,0,-11.441406337856138
+ast60,Angela Thomas Wade - Milk Cow Blues,B,The Doppler Shift - Atrophy,1,0,1,3.4257810686886416
+ast60,Angela Thomas Wade - Milk Cow Blues,B,The Doppler Shift - Atrophy,0,1,1,-4.9062499648597635
+ast60,Clara Berry And Wooldog - Stella,A,,1,1,1,5.078126293504779
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,1,1,0,-6.3964843413288675
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,1,0,1,-5.855468782335026
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,1,0,0,-10.191406185681922
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,0,1,1,-5.626953103661347
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,0,1,0,-8.236328147287011
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,0,0,1,-10.750000006185791
+ast60,Clara Berry And Wooldog - Stella,A,Juliet_s Rescue - Heartbeats,0,0,0,-11.421874991919992
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,1,1,0,-9.86718751820988
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,1,0,1,-6.214843643802468
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,1,0,0,-11.457031293581247
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,0,1,1,-5.636718814289727
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,0,1,0,-9.851562541381856
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,0,0,1,-9.718750031878848
+ast60,Clara Berry And Wooldog - Stella,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.410156202002668
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,1,1,0,-8.052734429771414
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,1,0,1,-3.644531245480836
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,1,0,0,-8.929687558618223
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,0,1,1,-9.109375010109103
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,0,1,0,-10.90234361399469
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,0,0,1,-9.308593721452187
+ast60,Clara Berry And Wooldog - Stella,A,Young Griffo - Blood To Bone,0,0,0,-10.90234361399469
+ast60,Clara Berry And Wooldog - Stella,B,Traffic Experiment - Sirens,1,1,0,-10.828124986276226
+ast60,Clara Berry And Wooldog - Stella,B,Traffic Experiment - Sirens,1,0,1,-5.40234380239646
+ast60,Clara Berry And Wooldog - Stella,B,Traffic Experiment - Sirens,0,1,1,-7.140624933426874
+ast60,Clara Berry And Wooldog - Stella,B,James May - On The Line,1,1,0,-9.359375140438171
+ast60,Clara Berry And Wooldog - Stella,B,James May - On The Line,1,0,1,5.13282321891264
+ast60,Clara Berry And Wooldog - Stella,B,James May - On The Line,0,1,1,2.49804698872941
+ast60,Clara Berry And Wooldog - Stella,B,The Doppler Shift - Atrophy,1,1,0,-11.460937447047645
+ast60,Clara Berry And Wooldog - Stella,B,The Doppler Shift - Atrophy,1,0,1,3.15625060627415
+ast60,Clara Berry And Wooldog - Stella,B,The Doppler Shift - Atrophy,0,1,1,3.7197255806788596
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,,1,1,1,4.949223767919936
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,1,1,0,5.042959707728611
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,1,0,1,-3.6064452575247072
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,1,0,0,-6.359374973941639
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,0,1,1,-8.904296882414057
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,0,1,0,-8.960937459282029
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,0,0,1,-10.007812512714384
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Juliet_s Rescue - Heartbeats,0,0,0,-10.941406378019582
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,1,1,0,6.699169599299437
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,1,0,1,-5.765624968638261
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,1,0,0,-9.613281329037397
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,0,1,1,-7.888671902003052
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,0,1,0,-10.37109379213923
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,0,0,1,-9.460937528437876
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.226562466855455
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,1,1,0,-1.9653320929112579
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,1,0,1,7.535254599983151
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,1,0,0,7.574107027962278
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,0,1,1,-11.031250000821395
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,0,1,0,-11.210937422148703
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,0,0,1,-11.152343731376325
+ast60,Clara Berry And Wooldog - Waltz For My Victims,A,Young Griffo - Blood To Bone,0,0,0,-10.61328123237397
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,Traffic Experiment - Sirens,1,1,0,-4.185546865559336
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,Traffic Experiment - Sirens,1,0,1,4.406249312083557
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,Traffic Experiment - Sirens,0,1,1,-8.730468760293338
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,James May - On The Line,1,1,0,-6.484374875162986
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,James May - On The Line,1,0,1,8.632659996999443
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,James May - On The Line,0,1,1,-3.833007887709099
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,The Doppler Shift - Atrophy,1,1,0,-9.777343816278435
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,The Doppler Shift - Atrophy,1,0,1,9.261435459771038
+ast60,Clara Berry And Wooldog - Waltz For My Victims,B,The Doppler Shift - Atrophy,0,1,1,-4.246093658826601
+ast60,Hop Along - Sister Cities,A,,1,1,1,5.50196610091738
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,1,1,0,-6.060546954686745
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,1,0,1,-5.636718814289727
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,1,0,0,-9.718750031878848
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,0,1,1,-1.759765507751855
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,0,1,0,-7.2011718133186475
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,0,0,1,-9.589843766903224
+ast60,Hop Along - Sister Cities,A,Juliet_s Rescue - Heartbeats,0,0,0,-11.296874945679999
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,1,1,0,-6.20507807649017
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,1,0,1,-5.357421903347249
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,1,0,0,-8.95703128998136
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,0,1,1,-4.620117218258063
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,0,1,0,-10.42578125377016
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,0,0,1,-9.433593699132041
+ast60,Hop Along - Sister Cities,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.363281258979566
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,1,1,0,-0.08007809318040493
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,1,0,1,5.722665985861278
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,1,0,0,-2.759765539919304
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,0,1,1,-6.519531296861591
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,0,1,0,-10.558593799347328
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,0,0,1,-7.177734350866036
+ast60,Hop Along - Sister Cities,A,Young Griffo - Blood To Bone,0,0,0,-10.812499970310766
+ast60,Hop Along - Sister Cities,B,Traffic Experiment - Sirens,1,1,0,-11.226562466855455
+ast60,Hop Along - Sister Cities,B,Traffic Experiment - Sirens,1,0,1,-2.020507856218102
+ast60,Hop Along - Sister Cities,B,Traffic Experiment - Sirens,0,1,1,3.253905516188871
+ast60,Hop Along - Sister Cities,B,James May - On The Line,1,1,0,-9.066406253483564
+ast60,Hop Along - Sister Cities,B,James May - On The Line,1,0,1,7.033146875544572
+ast60,Hop Along - Sister Cities,B,James May - On The Line,0,1,1,2.6044923146643733
+ast60,Hop Along - Sister Cities,B,The Doppler Shift - Atrophy,1,1,0,-11.578124958680013
+ast60,Hop Along - Sister Cities,B,The Doppler Shift - Atrophy,1,0,1,8.355600150824921
+ast60,Hop Along - Sister Cities,B,The Doppler Shift - Atrophy,0,1,1,2.2353511130068657
+ast60,Leaf - Wicked,A,,1,1,1,7.244241890686428
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,1,1,0,2.293944832934808
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,1,0,1,-0.2066193877407297
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,1,0,0,-6.916015648198351
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,0,1,1,-5.121093868704779
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,0,1,0,-7.929687490147995
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,0,0,1,-8.177734435075516
+ast60,Leaf - Wicked,A,Juliet_s Rescue - Heartbeats,0,0,0,-10.83203124426226
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,1,1,0,7.244241890686428
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,1,0,1,-0.5493164857449097
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,1,0,0,-6.208984349629796
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,0,1,1,-5.607421943813263
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,0,1,0,-10.40625003172291
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,0,0,1,-8.199218867613846
+ast60,Leaf - Wicked,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.050781169962985
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,1,1,0,6.085947129728178
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,1,0,1,7.638646668286947
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,1,0,0,7.197228332916798
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,0,1,1,-8.470703149515577
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,0,1,0,-11.195312483941231
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,0,0,1,-7.80468745836104
+ast60,Leaf - Wicked,A,Young Griffo - Blood To Bone,0,0,0,-10.906250024844805
+ast60,Leaf - Wicked,B,Traffic Experiment - Sirens,1,1,0,1.59716786791547
+ast60,Leaf - Wicked,B,Traffic Experiment - Sirens,1,0,1,6.662127698297915
+ast60,Leaf - Wicked,B,Traffic Experiment - Sirens,0,1,1,-7.808593757962833
+ast60,Leaf - Wicked,B,James May - On The Line,1,1,0,-3.8466797535976935
+ast60,Leaf - Wicked,B,James May - On The Line,1,0,1,8.4608996215308
+ast60,Leaf - Wicked,B,James May - On The Line,0,1,1,-2.8466797157948904
+ast60,Leaf - Wicked,B,The Doppler Shift - Atrophy,1,1,0,-7.259765660337218
+ast60,Leaf - Wicked,B,The Doppler Shift - Atrophy,1,0,1,8.275206174708366
+ast60,Leaf - Wicked,B,The Doppler Shift - Atrophy,0,1,1,1.4702151527237204
+ast60,Secret Mountains - High Horse,A,,1,1,1,4.558586800382485
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,1,1,0,-10.375000011266396
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,1,0,1,-5.976562435085708
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,1,0,0,-11.804687519245839
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,0,1,1,7.863312399770236
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,0,1,0,-7.697265623997823
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,0,0,1,-3.33789066250626
+ast60,Secret Mountains - High Horse,A,Juliet_s Rescue - Heartbeats,0,0,0,-11.11718749474629
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,1,1,0,-11.312500086730305
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,1,0,1,-5.671875047155437
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,1,0,0,-11.808593702896564
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,0,1,1,-5.101562430259706
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,0,1,0,-9.921875004586713
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,0,0,1,-8.951171902449671
+ast60,Secret Mountains - High Horse,A,Triviul feat_ The Fiend - Widow,0,0,0,-11.191406295864878
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,1,1,0,-10.332031125679633
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,1,0,1,3.5488303145343933
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,1,0,0,-10.238281300837745
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,0,1,1,3.636720547597892
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,0,1,0,-11.046874958293294
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,0,0,1,2.4150393304558095
+ast60,Secret Mountains - High Horse,A,Young Griffo - Blood To Bone,0,0,0,-10.7226562859156
+ast60,Secret Mountains - High Horse,B,Traffic Experiment - Sirens,1,1,0,-11.941406291072402
+ast60,Secret Mountains - High Horse,B,Traffic Experiment - Sirens,1,0,1,-2.215820290497542
+ast60,Secret Mountains - High Horse,B,Traffic Experiment - Sirens,0,1,1,-4.0361327586358655
+ast60,Secret Mountains - High Horse,B,James May - On The Line,1,1,0,-10.445312485778054
+ast60,Secret Mountains - High Horse,B,James May - On The Line,1,0,1,5.035160496959884
+ast60,Secret Mountains - High Horse,B,James May - On The Line,0,1,1,10.225321211191826
+ast60,Secret Mountains - High Horse,B,The Doppler Shift - Atrophy,1,1,0,-12.140625045823654
+ast60,Secret Mountains - High Horse,B,The Doppler Shift - Atrophy,1,0,1,5.320296652609415
+ast60,Secret Mountains - High Horse,B,The Doppler Shift - Atrophy,0,1,1,9.906853889629424
