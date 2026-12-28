@@ -1,0 +1,1451 @@
+[
+ {
+  "file": {
+   "name": "052948.mp3"
+  },
+  "heard_s": [
+   50.5714375,
+   170.5714375
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.9677047729492188,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.2366480728837045
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 2.122760442046615
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.9183704771978398
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.4188007678576344
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 2.0694799373089126
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.15187331208682447
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.4501881039350522
+      }
+     ],
+     "top": [
+      "200-500 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 14,
+      "better": 4,
+      "drop": 6.6275425438798745,
+      "others_drop": 4.843760107040904
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 200-500 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 14 of 16."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.39160892367362976,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.09183630347251892,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.10392960160970688,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "052948"
+ },
+ {
+  "file": {
+   "name": "093078.mp3"
+  },
+  "heard_s": [
+   42.5395625,
+   162.5395625
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.791416347026825,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.29965386315511733
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.827806006350872
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": -0.1775865619816977
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.5753321319663675
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 2.3287268335108515
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.5572059517921275
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.510232978822003
+      }
+     ],
+     "top": [
+      "2000-3500 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 10,
+      "better": 4,
+      "drop": 5.288354011973888,
+      "others_drop": 1.989788216491895
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 2000-3500 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 10 of 16."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.07892370223999023,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.5911865830421448,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.23588280870272013
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.9119684484865391
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.11086306947053555
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": -0.16569367569782487
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 1.4201781917195855
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.7643213403747261
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.17062272901395248
+      }
+     ],
+     "top": [
+      "200-500 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 14,
+      "better": 4,
+      "drop": 2.999479918426052,
+      "others_drop": 1.6874708443716036
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 200-500 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 14 of 16."
+    ]
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.3371378481388092,
+    "flagged": false
+   }
+  ],
+  "summary": "2 of 4 open detectors flag this song: SpecTTTra gamma 120 s, SpecTTTra alpha 5 s.",
+  "item": "093078"
+ },
+ {
+  "file": {
+   "name": "137202.mp3"
+  },
+  "heard_s": [
+   18.6766875,
+   138.6766875
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.10429304838180542,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.5888389945030212,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.4064559900689734
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.3659426284492048
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.7243559681667305
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.9198276519874213
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.16381074028939316
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.15729722012937467
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.81745542847493
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "5000-8000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 15,
+      "better": 1,
+      "drop": 2.0103844367870765,
+      "others_drop": 2.511778891896174
+     },
+     "clear": false
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "No range of frequencies stands out: swapping the strongest one lowers the score no more than swapping others."
+    ]
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.12239255756139755,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.07569966465234756,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra alpha 120 s.",
+  "item": "137202"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.6635269522666931,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.2606971749059039
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.49137186356499046
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 1.5451579959670896
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": -0.1593653730800899
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.8174329821383273
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.9420037286393057
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.25013343866005106
+      }
+     ],
+     "top": [
+      "500-1000 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 15,
+      "better": 4,
+      "drop": 4.220618872354494,
+      "others_drop": 2.499176946813617
+     },
+     "clear": true
+    },
+    "stems_score": 0.6634790897369385,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 0.8909598150451123
+      },
+      {
+       "name": "drums",
+       "effect": 2.7872820131536833
+      },
+      {
+       "name": "vocals",
+       "effect": 0.06588647932407289
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 7,
+      "better": 4,
+      "drop": 3.9489574196703074,
+      "others_drop": 1.8317459400327456
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 500-1000 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 15 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 7 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.2935319244861603,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.7883090972900391,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.6109073386674495
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.6668870936294503
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.5438028921333694
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.3451529145234485
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.5104193640681328
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.8991273053780986
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.34597063376288395
+      }
+     ],
+     "top": [
+      "200-500 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 12,
+      "better": 3,
+      "drop": 2.8128113667687193,
+      "others_drop": 2.1748648219270246
+     },
+     "clear": true
+    },
+    "stems_score": 0.7883362770080566,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.073869391004115
+      },
+      {
+       "name": "drums",
+       "effect": 3.188070583730421
+      },
+      {
+       "name": "vocals",
+       "effect": -0.06117153355175075
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 2,
+      "better": 4,
+      "drop": 4.030175794987216,
+      "others_drop": 0.8343016395236698
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 200-500 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 12 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 2 of 8."
+    ]
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.31471487879753113,
+    "flagged": false
+   }
+  ],
+  "summary": "2 of 4 open detectors flag this song: SpecTTTra gamma 120 s, SpecTTTra alpha 5 s.",
+  "item": "PR - Happy Daze"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.542507529258728,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.3499956604982574
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.4448642038582394
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.9353914207042038
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.7783818031524412
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.4185616133081968
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.4627844126957217
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.25142406810026496
+      }
+     ],
+     "top": [
+      "500-1000 Hz",
+      "1000-2000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 15,
+      "better": 3,
+      "drop": 2.6841550731168224,
+      "others_drop": 2.0636954351837185
+     },
+     "clear": true
+    },
+    "stems_score": 0.5425251126289368,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.08500188231605
+      },
+      {
+       "name": "drums",
+       "effect": 1.4397493440702385
+      },
+      {
+       "name": "vocals",
+       "effect": 0.7211824410301365
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 7,
+      "better": 4,
+      "drop": 2.6199996868318673,
+      "others_drop": 1.6784994081237126
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 500-1000 Hz and 1000-2000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 15 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 7 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.0823439434170723,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.238443061709404,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.1496955007314682,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "Raft Monk - Tiring"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.8293083906173706,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.24490044871290273
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.4493029616317902
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.9651033031879266
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 1.0738987856300624
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 1.24799211224285
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.9120750116576792
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.344425499201148
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 13,
+      "better": 4,
+      "drop": 5.390201391785884,
+      "others_drop": 3.2602963278820356
+     },
+     "clear": true
+    },
+    "stems_score": 0.8293687701225281,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 2.336682386600204
+      },
+      {
+       "name": "drums",
+       "effect": 1.5068575817432097
+      },
+      {
+       "name": "vocals",
+       "effect": 0.7891692789316391
+      }
+     ],
+     "top": [
+      "bass"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 8,
+      "better": 3,
+      "drop": 4.466391504983384,
+      "others_drop": 3.2812420994486358
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 13 of 16.",
+     "The stem that pushed it up most: bass. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 8 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.060842517763376236,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.39713796973228455,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.23662042617797852,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "The Mountaineering Club - Mallory"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.9043968319892883,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.3101024871300254
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.851856762461652
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.5663380755386508
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.5396825609200447
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 1.206083062772772
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.5781440584354347
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.16296878172134596
+      }
+     ],
+     "top": [
+      "2000-3500 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 3,
+      "others_tries": 16,
+      "others_cleared": 11,
+      "better": 3,
+      "drop": 4.0186166270858905,
+      "others_drop": 3.3425255708361847
+     },
+     "clear": true
+    },
+    "stems_score": 0.9044175744056702,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 2.1591031377058663
+      },
+      {
+       "name": "drums",
+       "effect": 2.54825248680084
+      },
+      {
+       "name": "vocals",
+       "effect": 0.6124447215836858
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 5,
+      "better": 4,
+      "drop": 3.937369632483901,
+      "others_drop": 2.5050440032151466
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 2000-3500 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 3 of 4 tries. With other frequencies swapped, in 11 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 5 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.21968059241771698,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.32047736644744873,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.16010932624340057,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "Actions - South Of The Water"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.6025882959365845,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.07229162850235422
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 1.1303564802968586
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 1.5071571127137486
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.4076259653075134
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.9030689666688007
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.0839102987057434
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.5754522634038
+      }
+     ],
+     "top": [
+      "200-500 Hz",
+      "500-1000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 12,
+      "better": 4,
+      "drop": 3.692772063604818,
+      "others_drop": 2.2508703674969412
+     },
+     "clear": true
+    },
+    "stems_score": 0.6025309562683105,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.4472633965888353
+      },
+      {
+       "name": "drums",
+       "effect": 1.2185605491889013
+      },
+      {
+       "name": "vocals",
+       "effect": 0.8393057792878591
+      }
+     ],
+     "top": [
+      "bass"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 8,
+      "better": 3,
+      "drop": 2.869723811797991,
+      "others_drop": 2.63839645947216
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 200-500 Hz and 500-1000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 12 of 16.",
+     "The stem that pushed it up most: bass. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 8 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.10918134450912476,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.12348084896802902,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.061110302805900574,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "AvaLuna - Waterduct"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.5081471800804138,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.25359852888020484
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.7376038401839654
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 1.6679171962963806
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": -0.8489046812481812
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 1.371829665426149
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.5913011051626715
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.26544348282619146
+      }
+     ],
+     "top": [
+      "500-1000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 16,
+      "better": 4,
+      "drop": 3.280994313237739,
+      "others_drop": 2.744805071953109
+     },
+     "clear": true
+    },
+    "stems_score": 0.5080268383026123,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.1243400784864064
+      },
+      {
+       "name": "drums",
+       "effect": 1.3951343379945431
+      },
+      {
+       "name": "vocals",
+       "effect": 0.5054728797213666
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 8,
+      "better": 4,
+      "drop": 3.056523172049018,
+      "others_drop": 2.526757612228605
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 500-1000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 16 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 8 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.13279370963573456,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.1470905840396881,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.06934726983308792,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "Giselle - Moss"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.6286427974700928,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.1305672712942135
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 1.3076492749301698
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.2356580425893286
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 0.421356589577612
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.8660006554647763
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.5889455345966266
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.05566506290954017
+      }
+     ],
+     "top": [
+      "200-500 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 14,
+      "better": 3,
+      "drop": 2.776938150878842,
+      "others_drop": 1.9955742189573842
+     },
+     "clear": true
+    },
+    "stems_score": 0.6286551356315613,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 0.5958873698039316
+      },
+      {
+       "name": "drums",
+       "effect": 1.5658411110899126
+      },
+      {
+       "name": "vocals",
+       "effect": 1.4563796867632381
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 7,
+      "better": 3,
+      "drop": 2.2761123192606387,
+      "others_drop": 1.9652639152517593
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 200-500 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 14 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 7 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.11946264654397964,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.22603553533554077,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.08358106762170792,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "Meaxic - You Listen"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.6370552182197571,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.32232631329351874
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": -0.017703631398212138
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.6344953146172152
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 1.5876382337714858
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.05665321451953782
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.8544972080319159
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.09281248656163951
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 14,
+      "better": 3,
+      "drop": 3.4405754507186113,
+      "others_drop": 2.1210325332444295
+     },
+     "clear": true
+    },
+    "stems_score": 0.637077271938324,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.901192233407092
+      },
+      {
+       "name": "drums",
+       "effect": 1.1677875394044808
+      },
+      {
+       "name": "vocals",
+       "effect": 0.5439275195510997
+      }
+     ],
+     "top": [
+      "bass"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 7,
+      "better": 4,
+      "drop": 2.7291331936699366,
+      "others_drop": 1.7990190626106615
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 1000-2000 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 14 of 16.",
+     "The stem that pushed it up most: bass. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 7 of 8."
+    ]
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.05367535725235939,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.18138696253299713,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.14454852044582367,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra gamma 120 s.",
+  "item": "Snowmine - Curfews"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.20035183429718018,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.05568421632051468,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.5087910294532776,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.355809662382336
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.4164260950195377
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": -0.04908730305387841
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 1.4198705975240884
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 0.5175961304939186
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 0.18965081646563756
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": -0.20759377849794491
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 13,
+      "better": 4,
+      "drop": 2.7534134336663803,
+      "others_drop": 0.964302245370655
+     },
+     "clear": true
+    },
+    "stems_score": 0.5087422728538513,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 1.0947831864950255
+      },
+      {
+       "name": "drums",
+       "effect": 0.388389870319759
+      },
+      {
+       "name": "vocals",
+       "effect": 1.4318656872416582
+      }
+     ],
+     "top": [
+      "vocals"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 8,
+      "better": 4,
+      "drop": 2.2808868140998575,
+      "others_drop": 1.318706105676182
+     },
+     "clear": true
+    },
+    "text": [
+     "The score is close to the limit of 0.5. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.",
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 13 of 16.",
+     "The stem that pushed it up most: vocals. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 8 of 8."
+    ]
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.11000112444162369,
+    "flagged": false
+   }
+  ],
+  "summary": "1 of 4 open detectors flag this song: SpecTTTra alpha 5 s.",
+  "item": "Steven Clark - Bounty"
+ }
+]

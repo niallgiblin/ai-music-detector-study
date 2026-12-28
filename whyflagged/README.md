@@ -1,7 +1,7 @@
 # WhyFlagged
 
 Your song was called AI and it isn't? This tool looks for things in the file that make AI-music detectors go wrong, and explains each one.
-**It gives no AI score.** It comes out of [a study of open detectors](../README.md).
+**It gives no AI score of its own.** It comes out of [a study of open detectors](../README.md).
 
 - **In the browser:** open [`web/index.html`](../web/index.html) and drop files in. Nothing is uploaded, and it works offline.
 - **On the command line:** `pip install ./whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
@@ -10,6 +10,7 @@ Your song was called AI and it isn't? This tool looks for things in the file tha
 whyflagged scan song.wav                                   # findings in the terminal
 whyflagged scan my_album/ --html report.html --json report.json
 whyflagged compare dry.wav processed.wav --html diff.html  # what did this plugin add?
+whyflagged explain song.wav --stems my_stems/              # which frequencies or stem set an open detector off?
 ```
 
 Inside this repository it also runs without installing: `.venv/bin/python -m whyflagged scan song.wav`.
@@ -23,6 +24,34 @@ Inside this repository it also runs without installing: `.venv/bin/python -m why
 | Regular combs in the highs | Neural decoders and stem separators leave evenly spaced peaks. So do mains hum and held synth notes, so the tool tells them apart where it can |
 | Where in the song a decoder comb shows up | Finds a section, loop or sample that went through a decoder |
 | Loudness, peaks, clipping | Mostly sound-quality notes |
+
+## Explain a flag
+
+`scan` looks at the file. `explain` asks the detectors: it runs the four open SpecTTTra models, and for each one that flags the song it swaps parts of the song for ordinary human music and scores it again.
+The parts whose removal lowers the score most are what the detector reacted to.
+
+```bash
+pip install "sonics @ git+https://github.com/awsaf49/sonics@9156ffa"   # the detectors (MIT), not included
+whyflagged explain song.wav                                            # by frequency
+whyflagged explain song.wav --stems my_stems/ --html why.html          # and by stem: a folder with 2 to 8 files that add up to the song
+whyflagged explain song.wav --music my_other_songs/                    # swap in 6 or more of your own songs instead
+```
+
+- It listens to 120 s of the song. It needs ffmpeg.
+- It checks itself: four songs that had no part in the answer are swapped in, and it tells you how often that removed the flag, for the blamed parts and for others. If the blamed parts do no better, it says that nothing stands out.
+- `--ast` also asks a 60 s transformer. It is a 700 MB download, takes about 3 minutes per song, and its authors state no licence.
+- The twelve songs it swaps in are free to share, under CC BY: [credits](assets/music/CREDITS.md).
+
+**How far to trust it.** Tested on 22 false flags of human songs, one of which did not come back, with music that had no part in the answer:
+
+| Swapped for other music | Flags | Score fell further than with other parts | Flag gone: blamed / other parts |
+| --- | ---: | ---: | ---: |
+| The two blamed frequency ranges | 21 | 20 of 21 | 99% / 83% |
+| The blamed stem | 16 | 16 of 16 | 100% / 77% |
+
+- **Swapping almost anything removes most flags.** The answer ranks the parts. It does not prove that one part alone is to blame.
+- **Other replacement music can give another answer.** Against an earlier test with different songs, the strongest range was the same in 13 of 21 flags and the strongest stem in 11 of 16.
+- **It explains open detectors only,** and a flag can hang on details nobody hears. Details: [Stage E](../STAGE_E_EXPLAIN.md).
 
 ## How far to trust the comb test
 
@@ -67,7 +96,7 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 - **No comb is not proof of a human.** See the misses above. It also named nothing in 86 Splice Variations, which are made by AI. A 1% speed change is enough to hide a decoder.
 - **One processed stem in a full mix is hit and miss.** It found half of the Seed-VC vocals and none of the BigVGAN ones. In an earlier test, a guitar that had been through EnCodec stayed hidden.
 - **It knows a few decoder families only,** and it says "unidentified" for the rest.
-- **It does not explain most ordinary false flags.** Open detectors flagged 26 of 195 human songs in the study. This tool had a warning for none of them ([Stage E](../STAGE_E_EXPLAIN.md)).
+- **It does not explain most ordinary false flags.** Open detectors flagged 26 of 195 human songs in the study. `scan` had a warning for none of them. `explain` is made for those ([above](#explain-a-flag)).
 - **It says nothing about any company's detector.** Only open ones were tested.
 
 ## Optional second opinion
@@ -76,9 +105,9 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 
 ## Licence and patents
 
-The tool is [MIT-licensed](LICENSE) and contains no trained weights and no code from the detectors it was tested against.
+The code is [MIT-licensed](LICENSE) and contains no trained weights and no code from the detectors it was tested against. The songs in `assets/music` keep [their own licences](assets/music/CREDITS.md).
 **The licence does not cover other people's patents.** Deezer has applied for two patents on detecting synthetic music. The applications were published in June 2026, and I have not read the claims.
-This tool only describes a file and does not classify it as AI. If you plan to sell something built on the comb test, get advice first.
+`scan` and `compare` only describe a file and do not classify it as AI. `explain` runs classifiers made by others. If you plan to sell something built on the comb test, get advice first.
 
 ## For developers
 

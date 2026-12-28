@@ -21,9 +21,9 @@ Updated 28 Dec 2026 after completing Stages A–D, two follow-ups to Stage D and
 
 [Stage E](STAGE_E_EXPLAIN.md) showed that WhyFlagged warns about none of the 26 human songs that open detectors flag, and that swapping parts can explain such flags by frequency range and stem.
 
-1. **Add `whyflagged explain` to the command line,** for frequency and stems. It needs replacement music that may be redistributed.
-2. **Measure how often 16-bit rounding or dither flips a verdict.** It did for two songs, found by accident.
-3. **Try it on songs that a distributor really rejected.**
+1. **`whyflagged explain`: done, 28 Dec 2026.** It passed its test on 22 flags, by frequency and by stem.
+2. **Measure how often inaudible changes flip a verdict:** 16-bit rounding, dither, the choice of resampler. They did for two songs, found by accident.
+3. **Try `explain` on songs that a distributor really rejected.**
 
 ## Remaining optional tests that require your accounts or hardware
 

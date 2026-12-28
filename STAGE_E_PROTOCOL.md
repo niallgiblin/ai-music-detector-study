@@ -48,3 +48,28 @@ A flag is called **local** if swapping its top 3 windows clears it for at least 
   Time keeps the Hadamard design. There the two runs agreed better with it (top 3 windows shared 50% against 39%), though neither repeats well for this detector.
 - **28 Dec 2026, before any `ast60` time or band run and before check 3 was looked at:** `ast60` gets 16-bit audio, as in the stored scores. In full precision one of its eight flags disappears:
   "Motor Tapes - Shore" scores 0.10, and 0.67 once rounded to 16 bits. The stem swaps for `ast60` were redone for this reason. The other four detectors keep full precision, which matches their stored scores.
+
+## The command `whyflagged explain`: rules for the replacement music and its test
+
+Written 28 Dec 2026, after the results above and before any shipped song was chosen or used.
+
+**Music that may be shipped.** Neither MUSDB nor most FMA songs may be redistributed, so the donors are replaced.
+From the FMA catalogue: licence CC BY or CC0 in the catalogue *and* in the file's own tag, at least 150 s long, not among the study's songs, one song per artist, in a seeded random order.
+Candidates by genre: rock 8, pop 6, hip-hop 5, folk 5, electronic 5, international 4, jazz 3. Each becomes a 60 s mono excerpt at 16 kHz.
+An excerpt qualifies if, as shipped, it scores at most 0.2 on the four SpecTTTra models, `ast60` and `fourier_sonics`.
+The first to qualify are taken: rock 3, pop 2, hip-hop 2, folk 2, electronic 2, and 1 international or jazz. The last rock, pop, hip-hop and folk song only check the answer, the other eight compute it.
+
+**Stems.** There is no redistributable set of stems. The command swaps a stem for ordinary *full* music at the same level, which was not tested above.
+
+**Test.** The 28 flags again, through the command's own code (its own resampling and loudness), with the shipped music:
+
+1. The flags come back: each score within 0.05 of the stored one. Any that fall under 0.5 are reported and left out.
+2. Bands: swapping the top 2 for the four check songs lowers the log-odds more than swapping random pairs (one-sided Wilcoxon, p < 0.05, Holm over 2 and 3).
+3. Stems: the same for the top stem against the other stems.
+
+A split that fails is left out of the command. Agreement with the first version (same top band, same top stem) is reported.
+
+- **28 Dec 2026, before any shipped song was used:** the catalogue and the files often disagree about the licence. Of the first 36 candidates that the catalogue links to CC BY, only 8 say CC BY in their own tag, 7 of them with a link; most of the others say NonCommercial or NoDerivatives there.
+  I do not know which is current, so both must agree, as planned. To find enough songs, the tags of up to 60 songs per genre are now read first, and the songs whose licences agree are taken in the same seeded order.
+  No pop song had agreeing licences, so its two places go to rock (now 4) and international or jazz (now 2). The check songs are the last rock, hip-hop, folk and international one.
+- **28 Dec 2026, before the command's test was run:** the command does not offer the Fourier detector, because WhyFlagged carries no trained weights. The test therefore covers the 22 flags of SpecTTTra and `ast60`, 17 of them with stems.

@@ -1,0 +1,122 @@
+[
+ {
+  "file": "01-rock.ogg",
+  "title": "Natron Is My Blood",
+  "artist": "AmortE",
+  "genre": "Rock",
+  "licence": "https://creativecommons.org/licenses/by/3.0/nl/",
+  "source": "http://freemusicarchive.org/music/AmortE/Under_The_Pall_I_Smell_The_Past/01_Natron_Is_My_Blood_64kb",
+  "fma_id": 36691,
+  "use": "swap"
+ },
+ {
+  "file": "02-rock.ogg",
+  "title": "Living in Darkness",
+  "artist": "The Zombie Dandies",
+  "genre": "Rock",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "http://freemusicarchive.org/music/The_Zombie_Dandies/Lo-Fi_Heroes/The_Zombie_Dandies_-_Lo-Fi_Heroes_-_07_Living_in_Darkness",
+  "fma_id": 147382,
+  "use": "swap"
+ },
+ {
+  "file": "03-rock.ogg",
+  "title": "The Wind Is Rising",
+  "artist": "Pipe Choir",
+  "genre": "Rock",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "http://freemusicarchive.org/music/Pipe_Choir/Pipe_Choir/The_Wind_Is_Rising",
+  "fma_id": 129965,
+  "use": "swap"
+ },
+ {
+  "file": "04-hip-hop.ogg",
+  "title": "Roy",
+  "artist": "JBlanked",
+  "genre": "Hip-Hop",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "http://freemusicarchive.org/music/J_Blanked_On_This_Beat/Horizon_1091/JBlanked_-_03_-_Roy",
+  "fma_id": 155066,
+  "use": "swap"
+ },
+ {
+  "file": "05-folk.ogg",
+  "title": "Greensleeves",
+  "artist": "Howie Mitchell & Charlotte Williams",
+  "genre": "Folk",
+  "licence": "https://creativecommons.org/licenses/by/3.0/us/",
+  "source": "http://freemusicarchive.org/music/Howie_Mitchell__Charlotte_Williams/Howie__Charlotte_Williams_11-14-58/Track_1-Greensleeves",
+  "fma_id": 73170,
+  "use": "swap"
+ },
+ {
+  "file": "06-electronic.ogg",
+  "title": "Ad Astra",
+  "artist": "Remain",
+  "genre": "Electronic",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "http://freemusicarchive.org/music/Remain/Remain/04-remain_-_ad_astra-ms",
+  "fma_id": 141872,
+  "use": "swap"
+ },
+ {
+  "file": "07-electronic.ogg",
+  "title": "Scape from the city",
+  "artist": "Rolemusic",
+  "genre": "Electronic",
+  "licence": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "http://freemusicarchive.org/music/Rolemusic/gigs_n_contest/rolemusic_-_gigs_n_contest_-_04_Scape_from_the_city",
+  "fma_id": 91622,
+  "use": "swap"
+ },
+ {
+  "file": "08-international.ogg",
+  "title": "-Misket",
+  "artist": "Turku, Nomads of the Silk Road",
+  "genre": "International",
+  "licence": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "http://freemusicarchive.org/music/Turku_Nomads_of_the_Silk_Road/Alleys_of_Istanbul/06_-Misket",
+  "fma_id": 134933,
+  "use": "swap"
+ },
+ {
+  "file": "09-rock.ogg",
+  "title": "LIQUID SKULLS",
+  "artist": "voyageurs",
+  "genre": "Rock",
+  "licence": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "http://freemusicarchive.org/music/voyageurs/Alien_Iverson/VOYAGEURS_-_ALIEN_IVERSON_-_03_LIQUID_SKULLS",
+  "fma_id": 42787,
+  "use": "check"
+ },
+ {
+  "file": "10-hip-hop.ogg",
+  "title": "galerie de portraits remix",
+  "artist": "WatFatMan",
+  "genre": "Hip-Hop",
+  "licence": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "http://freemusicarchive.org/music/WatFatMan/COMEDIE_HUMAINE/galerie_de_portraits_remix",
+  "fma_id": 11922,
+  "use": "check"
+ },
+ {
+  "file": "11-folk.ogg",
+  "title": "Holly And The Ivy",
+  "artist": "Three Jolly Rogues",
+  "genre": "Folk",
+  "licence": "https://creativecommons.org/licenses/by/3.0/us/",
+  "source": "http://freemusicarchive.org/music/Three_Jolly_Rogues/Three_Jolly_Rogues/HollyBearsABerry",
+  "fma_id": 91788,
+  "use": "check"
+ },
+ {
+  "file": "12-international.ogg",
+  "title": "El Juego",
+  "artist": "Javomarin",
+  "genre": "International",
+  "licence": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "http://freemusicarchive.org/music/Javomarin/~/El_Juego",
+  "fma_id": 61478,
+  "use": "check"
+ }
+]

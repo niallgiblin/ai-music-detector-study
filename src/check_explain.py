@@ -4,6 +4,7 @@
     python src/check_explain.py run <detector>... [time] [bands]   effects, known-answer hybrids and the swap test; results/stage_e/<detector>_<axis>_{effects,hybrids,swaps}.csv
     python src/check_explain.py stems [detector]   the same for drums, bass and vocals of the MUSDB songs
     python src/check_explain.py summary | habit | coverage
+    python src/check_explain.py tool spec | ast | summary      the `whyflagged explain` command on the same flags, with the music it ships
 """
 import os
 for v in ("OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS"): os.environ.setdefault(v, "1")
@@ -167,8 +168,39 @@ def coverage():
     for n, g in (("flagged", t[t.n_flags > 0]), ("not flagged", t[t.n_flags == 0])): print(f"{n}: {len(g)} human songs, a warning for {(g.caution != '').sum()}, nothing at all for {((g.caution == '') & (g['info'] == '')).sum()}")
 
 
+TOOL = {"spec_g120": "spec_g120", "spec_a120": "spec_a120", "spec_a5_mean": "spec_a5", "ast60": "ast60"}
+def tool(part):
+    """`whyflagged explain` itself, from files on disk, on the flags of SpecTTTra (part "spec") or ast60 (part "ast"), with the music it ships."""
+    import json, soundfile as sf; from whyflagged import explain as X; t0 = time.time(); fl = cast()["flagged"]; dets = ["ast60"] if part == "ast" else [d for d in TOOL if d != "ast60"]; out = []
+    for _, r in fl[(fl[dets] > .5).any(axis=1)].iterrows():
+        song, stems = M.DATA / "fma/test" / f"{r['item']}.mp3", None
+        if r.cond == "musdb":
+            h = AUD / "tool" / f"{zlib.crc32(r['item'].encode()):08x}"; stems = h / "stems"; song = h / "mix.flac"
+            if not song.exists(): stems.mkdir(parents=True, exist_ok=True); q = {s: stem(r["item"], s) / 4 for s in STEMS}; [sf.write(stems / f"{s}.flac", y, M.SR, subtype="PCM_24") for s, y in q.items()]; sf.write(song, sum(q.values()), M.SR, subtype="PCM_24")
+        q = X.explain(song, stems, ast=part == "ast"); q["item"] = r["item"]; out.append(q); print(r["item"], [(d["id"], round(d["score"], 3)) for d in q["detectors"] if d["flagged"]], f"{time.time() - t0:.0f}s", flush=True)
+        (OUT / f"tool_{part}.json").write_text(json.dumps(out, indent=1))
+    print("tool", part, "DONE", f"{time.time() - t0:.0f}s")
+
+
+def tool_summary():
+    import json; from scipy.stats import wilcoxon; from statsmodels.stats.multitest import multipletests
+    fl = cast()["flagged"].set_index("item"); old = pd.read_csv(M.ROOT / "results/stage_e_flags.csv"); S = pd.read_csv(M.ROOT / "results/stage_e_stems.csv"); rows = []
+    for part in ("spec", "ast"):
+        for q in json.loads((OUT / f"tool_{part}.json").read_text()):
+            for det, id in TOOL.items():
+                if fl.loc[q["item"], det] <= .5 or (det == "ast60") != (part == "ast"): continue
+                d = next(v for v in q["detectors"] if v["id"] == id); r = dict(detector=det, item=q["item"], stored=fl.loc[q["item"], det], score=d["score"], stems_score=d.get("stems_score"))
+                for k in ("bands", "stems"):
+                    if k in d: c = d[k]["check"]; r |= {f"{k}_top": " + ".join(d[k]["top"]), f"{k}_first": max(d[k]["parts"], key=lambda p: p["effect"])["name"], f"{k}_drop": c["drop"], f"{k}_others": c["others_drop"], f"{k}_cleared": c["cleared"] / c["tries"], f"{k}_others_cleared": c["others_cleared"] / c["others_tries"], f"{k}_clear": d[k]["clear"]}
+                o = old[(old.detector == det) & (old["item"] == q["item"]) & (old.axis == "bands")]; r["bands_before"] = o.top.iloc[0].split(", ")[0]; s = S[(S.detector == det) & (S["item"] == q["item"])]; r["stems_before"] = s.loc[s.effect.idxmax(), "part"] if len(s) else None; rows.append(r)
+    t = pd.DataFrame(rows); t.to_csv(M.ROOT / "results/stage_e_tool.csv", index=False); print(t.drop(columns=["bands_before", "stems_before"]).round(2).to_string()); g = (t.score - t.stored).abs(); print(f"\n1. {len(t)} flags, largest difference {g.max():.3f}, over 0.05: {(g > .05).sum()}, lost: {(t.score <= .5).sum()}"); P = []
+    for k in ("bands", "stems"): q = t[t[f"{k}_drop"].notna()]; P.append(wilcoxon(q[f"{k}_drop"], q[f"{k}_others"], alternative="greater").pvalue); print(f"{k}: {len(q)} flags, drop {q[k + '_drop'].mean():.2f} against {q[k + '_others'].mean():.2f}, better in {(q[k + '_drop'] > q[k + '_others']).sum()}, cleared {q[k + '_cleared'].mean():.0%} against {q[k + '_others_cleared'].mean():.0%}, says clear {q[k + '_clear'].astype(bool).sum()}, same first part as before {(q[k + '_first'].str.replace(' Hz', '') == q[k + '_before'].str.replace(' Hz', '')).sum()}")
+    print("Holm p:", dict(zip(("bands", "stems"), multipletests(P, method="holm")[1])))
+
+
 if __name__ == "__main__":
     do = sys.argv[1]
+    if do == "tool": tool_summary() if sys.argv[2] == "summary" else tool(sys.argv[2])
     if do == "coverage": coverage()
     if do == "habit": habit()
     if do == "summary": summary()

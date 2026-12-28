@@ -1,5 +1,6 @@
 """whyflagged scan <file or folder>... [--html report.html] [--json report.json] [--sonics]
-whyflagged compare before.wav after.wav [--html ...] [--json ...]"""
+whyflagged compare before.wav after.wav [--html ...] [--json ...]
+whyflagged explain song.wav [--stems folder] [--music folder] [--ast] [--html ...] [--json ...]"""
 import argparse, json, os, pathlib, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
@@ -46,11 +47,23 @@ def show(r):
     if "sonics" in r: print("  SONICS SpecTTTra (MIT weights), share of 5 s windows called AI: " + ", ".join(f"{k} {v:.0%}" for k, v in r["sonics"].items()) + "\n      One open model's opinion. In the study it flagged up to 22% of human clips of guitar alone.")
 
 
+def show_explained(q):
+    a, b = q["heard_s"]; print(f"\n{q['file']['name']}  (listened to {F.clock(a)}-{F.clock(b)})\n{q['summary']}")
+    for d in q["detectors"]:
+        print(f"\n  {MARK['caution' if d['flagged'] else 'ok']} {d['name']}: {d['score']:.2f}" + (", flagged" if d["flagged"] else ""))
+        for t in d.get("text", []): print("      " + t)
+        for k in ("bands", "stems"):
+            if k in d: w = max(len(p["name"]) for p in d[k]["parts"]); m = max(abs(p["effect"]) for p in d[k]["parts"]) or 1; print(*("      " + p["name"].rjust(w) + f" {p['effect']:+5.1f} " + ("#" if p["effect"] > 0 else "-") * round(abs(p["effect"]) / m * 24) for p in d[k]["parts"]), sep="\n")
+    print("\nBars: how far each part moves the score, in log-odds. # pushes towards AI, - towards human.\n" + F.texts()["explain_note"])
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="whyflagged", description="Measures what could make an AI-music detector flag a file, and explains it. Gives no AI score."); p.add_argument("--version", action="version", version=__version__); sub = p.add_subparsers(dest="do", required=True)
     s = sub.add_parser("scan", help="look at files or folders"); s.add_argument("paths", nargs="+", type=pathlib.Path); s.add_argument("--sonics", action="store_true", help="also run the open SpecTTTra models, if the sonics package is installed")
     c = sub.add_parser("compare", help="what did a processing step change?"); c.add_argument("before", type=pathlib.Path); c.add_argument("after", type=pathlib.Path)
-    for q in (s, c): q.add_argument("--html", type=pathlib.Path, help="write a report to open in a browser"); q.add_argument("--json", type=pathlib.Path, help="write the measurements")
+    e = sub.add_parser("explain", help="which frequencies or stems made an open detector flag a song?"); e.add_argument("song", type=pathlib.Path); e.add_argument("--stems", type=pathlib.Path, help="folder with the stems of this song"); e.add_argument("--music", type=pathlib.Path, help="folder with 6 or more songs of your own to swap in, instead of the ones that come with the tool")
+    e.add_argument("--ast", action="store_true", help="also ask the 60 s transformer (700 MB download, about 3 minutes a song, no licence stated by its authors)"); e.add_argument("--all", action="store_true", help="explain the detectors that did not flag the song too")
+    for q in (s, c, e): q.add_argument("--html", type=pathlib.Path, help="write a report to open in a browser"); q.add_argument("--json", type=pathlib.Path, help="write the measurements")
     a = p.parse_args(argv); code = 0
     if a.do == "scan":
         files = [(f, a.sonics, str(f.relative_to(d))) if d.is_dir() else (f, a.sonics, f.name if len({p.name for p in a.paths}) == len(a.paths) else str(f)) for d in a.paths for f in (sorted(q for q in d.rglob("*") if q.suffix.lower() in AUDIO and not q.name.startswith(".")) if d.is_dir() else [d])]
@@ -64,6 +77,11 @@ def main(argv=None):
             if "error" in r: print("could not read " + r["error"], file=sys.stderr); code = 1
         data = dict(tool="whyflagged", version=__version__, results=good)
         if not good: return 1
+    elif a.do == "explain":
+        from . import explain as E
+        try: q = E.explain(a.song, a.stems, a.music, a.ast, a.all, lambda t: print(t + " ...", file=sys.stderr, flush=True))
+        except Exception as x: print(f"could not explain: {x}", file=sys.stderr); return 1
+        show_explained(q); data = dict(tool="whyflagged", version=__version__, **q)
     else:
         try: q = compare(a.before, a.after)
         except Exception as e: print(f"could not compare: {e}", file=sys.stderr); return 1

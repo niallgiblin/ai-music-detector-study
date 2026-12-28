@@ -1,0 +1,875 @@
+[
+ {
+  "file": {
+   "name": "075692.mp3"
+  },
+  "heard_s": [
+   14.4645,
+   134.4645
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.029903065413236618,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.01959829218685627,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.07943057268857956,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.01615741290152073,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.8155999779701233,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.5393880422056129
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.4516602888482184
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": -0.3664553387883978
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 1.9591465583931875
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 6.3492022264228964
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.1848961415856902
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 1.5063484186978873
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 14,
+      "better": 4,
+      "drop": 9.531738485919785,
+      "others_drop": 6.863675655161417
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 14 of 16."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "075692"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.3505733609199524,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.044863514602184296,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.3583935499191284,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.1817292422056198,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.18039526045322418,
+    "flagged": false
+   }
+  ],
+  "summary": "None of the 5 open detectors flags this song, so there is nothing to explain.",
+  "item": "Motor Tapes - Shore"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.04036470875144005,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.05492227524518967,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.05201295018196106,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.020769327878952026,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.8090497255325317,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.2561849294900694
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 1.5156249296828168
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.029296924456385764
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 3.685058468026272
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 4.073649012994758
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.1333820160510324
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 0.888020805114394
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 15,
+      "better": 4,
+      "drop": 12.33837858503112,
+      "others_drop": 7.235364499747037
+     },
+     "clear": true
+    },
+    "stems_score": 0.8083699941635132,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 2.249660819626185
+      },
+      {
+       "name": "drums",
+       "effect": 3.7343691262974987
+      },
+      {
+       "name": "vocals",
+       "effect": 5.071634375008599
+      }
+     ],
+     "top": [
+      "vocals"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 4,
+      "better": 4,
+      "drop": 10.615234656063329,
+      "others_drop": 2.6384165851291836
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 15 of 16.",
+     "The stem that pushed it up most: vocals. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 4 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Angela Thomas Wade - Milk Cow Blues"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.1125471368432045,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.07012563198804855,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.1510912925004959,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.09267807006835938,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.9947289824485779,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.8583983229758071
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": -0.2922363564554257
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.8522970270528618
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 5.180830969438073
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 3.053387544093924
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 3.604333635264844
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 2.1206055068273084
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "3500-5000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 15,
+      "better": 4,
+      "drop": 14.606457780104577,
+      "others_drop": 12.344571218104525
+     },
+     "clear": true
+    },
+    "stems_score": 0.9947289824485779,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 6.691534580732252
+      },
+      {
+       "name": "drums",
+       "effect": 4.635965909738317
+      },
+      {
+       "name": "vocals",
+       "effect": 3.491359693578745
+      }
+     ],
+     "top": [
+      "bass"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 7,
+      "better": 4,
+      "drop": 14.139660966171373,
+      "others_drop": 11.950692965123867
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 3500-5000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 15 of 16.",
+     "The stem that pushed it up most: bass. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 7 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Clara Berry And Wooldog - Stella"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.3521280288696289,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.04801621288061142,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.20572443306446075,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.05742662027478218,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.9928091764450073,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.7805593649278874
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.6792104745193486
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.2171202398940757
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 1.9397535178723941
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 3.8079424170187273
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 4.091470828972818
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 5.110164412861421
+      }
+     ],
+     "top": [
+      "3500-5000 Hz",
+      "5000-8000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 12,
+      "better": 4,
+      "drop": 12.966520606076717,
+      "others_drop": 8.91911933274419
+     },
+     "clear": true
+    },
+    "stems_score": 0.9928231239318848,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 3.748534314847828
+      },
+      {
+       "name": "drums",
+       "effect": 10.333983081184105
+      },
+      {
+       "name": "vocals",
+       "effect": 0.3637724527728411
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 6,
+      "better": 4,
+      "drop": 13.941895372481742,
+      "others_drop": 9.476984581868889
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 3500-5000 Hz and 5000-8000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 12 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 6 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Clara Berry And Wooldog - Waltz For My Victims"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.04467158019542694,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.021635491400957108,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.09667404741048813,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.01919865608215332,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.9968641400337219,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": -0.4867350124557713
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.5192083241200868
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.4993449195385225
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 5.552243662418391
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 6.05956928848525
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.4710257875937234
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 2.2844238305885542
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 12,
+      "better": 4,
+      "drop": 15.980461055784799,
+      "others_drop": 10.05677679372266
+     },
+     "clear": true
+    },
+    "stems_score": 0.996870219707489,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 4.628044703193154
+      },
+      {
+       "name": "drums",
+       "effect": 5.263563097721574
+      },
+      {
+       "name": "vocals",
+       "effect": 5.636210147405238
+      }
+     ],
+     "top": [
+      "vocals"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 6,
+      "better": 4,
+      "drop": 16.396470293218126,
+      "others_drop": 8.545384347457126
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 12 of 16.",
+     "The stem that pushed it up most: vocals. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 6 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Hop Along - Sister Cities"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.16639463603496552,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.06927814334630966,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.06695094704627991,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.02029641531407833,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.9992916584014893,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.06510384739000408
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 1.3833118973684464
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": -0.13869367712780165
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 2.9392622255522682
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 6.074205346316894
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.988255834488754
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 5.077799786542468
+      }
+     ],
+     "top": [
+      "2000-3500 Hz",
+      "5000-8000 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 11,
+      "better": 4,
+      "drop": 18.44328172170608,
+      "others_drop": 10.65315710724908
+     },
+     "clear": true
+    },
+    "stems_score": 0.9992903470993042,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 2.4384812219079905
+      },
+      {
+       "name": "drums",
+       "effect": 10.193309102149165
+      },
+      {
+       "name": "vocals",
+       "effect": 4.084054638378063
+      }
+     ],
+     "top": [
+      "drums"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 2,
+      "better": 4,
+      "drop": 15.072778578157827,
+      "others_drop": 4.015088608408906
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 2000-3500 Hz and 5000-8000 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 11 of 16.",
+     "The stem that pushed it up most: drums. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 2 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Leaf - Wicked"
+ },
+ {
+  "file": {
+   "name": "mix.flac"
+  },
+  "heard_s": [
+   0.0,
+   120.0
+  ],
+  "detectors": [
+   {
+    "id": "spec_g120",
+    "name": "SpecTTTra gamma 120 s",
+    "score": 0.1869654506444931,
+    "flagged": false
+   },
+   {
+    "id": "spec_a120",
+    "name": "SpecTTTra alpha 120 s",
+    "score": 0.06311242282390594,
+    "flagged": false
+   },
+   {
+    "id": "spec_a5",
+    "name": "SpecTTTra alpha 5 s",
+    "score": 0.10004764795303345,
+    "flagged": false
+   },
+   {
+    "id": "spec_g5",
+    "name": "SpecTTTra gamma 5 s",
+    "score": 0.0650559663772583,
+    "flagged": false
+   },
+   {
+    "id": "ast60",
+    "name": "AST 60 s",
+    "score": 0.9901592135429382,
+    "flagged": true,
+    "bands": {
+     "parts": [
+      {
+       "name": "0-200 Hz",
+       "effect": 0.2613931647896878
+      },
+      {
+       "name": "200-500 Hz",
+       "effect": 0.12564995733046405
+      },
+      {
+       "name": "500-1000 Hz",
+       "effect": 0.457358124600628
+      },
+      {
+       "name": "1000-2000 Hz",
+       "effect": 3.9220385311938286
+      },
+      {
+       "name": "2000-3500 Hz",
+       "effect": 6.458659148852811
+      },
+      {
+       "name": "3500-5000 Hz",
+       "effect": 1.007162102409803
+      },
+      {
+       "name": "5000-8000 Hz",
+       "effect": 2.5164388466788052
+      }
+     ],
+     "top": [
+      "1000-2000 Hz",
+      "2000-3500 Hz"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 16,
+      "others_cleared": 12,
+      "better": 4,
+      "drop": 15.119142612566568,
+      "others_drop": 8.854649982713745
+     },
+     "clear": true
+    },
+    "stems_score": 0.9901401400566101,
+    "stems": {
+     "parts": [
+      {
+       "name": "bass",
+       "effect": 5.385314691521673
+      },
+      {
+       "name": "drums",
+       "effect": 1.4260435739252915
+      },
+      {
+       "name": "vocals",
+       "effect": 7.442547482050829
+      }
+     ],
+     "top": [
+      "vocals"
+     ],
+     "check": {
+      "tries": 4,
+      "cleared": 4,
+      "others_tries": 8,
+      "others_cleared": 6,
+      "better": 4,
+      "drop": 15.7031244876056,
+      "others_drop": 8.215132482840573
+     },
+     "clear": true
+    },
+    "text": [
+     "The frequencies that pushed it up most: 1000-2000 Hz and 2000-3500 Hz. With those swapped for other music, the flag was gone in 4 of 4 tries. With other frequencies swapped, in 12 of 16.",
+     "The stem that pushed it up most: vocals. With it swapped for other music, the flag was gone in 4 of 4 tries. With the other stems swapped, in 6 of 8."
+    ]
+   }
+  ],
+  "summary": "1 of 5 open detectors flag this song: AST 60 s.",
+  "item": "Secret Mountains - High Horse"
+ }
+]

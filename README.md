@@ -3,7 +3,7 @@
 A paired test of open AI-music detectors on real guitar playing. The same takes go through a conventional amp simulator and through
 Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is the only thing that changes.
 
-> **Status, 28 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E, on explaining false flags, is a working prototype.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
+> **Status, 28 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E explains false flags, and is built into WhyFlagged as `whyflagged explain`.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Answers
 
@@ -26,11 +26,12 @@ The study above asks about neural guitar amps. Five later stages widen it:
 | [B: studio tools](STAGE_B_TOOLCHAIN.md) | Do other tools get human music flagged: LSTM amps, stem separators, voice changers, plain effects? | **Some do.** LSTM amps do not. HTDemucs stems do on one of nine detectors, and a held synth chord on two. Voice conversion was not flagged significantly more, but leaves the clearest mark. |
 | [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. |
 | [D: mastering, tuning & 2025–2026 AI](STAGE_D_PRODUCER_TOOLS.md) | Do automated mastering or vocal pitch correction get human music flagged — and do 2024 detectors still catch Suno v4.5–v5.5, modern Udio, and ACE-Step 3.5B? | **Mastering: no significant increase**, even when mastered to a Suno v5.5 reference. **Pitch correction: yes, on one of nine detectors** (6.7% of mixes flagged untouched, 11.9% after natural tuning, 14.1% after hard Auto-Tune). **Modern AI:** `SpecTTTra` collapses to `0-18%` on Suno v4.5–v5.5 (still `90-95%` on v3.5 in the same file format), and `lofcz`/`fourier_sonics` miss `93-100%` of local `ACE-Step 3.5B` WAVs — while frozen `WhyFlagged` catches **`100%` of `ACE-Step 3.5B`** (`86.13 Hz`) and **`92-100%` of `48 kHz` Suno v4.5–v5.5** (`200/400 Hz`) zero-shot. |
-| [E: which part did it?](STAGE_E_EXPLAIN.md) | Can we show what in a song pushed a detector over the line? | **Yes for frequency ranges and stems, seldom for a moment in time.** Swapping the blamed parts for ordinary human music lowers the score more than swapping random parts. WhyFlagged itself warned about none of the 26 human songs that open detectors flag. |
+| [E: which part did it?](STAGE_E_EXPLAIN.md) | Can we show what in a song pushed a detector over the line? | **Yes for frequency ranges and stems, seldom for a moment in time.** Swapping the blamed parts for ordinary human music lowers the score more than swapping random parts. Now in the tool as `whyflagged explain`. |
 
 ```bash
 .venv/bin/python -m whyflagged scan song.wav --html report.html
 .venv/bin/python -m whyflagged compare dry.wav processed.wav
+.venv/bin/python -m whyflagged explain song.wav --stems my_stems/
 ```
 
 ## Question 1: solo guitar
@@ -201,7 +202,7 @@ Put before and after files with matching names in two folders (the second may ad
 
 ## Licence
 
-WhyFlagged (`whyflagged/` and `web/`) is under the [MIT licence](whyflagged/LICENSE). The rest of this repository has no licence yet.
+WhyFlagged (`whyflagged/` and `web/`) is under the [MIT licence](whyflagged/LICENSE), except the twelve songs in `whyflagged/assets/music`, which are under [CC BY](whyflagged/assets/music/CREDITS.md). The rest of this repository has no licence yet.
 
 ## Reproduce
 

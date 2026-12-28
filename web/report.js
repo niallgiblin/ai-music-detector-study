@@ -118,5 +118,20 @@
       h("div", { class: "card scroll" }, table(["Measurement", "Before", "After"], [row("Loudness (LUFS)", r => r.level.loudness_lufs === null ? "silent" : num(r.level.loudness_lufs)), row("True peak (dBTP)", r => num(r.level.true_peak_db)), row("Peak to average (dB)", r => num(r.level.crest_db)), row("Highs reach", r => r.cutoff ? khz(r.cutoff.hz) + " kHz" : "full range"), row("Regular comb", r => r.comb ? COMB[r.comb.label] : "not testable"), row("Comb strength", r => r.comb ? num(r.comb.strength) : "")])),
       h("div", { class: "charts" }, q.added ? charts({ ...q.added, cutoff: null, timeline: null }).slice(1) : [])]));
   }
-  root.WhyFlagged = Object.assign(root.WhyFlagged || {}, { render, renderAll, renderCompare });
+  /* Which parts of a song an open detector reacted to. Bars to the right push towards AI. */
+  function effects(title, q) {
+    const { f, plot } = figure(title, "How far each part moves the score, in log-odds. To the right: towards AI. To the left: towards human.", null), v = q.parts.map(p => p.effect), hi = Math.max(0.1, ...v), lo = Math.min(0, ...v), RH = 24, L = 8 + 7.2 * Math.max(...q.parts.map(p => p.name.length));
+    responsive(plot, W => {
+      const left = L + (lo < 0 ? 40 : 0), X = e => left + (e - lo) / (hi - lo) * (W - left - 44), H = q.parts.length * RH, kids = [];
+      q.parts.forEach((p, i) => { const a = X(Math.min(0, p.effect)), b = X(Math.max(0, p.effect)), y = i * RH; kids.push(s("text", { x: L - 8, y: y + 16, class: "tick", "text-anchor": "end" }, p.name), s("rect", { x: a, y: y + 4, width: Math.max(1, b - a), height: RH - 8, rx: 2, class: p.effect > 0 ? "push" : "pull" }), s("text", { x: p.effect < 0 ? a - 6 : b + 6, y: y + 16, class: "tick", "text-anchor": p.effect < 0 ? "end" : "start" }, num(p.effect))); });
+      kids.push(s("line", { x1: X(0), x2: X(0), y1: 0, y2: H, class: "axis" })); plot.replaceChildren(s("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${title}: ` + q.parts.map(p => `${p.name} ${num(p.effect)}`).join(", ") }, kids));
+    });
+    return f;
+  }
+  function renderExplain(host, q) {
+    const part = d => h("section", { class: "charts" }, [h("h3", {}, `${d.name}: ${num(d.score, 2)}${d.flagged ? ", flagged" : ""}`), ...(d.text || []).map(t => h("p", {}, t)), d.bands ? effects("By frequency", d.bands) : null, d.stems ? effects("By stem", d.stems) : null]);
+    host.append(h("article", { class: "result" }, [h("header", {}, [h("h2", {}, q.file.name), h("p", {}, `Listened to ${clock(q.heard_s[0])}\u2013${clock(q.heard_s[1])}`)]), h("p", { class: "lead" }, q.summary),
+      h("div", { class: "card scroll" }, table(["Open detector", "Score (flagged above 0.5)", ""], q.detectors.map(d => [d.name, num(d.score, 2), d.flagged ? "flagged" : ""]))), ...q.detectors.filter(d => d.bands).map(part)]));
+  }
+  root.WhyFlagged = Object.assign(root.WhyFlagged || {}, { render, renderAll, renderCompare, renderExplain });
 })(window);

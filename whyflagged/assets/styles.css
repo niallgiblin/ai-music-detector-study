@@ -57,6 +57,7 @@ figcaption p { color: var(--ink-2); font-size: 14px; max-width: 76ch; }
 .ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
 .series { fill: none; stroke: var(--series); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .dot { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+.push { fill: var(--series); } .pull { fill: var(--axis); }
 .tick { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
 .note { font-size: 12px; fill: var(--ink-2); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
 .note.strong { fill: var(--ink); font-weight: 600; }

@@ -84,11 +84,28 @@ On the Fourier detector the same rounding moved scores by up to 0.18 and cleared
 | 3. Bands below 1 kHz have no effect on the Fourier detector | **Held, after a fix.** The first version gave them up to 0.94. That exposed a fault in the design, which was replaced before the main test was looked at |
 | 4. Vocals are the strongest stem most often | **Wrong:** drums are |
 
+## The command: `whyflagged explain`
+
+Built after the results above ([how to use it](whyflagged/README.md#explain-a-flag)). It splits by frequency and, if you have them, by stem. It leaves out time, and the Fourier detector, because the tool carries no trained weights.
+
+The music used above may not be redistributed, so the command ships twelve other songs under CC BY. A stem is swapped for ordinary full music at the same level.
+Both changes needed a new test, on the 22 flags of SpecTTTra and AST 60 s, with rules fixed beforehand. One flag did not come back, which leaves 21:
+
+| Split by | Flags | Blamed parts | Other parts | Blamed parts better | Flag cleared, blamed / other | Holm p |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Frequency (2 of 7 bands) | 21 | 7.2 | 4.7 | 20 of 21 | 99% / 83% | < 0.001 |
+| Stem (1 of 3) | 16 | 7.4 | 4.1 | 16 of 16 | 100% / 77% | < 0.001 |
+
+- **Both splits passed and are in the command.** In the one case where the blamed bands did no better, it said by itself that nothing stands out.
+- **The answer depends on the replacement music.** The strongest band was the same as in the first test in 13 of 21 flags, the strongest stem in 11 of 16.
+- **AST 60 s changes its mind over the resampler.** The command converts to 16 kHz with other software than the study. All 14 SpecTTTra flags came back, 13 of them within 0.05. On AST 60 s, "Motor Tapes - Shore" went from 0.67 to 0.18 and lost its flag, and FMA 075692 went from 0.58 to 0.82.
+
+**Finding music that may be shipped** took care. The FMA catalogue and the songs' own tags often disagree: of the first 36 songs that the catalogue puts under CC BY, only 8 say so in the file. The twelve songs have the same licence in both places.
+
 ## What this means for WhyFlagged
 
 - **Frequency and stems have earned a place.** Time should be shown only when a flag is local.
-- **It has to run the detectors,** so it fits the command line first. Bands take about a minute per song on AST 60 s and up to 15 seconds on the others.
-- **It needs replacement music that may be shipped.** The songs used here may not be.
+- **It has to run the detectors,** so it is on the command line and not on the web page. A song with stems takes about 25 seconds on SpecTTTra and 3 minutes with AST 60 s.
 - **It would say why an *open* detector reacted,** not why a distributor did. It would also show someone what to change to get past one.
 
 ## Limits
@@ -107,5 +124,7 @@ On the Fourier detector the same rounding moved scores by up to 0.18 and cleared
 .venv/bin/python src/check_explain.py run ast60                      # 45 min
 .venv/bin/python src/check_explain.py stems                          # 10-15 min
 .venv/bin/python src/check_explain.py habit && .venv/bin/python src/check_explain.py summary
-cd src && ../.venv/bin/python figures_stage_e.py
+(cd src && ../.venv/bin/python figures_stage_e.py)
+.venv/bin/python src/explain_music.py                                # chooses and builds the shipped songs
+.venv/bin/python src/check_explain.py tool spec                      # then: tool ast (25 min), tool summary
 ```

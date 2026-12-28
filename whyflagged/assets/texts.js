@@ -1,6 +1,7 @@
 /* Every sentence the tool can say, shared by the command line (whyflagged/findings.py reads this file) and the web page. Must stay valid JSON between the braces. */
 const WHYFLAGGED_TEXTS = {
   "headline": "WhyFlagged measures things that make AI-music detectors go wrong. It does not say whether a file is AI.",
+  "explain_note": "This is about open detectors only. It does not say why a distributor's detector reacted, and it is no proof of who made the song. Other replacement music can give another answer: in the study, the strongest part stayed the same in about two of three songs.",
   "ok": "Nothing found",
   "info": "Good to know",
   "caution": "Could cause a flag",

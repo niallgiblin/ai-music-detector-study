@@ -1,18 +1,12 @@
 """Which part of a song pushes a detector's score up? Swaps parts for ordinary human music and scores again (STAGE_E_PROTOCOL.md).
 
-Works for any detector that is a function from audio to a probability. Parts are never muted: silence raises some scores by itself.
+The bands, the Shapley values and the swap check live in whyflagged/explain.py, which ships them. Here are the parts that only the study uses.
 """
+import pathlib, sys
 import numpy as np
-from scipy import fft
 from scipy.linalg import hadamard
-
-EDGES = (0, 200, 500, 1000, 2000, 3500, 5000, 8000)
-logit = lambda p: float(np.log(np.clip(p, 1e-6, 1 - 1e-6) / (1 - np.clip(p, 1e-6, 1 - 1e-6))))
-
-
-def fit(d, n):
-    """A donor at the length of the song."""
-    return np.tile(d, int(np.ceil(n / len(d))))[:n] if len(d) < n else d[:n]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from whyflagged.explain import EDGES, Bands, Stems, fit, logit, shapley, without
 
 
 class Time:
@@ -27,18 +21,6 @@ class Time:
         return g * self.x + (1 - g) * fit(d, len(self.x))
 
 
-class Bands:
-    """Frequency bands whose filters add up to one, with edges about 3% wide."""
-    def __init__(self, x, sr=16000, edges=EDGES):
-        self.x, self.n = x, len(edges) - 1; self.names = [f"{a}-{b} Hz" for a, b in zip(edges, edges[1:])]; f = np.fft.rfftfreq(fft.next_fast_len(len(x), real=True), 1 / sr); up = [np.ones_like(f)]
-        for e in edges[1:-1]: r = np.clip((f / e - .985) / .03, 0, 1); up.append(.5 - .5 * np.cos(np.pi * r))
-        up.append(np.zeros_like(f)); self.H = np.array([a - b for a, b in zip(up, up[1:])], np.float32); self.size = fft.next_fast_len(len(x), real=True); self.X = fft.rfft(np.asarray(x, np.float32), self.size); self.spectra = {}
-
-    def swap(self, keep, d):
-        if id(d) not in self.spectra: self.spectra[id(d)] = d, fft.rfft(fit(d, len(self.x)).astype(np.float32), self.size)      # keeps d, so its id stays its own
-        g = np.asarray(keep, np.float32) @ self.H; return fft.irfft(g * self.X + (1 - g) * self.spectra[id(d)][1], self.size)[: len(self.x)]
-
-
 def effects(score, parts, donors, repeats=1, rng=None):
     """Average change in log-odds when a part is the song's own rather than a donor's. A Hadamard design with its mirror image: 32 scores per repeat, up to 15 parts."""
     rng = rng or np.random.default_rng(0); S = hadamard(16)[:, 1:]; out = []
@@ -47,21 +29,3 @@ def effects(score, parts, donors, repeats=1, rng=None):
         diff = [logit(score(parts.swap(r > 0, d))) - logit(score(parts.swap(r < 0, d))) for r, d in ((r, donors[order[i % len(donors)]]) for i, r in enumerate(s))]
         out.append(s.T @ np.array(diff) / 16)
     return np.mean(out, 0)
-
-
-def shapley(score, parts, donors, pairs=10, rng=None):
-    """The same question, answered by putting the song's parts back one at a time in random orders, each order also in reverse. A part the detector cannot hear gets exactly zero,
-    which the design above does not promise. Costs 1 + pairs x (2 x parts - 1) scores."""
-    rng = rng or np.random.default_rng(0); full = logit(score(parts.x)); order = rng.permutation(len(donors)); out = []
-    for i in range(pairs):
-        d = donors[order[i % len(donors)]]; way = rng.permutation(parts.n); none = logit(score(fit(d, len(parts.x))))
-        for w in (way, way[::-1]):
-            keep, last, e = np.zeros(parts.n), none, np.zeros(parts.n)
-            for j, k in enumerate(w): keep[k] = 1; now = full if j == parts.n - 1 else logit(score(parts.swap(keep, d))); e[k] = now - last; last = now
-            out.append(e)
-    return np.mean(out, 0)
-
-
-def without(score, parts, drop, donors):
-    """Log-odds after swapping the parts in `drop`, one value per donor."""
-    keep = np.ones(parts.n); keep[list(drop)] = 0; return np.array([logit(score(parts.swap(keep, d))) for d in donors])

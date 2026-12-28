@@ -28,3 +28,47 @@ def test_a_part_the_detector_cannot_hear_gets_zero():
     p = E.Bands(SONG); X = np.abs(np.fft.rfft(SONG)); f = np.fft.rfftfreq(len(SONG), 1 / 16000)
     def score(y): a = np.abs(np.fft.rfft(y)); u, v, w = (np.abs(a - X)[(f > lo) & (f < hi)].mean() for lo, hi in ((1100, 1900), (2200, 3300), (3700, 4800))); return 1 / (1 + np.exp(u * v * w / 1e7 - 1))
     e = E.shapley(score, p, [DONOR], 5); assert np.abs(e[:3]).max() < 1e-2 < np.abs(e[3:6]).min()
+
+
+# ---------- whyflagged explain, with a made-up detector ----------
+import json, soundfile as sf
+from whyflagged import cli, explain as X
+from whyflagged.report_html import html
+
+
+def band(lo, hi, n, seed):
+    F = np.fft.rfft(np.random.default_rng(seed).normal(size=n)); f = np.fft.rfftfreq(n, 1 / 44100); F[(f < lo) | (f > hi)] = 0; y = np.fft.irfft(F, n); return .05 * y / y.std()
+
+
+class Whistle:
+    """Flags songs with much of their energy at 1-2 kHz."""
+    id, name, hear, limit = "whistle", "Whistle", staticmethod(lambda y: y), .5
+    def __init__(self, *_): pass
+    def score(self, y): P = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / 16000); return float(1 / (1 + np.exp(-12 * (P[(f > 1050) & (f < 1950)].sum() / P.sum() - self.limit))))
+
+
+@pytest.fixture
+def song(tmp_path, monkeypatch):
+    monkeypatch.setattr(X, "Sonics", Whistle); monkeypatch.setattr(X, "SONICS", ["whistle"]); n = 44100 * 20; own = dict(lead=2 * band(1100, 1900, n, 1), bass=band(50, 400, n, 2), hats=band(5000, 9000, n, 3)); (tmp_path / "stems").mkdir()
+    for k, y in own.items(): sf.write(tmp_path / "stems" / f"{k}.wav", y, 44100, subtype="FLOAT")
+    sf.write(tmp_path / "song<b>.wav", sum(own.values()), 44100, subtype="FLOAT"); return tmp_path
+
+
+def test_explain_finds_the_band_and_the_stem(song):
+    q = X.explain(song / "song<b>.wav", song / "stems"); d = q["detectors"][0]; assert d["flagged"] and d["bands"]["clear"] and d["stems"]["clear"]
+    assert "1000-2000 Hz" in d["bands"]["top"] and d["stems"]["top"] == ["lead"] and d["bands"]["check"]["cleared"] == 4 and "lead" in " ".join(d["text"])
+
+
+def test_explain_on_the_command_line(song, capsys):
+    assert cli.main(["explain", str(song / "song<b>.wav"), "--stems", str(song / "stems"), "--html", str(song / "e.html"), "--json", str(song / "e.json")]) == 0; t = capsys.readouterr().out; assert "1000-2000 Hz" in t and "distributor" in t and "replacement music" in t
+    assert "song<b>" not in (song / "e.html").read_text() and "renderExplain(HOST" in (song / "e.html").read_text() and json.loads((song / "e.json").read_text())["detectors"][0]["flagged"]
+    (song / "one").mkdir(); assert cli.main(["explain", str(song / "song<b>.wav"), "--music", str(song / "one")]) == 1 and cli.main(["explain", str(song / "missing.wav")]) == 1
+
+
+def test_nothing_to_explain(song, monkeypatch):
+    monkeypatch.setattr(Whistle, "limit", 2); q = X.explain(song / "song<b>.wav"); assert "nothing to explain" in q["summary"] and "bands" not in q["detectors"][0]
+
+
+def test_replacement_music_is_credited():
+    j = json.loads((X.MUSIC / "music.json").read_text("utf-8")); credits = (X.MUSIC / "CREDITS.md").read_text("utf-8"); assert sorted(p.name for p in X.MUSIC.glob("*.ogg")) == sorted(q["file"] for q in j) and [q["use"] for q in j].count("check") == 4
+    for q in j: assert "/licenses/by/" in q["licence"] or "/publicdomain/zero/" in q["licence"]; assert q["licence"] in credits and q["source"] in credits and q["file"] in credits; assert sf.info(X.MUSIC / q["file"]).duration == pytest.approx(60, abs=.1)
