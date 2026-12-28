@@ -20,9 +20,9 @@ Updated 24 Dec 2026 after completing Stages A–D and two follow-ups to Stage D 
 ## Remaining optional tests that require your accounts or hardware
 
 1. **Splice Variations (question 2, in progress):**
-   The rules, the predictions and the list of 80 pairs are in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs). 24 of 25 guitar originals are here. Still to do:
-   - Variations for four guitar loops, then a check of their format, length, key and tempo.
-   - The other 20 guitar Variations, then 1 guitar, 20 keys, 20 drum and 15 vocal loops with theirs.
+   The rules, the predictions and the make-up of the 86 pairs are in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md#splice-variations-rules-for-the-pairs). All 86 originals are here (25 guitar, 20 keys, 21 drums, 20 vocals). Still to do:
+   - 63 Variations: 24 guitar, 19 keys and 20 drums. The 20 vocals and one of each other type are made and checked.
+   - `.venv/bin/python src/collect_splice.py` copies them from the plugin's folder and lists what is missing.
 
    Files go to `data/splice/original/<name>.wav` and `data/splice/variation/<name>.wav` (same name, or `<name>_variation.wav`). Then:
    ```bash

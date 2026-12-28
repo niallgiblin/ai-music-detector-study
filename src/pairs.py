@@ -10,6 +10,9 @@ Run:
     .venv/bin/python src/pairs.py data/splice/original data/splice/variation --solo-only   # skip in-mix test
     .venv/bin/python src/pairs.py data/splice/original data/splice/variation --no-ast      # skip slow 60 s AST model
 
+Both files of a pair are cut to the length of the shorter one, from the start, because length alone changes what can be detected.
+src/collect_splice.py fills the variation folder from the Splice plugin.
+
 Writes results/scores_pairs.csv and results/summary_pairs.csv.
 """
 import os
@@ -57,6 +60,13 @@ def load_mono_44k(path: pathlib.Path):
     if sr != M.SR:
         mono = soxr.resample(mono, sr, M.SR, quality="VHQ")
     return raw, sr, mono
+
+
+def same_length(a, b):
+    """Cut two (raw, rate, mono) files to the length of the shorter one, from the start. Returns both, and the seconds cut."""
+    sec = [len(raw) / sr for raw, sr, _ in (a, b)]; n = min(sec)
+    cut = [(raw[:int(round(n * sr))], sr, mono[:int(round(n * M.SR))]) for raw, sr, mono in (a, b)]
+    return cut[0], cut[1], max(sec) - n
 
 
 def score_array(x44: np.ndarray, raw_for_wf=None, raw_sr=M.SR, run_ast=True, dev="mps"):
@@ -124,10 +134,10 @@ def main():
     musdb_songs = M.songs("musdb") if do_mixes else []
     print(f"Matched {len(pairs)} pairs | in-mix test ({args.mix_level_lu:+.0f} LU): {'ON' if do_mixes else 'OFF'} | AST-60s: {'OFF' if args.no_ast else 'ON'}", flush=True)
 
-    rows = []
+    rows, n_cut = [], 0
     for idx, (item, pa, pb) in enumerate(pairs):
-        raw_a, sr_a, xa = load_mono_44k(pa)
-        raw_b, sr_b, xb = load_mono_44k(pb)
+        (raw_a, sr_a, xa), (raw_b, sr_b, xb), cut_s = same_length(load_mono_44k(pa), load_mono_44k(pb))
+        n_cut += cut_s > .05
         rows.append(dict(context="solo", item=item, side="before", file=pa.name, **score_array(xa, raw_a, sr_a, not args.no_ast)))
         rows.append(dict(context="solo", item=item, side="after", file=pb.name, **score_array(xb, raw_b, sr_b, not args.no_ast)))
 
@@ -142,6 +152,8 @@ def main():
                                  **score_array(mix30, None, M.SR, not args.no_ast)))
         if (idx + 1) % 10 == 0 or idx + 1 == len(pairs):
             print(f"Scored {idx + 1}/{len(pairs)} pairs", flush=True)
+
+    print(f"Cut the longer file to the shorter one's length in {n_cut} of {len(pairs)} pairs", flush=True)
 
     df = pd.DataFrame(rows)
     scores_path = M.ROOT / "results" / f"scores_{args.out_prefix}.csv"

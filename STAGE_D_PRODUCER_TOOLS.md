@@ -127,6 +127,8 @@ Then run:
 .venv/bin/python src/pairs.py data/splice/original data/splice/variation
 ```
 
+Both files of a pair are first cut to the length of the shorter one, from the start. For Splice, `src/collect_splice.py` fills the `variation` folder from the plugin's own files.
+
 What it automatically runs and writes ([results/scores_pairs.csv](results/) and `results/summary_pairs.csv`):
 1. **Solo sample evaluation:** Loops short one-shots/loops (`< 5 s`) cleanly without silence padding, normalises to `-14 LUFS`, and scores all **9 open study detectors** (`spec_a5_mean`, `spec_g5_mean`, `spec_a120`, `spec_g120`, `fourier_codec`, `fourier_sonics`, `cepstral_codec`, `lofcz`, `ast60`) plus **`WhyFlagged`** (`wf_decoder_comb`, `wf_comb_label`, `wf_comb_hz`, `wf_z_decoder`, `wf_cutoff_hz`).
 2. **In-mix evaluation (`-6 LU`):** Places each original and each Variation inside the same 30 s human MUSDB backing track at `-6 LU` (`--mix-level-lu -6`, skippable via `--solo-only`), testing whether any detector trace survives inside a real human arrangement.

@@ -58,28 +58,32 @@ Logged 24 Dec 2026:
 
 ## Splice Variations: rules for the pairs
 
-Fixed 24 Dec 2026, before any Variation was made or scored.
+Fixed 24 Dec 2026, before any Variation was made or scored. Changed on 28 Dec 2026, before any pair was scored: see [the changes](#changes-on-28-dec-2026).
 
 **Already seen:** 24 guitar originals, measured alone with WhyFlagged and four of the nine detectors (`fourier_codec`, `fourier_sonics`, `cepstral_codec`, `lofcz`). One stood out: `SO_SH_96_guitar_acoustic_rhythm_python_Gmin` is flagged by `lofcz` (0.52) and has a comb at 200 Hz, like Suno songs. The cause is unknown.
 
-**The set:** 80 pairs, one Variation each.
+**The set:** 86 pairs, one Variation each (80 in the first version).
 
 | Guitar | Piano or keys | Drums | Vocals |
 | --- | --- | --- | --- |
-| 25 | 20 | 20 | 15 |
+| 25 | 20 | 21 | 20 |
 
-- At least 8 s long. No one-shots, held pads or chords, or bass-only loops.
+- At least 8 s long. No short one-shots, pads or chords held throughout, or bass-only loops.
 - One loop per pack where possible, from packs released before 2023 where the date is known. (The guitar loops already here include a few from the same pack.)
 
 **Making a Variation**
-- Project tempo and plugin key match the original. Every other setting stays at its default.
+- Project tempo and plugin key match the original. No key is set for drums. Every other setting (scale, pitch weights, adherence, complexity) stays at its default.
+- A loop with no tempo in its name uses the tempo Splice shows, or 120 BPM if it shows none.
 - Always the first of the five. Never chosen by ear or by score.
-- The file comes from the plugin's own folder, not from a DAW export, which could stretch it.
-- The first four pairs are checked for format, length, key and tempo before the rest are made. They stay in the set unless the settings have to change.
+- The file comes from the plugin's own folder, not from a DAW export, which could stretch it. `src/collect_splice.py` copies it from there under the original's name.
+- The plugin can save two copies. The one without a tempo in its name is used, because the other is matched to the project tempo.
+- If a loop has more than one set, the first set counts, unless it was made with wrong settings. That is logged here.
+- The first four pairs, one per type, are checked for format, length, key and tempo before the rest are made. They stay in the set unless the settings have to change.
 
 **Leaving pairs out:** only for technical reasons (exact duplicate, unreadable file, a loop the plugin refuses), never because of a score. Each case is logged here.
 
 **Analysis**
+- Each original is cut to the length of its Variation, from the start, before anything is scored. `src/pairs.py` does this for every pair.
 - Main result: `src/pairs.py`, solo and at -6 LU in a mix, share flagged at 0.5, exact McNemar with Holm correction within each context, Newcombe 95% interval. "No meaningful increase" needs an upper bound below +5 points.
 - Repeated without the pairs whose *original* is flagged by any detector or has a decoder comb, because we cannot be sure those originals are untouched recordings.
 - Instruments are described, not tested: the groups are too small.
@@ -90,3 +94,20 @@ Fixed 24 Dec 2026, before any Variation was made or scored.
 3. At -6 LU in a mix, no detector shows a significant increase.
 
 **Licence:** Splice's terms forbid using its sounds as "source or training material" for AI models. So the pairs are only scored. No detector is fitted on them, unlike in Stage B. The audio stays in `data/`, which is not in git, and Splice should be asked before results are published.
+
+### Changes on 28 Dec 2026
+
+Made after all the originals were downloaded and a first Variation had been created in the plugin, but before any pair was scored. None of the 62 new originals has been scored either.
+
+- **86 pairs instead of 80.** One more drum loop and five more vocals were downloaded than planned, and all are kept. If plugin credits run short, the set goes back to 80 by dropping one drum loop and five vocals, chosen before they are scored.
+- **Exact duplicate removed:** a second copy of `TRKTRN_HGLKBN_158_Electric_Guitar_Loop_Shackles_Stack_Dry_Db`.
+- **Three vocals labelled as one-shots are kept:** `FNF_ME_vox_choir_hymm_male_female_choir_church` and the two `VOX_SIRMA_vocal_oneshot_adlib_cinematic` files. The rule was meant for short sounds. These last 21 to 27 s and are sung phrases.
+- **One spoken-word file is kept as a vocal:** `OS_MB_SFX_Childsplay_Intro_Vocal`. The detectors were built for songs, so its scores say less.
+- **Two pads are kept:** `Bpm095_D_SpaceOrgan` and `Bpm122_G_MuffledOrgan_Synth`. They are played phrases. The longest stretch on the same notes is about 6 s and 4 s, while the held chord in Stage B lasted the whole song.
+- **Several packs give more than one loop.** They are not replaced, because the rule only asked for one per pack where possible.
+- **Five loops have no tempo in their name:** the choir file, the two SIRMA files, the spoken-word file and `SC_ET_guitar_electric_drone_brush_distorted_full_Dmin`. In the other 81 the tempo fits the length.
+
+Added later the same day, after 23 Variations (20 vocals, one drum loop, one guitar, one piano) had been made. Their length, tempo and notes had been checked, but no detector had been run on them.
+
+- **The first four passed the check.** They were first exported from REAPER. The plugin's own copies replace those exports in the analysis; the two differ very little, mostly above 20 kHz.
+- **Equal-length rule.** All 23 Variations last 8 to 16 s, and 21 are shorter than their original. Wherever the file name gives a tempo, they last exactly 4 or 8 bars of four beats. Length alone changes detection: on 60 guitar clips sent through a neural codec, WhyFlagged found the trace in 37% at 4 s, 67% at 8 s and 78% at 16 s. Without this rule the longer originals would not be a fair comparison.
