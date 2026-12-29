@@ -5,7 +5,7 @@ Needs the sonics package (see sonics_hook.py) and ffmpeg. The replacement music 
 """
 import functools, itertools, json, pathlib, shutil, subprocess
 import numpy as np
-from scipy import fft, signal
+from scipy import fft, ndimage, signal
 from . import diagnostics as D
 
 SR = 16000; LIMIT = .5; NEAR = .7
@@ -116,6 +116,21 @@ class Sonics:
         with torch.no_grad(): return float(np.mean([v for i in range(0, len(w), 16) for v in torch.sigmoid(m(torch.from_numpy(w[i: i + 16].copy()).to(device()))).float().cpu().numpy().ravel()]))
 
 
+class Lofcz:
+    """lofcz/ai-music-detector (MIT): peaks between 1 and 8 kHz in the average spectrum, weighed by a logistic regression. Own implementation of its published preprocessing."""
+    id, name, hear = "lofcz", "lofcz Fourier", staticmethod(lambda y: y)
+
+    @functools.cached_property
+    def weights(self):
+        from huggingface_hub import hf_hub_download
+        z = np.load(hf_hub_download("lofcz/ai-music-detector", "weights.npz", revision="d2180598fed79e3f917e8050a00439982466e5c6"), allow_pickle=False); return z["weights"].ravel().astype(np.float64), float(z["bias"].ravel()[0])
+
+    def score(self, y):
+        x = np.pad(np.asarray(y, np.float64), 4096, mode="reflect"); w = signal.get_window("hann", 8192); f = np.lib.stride_tricks.sliding_window_view(x, 8192)[::4096]
+        c = np.mean([10 * np.log10(np.clip(np.abs(np.fft.rfft(q * w)) ** 2, 1e-10, 1e6)) for q in f], axis=0)[512:]; r = np.clip(c - np.clip(ndimage.minimum_filter1d(c, 10, mode="nearest"), -45, None), 0, 5)
+        a, b = self.weights; return float(1 / (1 + np.exp(-np.clip(r / (r.max() + 1e-6) @ a + b, -500, 500))))
+
+
 class Ast:
     """The 60 s transformer. Its authors state no licence, so it only runs when asked for. The study scored it on audio stored in 15-bit steps. That is kept here, because full precision can change its verdict."""
     id, name, hear = "ast60", "AST 60 s", staticmethod(middle)
@@ -166,7 +181,7 @@ def explain(path, stems=None, folder=None, ast=False, every=False, say=lambda t:
         s = [mono16(f) for f in p]; n = max(map(len, s)); s = np.stack([np.pad(y, (0, n - len(y))) for y in s])[:, slice(*crop(n))]; t = s.sum(0); g = float(np.abs(even(t)).max() / max(np.abs(t).max(), 1e-9)); own = {f.stem: y * g for f, y in zip(p, s) if np.abs(y).max() > 1e-6}
         if len(own) < 2: raise ValueError(f"{stems} needs at least 2 non-silent stems in the analysed window, found {len(own)}")
     out = dict(file=dict(name=pathlib.Path(path).name), heard_s=[a / SR, b / SR], detectors=[])
-    for d in [*map(Sonics, SONICS), *([Ast()] if ast else [])]:
+    for d in [*map(Sonics, SONICS), Lofcz(), *([Ast()] if ast else [])]:
         say(f"asking {d.name}"); h = d.hear(x); p = d.score(h); r = dict(id=d.id, name=d.name, score=p, flagged=p > LIMIT); out["detectors"].append(r)
         if not (r["flagged"] or every): continue
         S, C = ([d.hear(fit(y, max(len(y), len(x)))) for y in q] for q in (swap, check)); say(f"swapping frequencies for {d.name}"); r["bands"] = ask(d.score, Bands(h), 2, 3 if ast and d.id == "ast60" else 10, S, C)

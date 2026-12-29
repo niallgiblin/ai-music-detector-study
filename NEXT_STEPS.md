@@ -23,9 +23,10 @@ Updated 29 Dec 2026 after Stages F to H; before that, 28 Dec 2026 after completi
 
 1. **`whyflagged explain`: done, 28 Dec 2026.** It passed its test on 22 flags, by frequency and by stem.
 2. **Inaudible changes: done, 29 Dec 2026** ([Stage F](STAGE_F_INAUDIBLE.md)). Only the Suno/Udio Fourier detector is unstable. `explain` does not use it.
-3. **Try `explain` on songs that a distributor really rejected.**
+3. **`lofcz` in `explain`: done, 28 Dec 2026.** It passed on its second set of rules, with new songs ([protocol](STAGE_E_PROTOCOL.md)).
 4. **A comb rule for ACE-Step 1.5** (25 Hz steps, strongest at 250 Hz). [Stage G](STAGE_G_GENERATORS.md) found the comb in all 30 songs, and WhyFlagged calls it mains hum. It needs new songs, and human recordings with real hum, that had no part in choosing the rule.
 5. **The 43.07 Hz comb in human electronic music.** It made WhyFlagged name a decoder in 4 of 200 songs ([Stage H](STAGE_H_ELECTRONIC.md)). Find the cause, or ask for more evidence before naming one.
+6. **Try `explain` on songs that a distributor really rejected.**
 
 ## Remaining optional tests that require your accounts or hardware
 

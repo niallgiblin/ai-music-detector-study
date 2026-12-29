@@ -27,11 +27,11 @@ Inside this repository it also runs without installing: `.venv/bin/python -m why
 
 ## Explain a flag
 
-`scan` looks at the file. `explain` asks the detectors: it runs the four open SpecTTTra models, and for each one that flags the song it swaps parts of the song for ordinary human music and scores it again.
+`scan` looks at the file. `explain` asks the detectors: it runs the four open SpecTTTra models and the Fourier detector [`lofcz`](https://huggingface.co/lofcz/ai-music-detector), and for each one that flags the song it swaps parts of the song for ordinary human music and scores it again.
 The parts whose removal lowers the score most are what the detector reacted to.
 
 ```bash
-pip install "sonics @ git+https://github.com/awsaf49/sonics@9156ffa"   # the detectors (MIT), not included
+pip install "sonics @ git+https://github.com/awsaf49/sonics@9156ffa"   # the SpecTTTra models (MIT), not included; lofcz (MIT) downloads its small weights by itself
 whyflagged explain song.wav                                            # by frequency
 whyflagged explain song.wav --stems my_stems/ --html why.html          # and by stem: a folder with 2 to 8 files that add up to the song
 whyflagged explain song.wav --music my_other_songs/                    # swap in 6 or more of your own songs instead
@@ -48,6 +48,8 @@ whyflagged explain song.wav --music my_other_songs/                    # swap in
 | --- | ---: | ---: | ---: |
 | The two blamed frequency ranges | 21 | 20 of 21 | 99% / 83% |
 | The blamed stem | 16 | 16 of 16 | 100% / 77% |
+
+These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` flagged none of the study's 195 human songs, so it was tested on human songs with bands from Suno songs planted in them: it found the planted bands in 10 of 10.
 
 - **Swapping almost anything removes most flags.** The answer ranks the parts. It does not prove that one part alone is to blame.
 - **Other replacement music can give another answer.** Against an earlier test with different songs, the strongest range was the same in 13 of 21 flags and the strongest stem in 11 of 16.

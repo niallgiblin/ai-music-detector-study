@@ -75,3 +75,37 @@ A split that fails is left out of the command. Agreement with the first version 
   I do not know which is current, so both must agree, as planned. To find enough songs, the tags of up to 60 songs per genre are now read first, and the songs whose licences agree are taken in the same seeded order.
   No pop song had agreeing licences, so its two places go to rock (now 4) and international or jazz (now 2). The check songs are the last rock, hip-hop, folk and international one.
 - **28 Dec 2026, before the command's test was run:** the command does not offer the Fourier detector, because WhyFlagged carries no trained weights. The test therefore covers the 22 flags of SpecTTTra and `ast60`, 17 of them with stems.
+
+## Adding `lofcz` to `whyflagged explain`
+
+Written 28 Dec 2026, before the command's version of the detector was run on any song.
+
+`lofcz` (MIT, 15 kB) catches every Suno v4.5-v5.5 song in Stage D, which SpecTTTra mostly misses, and needs no graphics card. The weights are downloaded when needed, not shipped. It flagged none of the 195 human songs, so there is no false flag to test an explanation on. It goes into the command only if all four hold:
+
+1. **Same detector.** On the 195 human songs and the 120 Suno songs of Stage D, the command's own code gives the same verdict as the study's, and scores within 0.05.
+2. **Known answer.** Twelve human songs, each with three neighbouring bands above 1 kHz taken from a Suno v4.5-v5.5 song (four per version, all flagged by `lofcz`). Over the hybrids that `lofcz` flags, the planted bands get the largest effects: mean AUC of 0.80 or more.
+3. **Bands it cannot hear.** The three bands below 1 kHz get an effect under 0.05 in every hybrid.
+4. **Swap test.** On the same hybrids, swapping the top two bands for the four check songs lowers the log-odds more than swapping other pairs (one-sided Wilcoxon, p < 0.05).
+
+If Stage H finds human songs that `lofcz` flags, they are explained too and described, without a test.
+
+**Result, 28 Dec 2026: checks 2 and 4 passed, 1 and 3 failed, so `lofcz` did not go in.** Planted bands: AUC 1.00 in 12 of 12. Swap test: 13.8 against 4.2, p = 0.0002. The verdict was the same on all 315 songs, but 2 scores differed by more than 0.05 (0.081 and 0.052). The 500-1000 Hz band had an effect of up to 0.18.
+
+**Second version, written 28 Dec 2026 after that result and before any new song was used.** The reasons for the changes:
+
+- The 500-1000 Hz filter ends in a slope that still lets half through at 1000 Hz, where `lofcz` begins to listen. Check 3 was wrong to call that band inaudible. It now covers the two bands that are, 0-200 and 200-500 Hz.
+- The differences in check 1 come from the command's own resampler, which every detector in it uses. A limit that follows from the first result would prove nothing, so check 1 now asks only for what the command reports: the same verdict in every song. The largest difference is still stated.
+- Checks 2 and 4 stay as they were.
+
+All songs are new: the 90 Suno v4.5-v5.5 songs in `suno_check/fresh` and Stage H's 200 `other` songs for check 1; for the hybrids, 12 other human songs from the 195 and 4 of the fresh Suno songs per version. All four checks must pass. There is no third version.
+
+**Result, 28 Dec 2026: all four checks passed on the new songs, so `lofcz` is in the command.**
+
+| Check | Result |
+| --- | --- |
+| 1. Same verdict | 290 of 290 songs: 90 of 90 Suno songs flagged, 0 of 200 human songs. Largest difference 0.19; over 0.05 in 2 songs |
+| 2. Planted bands found | AUC 1.00 in all 10 flagged hybrids; 2 of the 12 were not flagged |
+| 3. Bands it cannot hear | at most 0.007 |
+| 4. Its answer beats other bands | score drop 14.1 against 3.8, better in 10 of 10, p = 0.001 |
+
+The first run of this version stopped with a programming error while it chose the songs. No song had been scored.

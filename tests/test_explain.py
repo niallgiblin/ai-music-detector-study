@@ -47,9 +47,15 @@ class Whistle:
     def score(self, y): P = np.abs(np.fft.rfft(y)) ** 2; f = np.fft.rfftfreq(len(y), 1 / 16000); return float(1 / (1 + np.exp(-12 * (P[(f > 1050) & (f < 1950)].sum() / P.sum() - self.limit))))
 
 
+class Deaf:
+    """Stands in for lofcz, whose weights would have to be downloaded. Never flags."""
+    id, name, hear = "deaf", "Deaf", staticmethod(lambda y: y)
+    def score(self, y): return .01
+
+
 @pytest.fixture
 def song(tmp_path, monkeypatch):
-    monkeypatch.setattr(X, "Sonics", Whistle); monkeypatch.setattr(X, "SONICS", ["whistle"]); n = 44100 * 20; own = dict(lead=2 * band(1100, 1900, n, 1), bass=band(50, 400, n, 2), hats=band(5000, 9000, n, 3)); (tmp_path / "stems").mkdir()
+    monkeypatch.setattr(X, "Sonics", Whistle); monkeypatch.setattr(X, "SONICS", ["whistle"]); monkeypatch.setattr(X, "Lofcz", Deaf); n = 44100 * 20; own = dict(lead=2 * band(1100, 1900, n, 1), bass=band(50, 400, n, 2), hats=band(5000, 9000, n, 3)); (tmp_path / "stems").mkdir()
     for k, y in own.items(): sf.write(tmp_path / "stems" / f"{k}.wav", y, 44100, subtype="FLOAT")
     sf.write(tmp_path / "song<b>.wav", sum(own.values()), 44100, subtype="FLOAT"); return tmp_path
 
@@ -67,6 +73,16 @@ def test_explain_on_the_command_line(song, capsys):
 
 def test_nothing_to_explain(song, monkeypatch):
     monkeypatch.setattr(Whistle, "limit", 2); q = X.explain(song / "song<b>.wav"); assert "nothing to explain" in q["summary"] and "bands" not in q["detectors"][0]
+
+
+def test_every_detector_is_asked(song):
+    q = X.explain(song / "song<b>.wav"); assert [d["id"] for d in q["detectors"]] == ["whistle", "deaf"] and "1 of 2" in q["summary"] and "bands" not in q["detectors"][1]
+
+
+def test_lofcz_listens_between_1_and_8_khz():
+    """With made-up weights, so nothing is downloaded: a peak at 3 kHz counts, one at 500 Hz does not. The peak at 6 kHz is always there, because peaks are measured against the strongest one."""
+    d = X.Lofcz(); w = np.zeros(3585); k = 1536 - 512; w[k - 2: k + 3] = 5; d.__dict__["weights"] = w, -12.0; t = np.arange(16000 * 30) / 16000; x = (np.random.default_rng(0).normal(size=len(t)) * .01 + .05 * np.sin(2 * np.pi * 6000 * t)).astype(np.float32)
+    plain, heard, low = (d.score(x + a * np.sin(2 * np.pi * f * t).astype(np.float32)) for a, f in ((0, 3000), (.05, 3000), (.05, 500))); assert heard > .5 > plain and abs(low - plain) < .02
 
 
 def test_silent_stem_folder_errors_cleanly(song):
