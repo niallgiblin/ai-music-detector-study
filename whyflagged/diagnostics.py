@@ -149,7 +149,7 @@ def residual(avg, top=BAND[1]):
 DECODERS = {"EnCodec family": (150.0, 600.0, 1200.0, 400.0, 75.0),                                   # 48, 32 and 24 kHz models: sample rate / stride products
             "44.1 kHz power-of-two upsampler": (44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64),       # HTDemucs; DAC and vocoders with a hop of 512, such as BigVGAN
             "48 kHz power-of-two upsampler": (48000 / 1024, 48000 / 512, 48000 / 256, 48000 / 128),        # 48 kHz codecs/vocoders (DAC/BigVGAN 48k, Vocos 24k hop-256, Udio stereo side)
-            "Suno": (200.0,)}                                                                        # measured on Suno v4.5-v5.5 songs; its model is not public. Half of its teeth are also EnCodec's 400 Hz
+            "Suno": (200.0,)}                                                                        # measured on Suno v4.5-v5.5 songs; its model is not public. YuE songs carry the same comb (Stage G). Half of its teeth are also EnCodec's 400 Hz
 LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "48 kHz power-of-two upsampler": "upsampler_48k", "Suno": "suno_family"}
 HARDWARE = {"60 Hz mains": ((120.0, 60.0), (60.0, 0.0)), "50 Hz mains": ((100.0, 50.0), (50.0, 0.0)), "converter clock": ((500.0, 0.0), (1000.0, 0.0))}          # (spacing, offset)
 DRIFT = 1 + np.arange(-6, 7) * 3.3e-4            # the mains, and a recorder's clock, are off by up to 0.2%
