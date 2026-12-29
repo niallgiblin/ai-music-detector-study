@@ -23,7 +23,7 @@ By genre, of 40 each: chip music 3, synth pop 2, industrial and goth 2, techno a
 
 ## What it means for WhyFlagged
 
-- **It named a decoder in 4 of 200 electronic songs, and in none of the 200 others.** That is a false accusation in 2% (95% interval 0.8 to 5.0%), where earlier tests on human audio had none. All four carry a comb at 43.07 Hz, which is 44,100 / 1024. Two are far above the limit. Audio software often works in blocks of 1024 samples, which might be the cause; that was not tested. The text for this comb now mentions these songs.
+- **It named a decoder in 4 of 200 electronic songs, and in none of the 200 others.** That is a false accusation in 2% (95% interval 0.8 to 5.0%), where earlier tests on human audio had none. All four carry a comb at 43.07 Hz, which is 44,100 / 1024. Two are far above the limit. Audio software often works in blocks of 1024 samples, which might be the cause; that was not tested. The text for this comb now mentions these songs. **Later the same day:** [Stage I](STAGE_I_COMBS.md) found that time-stretching leaves such combs. That explains one of the four, and WhyFlagged 0.4.0 names it.
 - **It called a comb "unidentified" in 40 electronic songs against 9 others,** 19 of them chip music. Held synthetic tones do that, and the tool says so.
 - **It still does not explain most false flags.** `scan` gave a warning for 2 of the 24 flagged songs, both times because the highs stop early.
 

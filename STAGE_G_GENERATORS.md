@@ -32,7 +32,7 @@ With 30 to 40 songs, the 95% intervals reach 15 to 18 points either way. All int
 - **ACE-Step 1.5 leaves a clear comb, and WhyFlagged reads it wrongly.** Its peaks lie every 25 Hz and are strongest at multiples of 250 Hz, which follows from its decoder. All 30 songs got the label "mains hum or converter noise". The text now says that this generator looks the same.
 - **DiffRhythm** should have had the 43 Hz comb of a 44.1 kHz decoder, but only 4 of 40 songs show one. These files are MP3s that end near 16.8 kHz. Whether the MP3 step or the decoder explains it was not tested.
 
-No new comb rule was added. A rule for ACE-Step 1.5 needs a test on songs and human files that had no part in choosing it.
+No new comb rule was added here. [Stage I](STAGE_I_COMBS.md) tried one for ACE-Step 1.5 and left it out, because it also named too many human songs.
 
 ## How the predictions did
 

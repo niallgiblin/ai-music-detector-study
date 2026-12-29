@@ -1,0 +1,86 @@
+diff --git a/whyflagged/diagnostics.py b/whyflagged/diagnostics.py
+index f730820..1b5c856 100644
+--- a/whyflagged/diagnostics.py
++++ b/whyflagged/diagnostics.py
+@@ -150,10 +150,12 @@ DECODERS = {"EnCodec family": (150.0, 600.0, 1200.0, 400.0, 75.0),
+             "44.1 kHz power-of-two upsampler": (44100 / 1024, 44100 / 512, 44100 / 256, 44100 / 64),       # HTDemucs; DAC and vocoders with a hop of 512, such as BigVGAN
+             "48 kHz power-of-two upsampler": (48000 / 1024, 48000 / 512, 48000 / 256, 48000 / 128),        # 48 kHz codecs/vocoders (DAC/BigVGAN 48k, Vocos 24k hop-256, Udio stereo side)
+             "Suno": (200.0,)}                                                                        # measured on Suno v4.5-v5.5 songs; its model is not public. YuE songs carry the same comb (Stage G). Half of its teeth are also EnCodec's 400 Hz
+-LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "48 kHz power-of-two upsampler": "upsampler_48k", "Suno": "suno_family"}
++LABELS = {"EnCodec family": "encodec_family", "44.1 kHz power-of-two upsampler": "upsampler_44k1", "48 kHz power-of-two upsampler": "upsampler_48k", "Suno": "suno_family", "ACE-Step 1.5": "acestep_family"}
+ HARDWARE = {"60 Hz mains": ((120.0, 60.0), (60.0, 0.0)), "50 Hz mains": ((100.0, 50.0), (50.0, 0.0)), "converter clock": ((500.0, 0.0), (1000.0, 0.0))}          # (spacing, offset)
+ DRIFT = 1 + np.arange(-6, 7) * 3.3e-4            # the mains, and a recorder's clock, are off by up to 0.2%
+ T_DECODER, T_HARDWARE, T_OTHER, T_WINDOW = 7.0, 6.0, 8.0, 6.0             # T_WINDOW: decoder threshold in the timeline
++STEP, STEP_SHARE, STEP_T = 25.0, .7, 4.0                                       # ACE-Step 1.5 (Stage I): 48 kHz / 1920. Its teeth are uneven, those of mains hum are not
++HALF, MID_SHARE = .6, .75                                                     # time-stretching (Stage I): half-way teeth against all teeth; Udio's comb is weaker than this in L+R, compared with L-R
+ SHARE = {"EnCodec family": .55, "44.1 kHz power-of-two upsampler": .85, "48 kHz power-of-two upsampler": .85, "Suno": .85, "hardware": .75}         # least share of the strongest comb in the file
+ NOTES = ("C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B")
+ 
+@@ -181,6 +183,16 @@ def combs(a, n): return Combs(a, n)
+ def strength(r, t): return float(r[t].mean() * np.sqrt(len(t))) if len(t) >= 4 else 0.0
+ 
+ 
++def welch(u, v): return float((u.mean() - v.mean()) / np.sqrt(u.var() / len(u) + v.var() / len(v) + 1e-9)) if min(len(u), len(v)) >= 4 else 0.0
++
++
++def shape(r, c):
++    """How strong ACE-Step 1.5's comb is (every 25, 50 or 250 Hz, whichever shows best) and how uneven, and how much of a 43.07 or 46.88 Hz comb lies half-way between its teeth."""
++    odd, even = r[c.teeth(500.0, 250.0)], r[c.teeth(500.0)]; rest = r[np.concatenate([c.teeth(250.0, o) for o in (50.0, 100.0, 150.0, 200.0)])]; fine = strength(r, c.teeth(STEP)); out = dict(step=max(fine, strength(r, c.teeth(2 * STEP)), strength(r, c.teeth(10 * STEP))), fine=fine, between=strength(r, c.teeth(2 * STEP, STEP)), odd=welch(odd, rest), even=welch(even, rest), both=welch(np.r_[odd, even], rest))
++    for sr, name in ((44100, "44.1 kHz power-of-two upsampler"), (48000, "48 kHz power-of-two upsampler")): s = sr / 1024; t, h = c.teeth(s), c.teeth(s, s / 2); out[name] = (strength(r, t), float(r[h].mean() / max(r[t].mean(), .05)) if len(t) and len(h) else 0.0)
++    return out
++
++
+ def note_name(f):
+     m = 69 + 12 * np.log2(f / 440.0); k = int(np.floor(m + .5)); return f"{NOTES[k % 12]}{k // 12 - 1}", int(np.floor(100 * (m - k) + .5))
+ 
+@@ -197,14 +209,19 @@ def comb_scores(res, a, full=True):
+             z_share = z_raw if name == "Suno" else z                                                # 200 Hz shares teeth with 50/60 Hz: do not let mild subharmonic subtraction reject 200 Hz against its own unpenalised peak
+             if z > dec[0] and (name != "Suno" or z_share >= SHARE[name] * curve[k]): dec = (z, name, s, z_share)          # a 200 Hz comb must not hide an EnCodec one it overlaps
+     hw = max((strength(r, c.teeth(l[0] * q, l[1] * q)), name, l[0], l[1]) for name, ls in HARDWARE.items() for l in ls for q in DRIFT)
+-    return dict(decoder=dec, hardware=hw, other=(float(curve[k]), "", float(c.grids[k])), curve=(c.grids, curve) if full else None)
++    return dict(decoder=dec, hardware=hw, other=(float(curve[k]), "", float(c.grids[k])), shape=shape(r, c), curve=(c.grids, curve) if full else None)
+ 
+ 
+-def attribute(s, t_decoder=T_DECODER):
++def attribute(s, t_decoder=T_DECODER, side=False):
+     """Name the source of a comb, or say that it cannot be named. A real decoder's spacing is close to the strongest comb there is. A held chord
+-    also puts energy on decoder teeth, but its own comb is then clearly stronger: that is what SHARE catches."""
++    also puts energy on decoder teeth, but its own comb is then clearly stronger: that is what SHARE catches.
++    `side`: this is L-R, and L+R has too little of the 48 kHz comb for time-stretching."""
+     d, h, o = s["decoder"], s["hardware"], s["other"]; d_share = d[3] if len(d) > 3 else d[0]
+-    if d[0] >= t_decoder and d_share >= SHARE[d[1]] * o[0]: label, hz, z, detail = LABELS[d[1]], d[2], d[0], d[1]
++    q = s["shape"]; half = q.get(d[1], (0.0, 0.0))[1]; strongest = max(d[0], h[0], o[0])
++    if d[0] >= t_decoder and d_share >= SHARE[d[1]] * o[0]:
++        label, hz, z, detail = LABELS[d[1]], d[2], d[0], d[1]
++        if half >= HALF and not (side and d[1].startswith("48")): label, hz, detail = "stretch", (44100 if d[1].startswith("44") else 48000) / 2048, "time-stretching"
++    elif q["step"] >= t_decoder and q["step"] >= STEP_SHARE * strongest and (min(q["odd"], q["even"]) >= 1 and q["both"] >= STEP_T or min(q["between"], q["fine"]) >= T_DECODER): label, hz, z, detail = "acestep_family", STEP, q["step"], "ACE-Step 1.5"
+     elif h[0] >= T_HARDWARE and h[0] >= SHARE["hardware"] * o[0]: label, hz, z, detail = "hardware", h[2], h[0], h[1]
+     elif o[0] >= T_OTHER: label, hz, z, detail = "unidentified", o[2], o[0], "near %s (%+d cents)" % note_name(o[2])
+     else: label, hz, z, detail = "none", 0.0, o[0], ""
+@@ -231,13 +248,13 @@ def measure(x, sr):
+         side = (x[:, 0] - x[:, 1])[:, None]; ls = loudness(side, sr) if float(np.abs(side).max(initial=0.0)) > 1e-4 else None
+         if ls is not None:
+             gs = 10 ** ((-14 - ls) / 20); Ps = spectra((to_analysis_rate(side, sr) * gs).astype(np.float32)); louds = Ps.max(1) > -60
+-            avgs = Ps[louds].mean(0) if louds.any() else Ps.mean(0); res_s, a_s = residual(avgs, top); s_s = comb_scores(res_s, a_s); cs = attribute(s_s)
+-            if cs["label"] in LABELS.values(): comb, res, a, s, P = dict(cs, band=[BAND[0], top], channel="side"), res_s, a_s, s_s, Ps
++            avgs = Ps[louds].mean(0) if louds.any() else Ps.mean(0); res_s, a_s = residual(avgs, top); s_s = comb_scores(res_s, a_s); up = "48 kHz power-of-two upsampler"; udio = s["shape"][up][0] < MID_SHARE * s_s["shape"][up][0]; cs = attribute(s_s, side=udio)
++            if cs["label"] in LABELS.values() and (comb["label"] != "stretch" or udio and cs["label"] == LABELS[up]): comb, res, a, s, P = dict(cs, band=[BAND[0], top], channel="side"), res_s, a_s, s_s, Ps
+     out["comb"] = comb; out["residual"] = dict(f0=a * SR / N, df=SR / N, db=res); out["periodogram"] = dict(hz=s["curve"][0], z=s["curve"][1])
+-    out["timeline"] = timeline(P, top); return out
++    out["timeline"] = timeline(P, top, comb["channel"] == "side"); return out
+ 
+ 
+-def timeline(P, top):
++def timeline(P, top, side=False):
+     """The comb test every 4 s, each time on the 12 s around that point: one 4 s window alone is too noisy to reach a verdict. Its own reading (`own`) is kept to find the edges."""
+     w = int(round(WINDOW_S * SR / HOP)); parts = []
+     for i in range(0, max(1, len(P) - w + 1), w): p = P[i:i + w]; ok = p.max(1) > -60; parts.append((p[ok].sum(0, dtype=np.float64), int(ok.sum())))
+@@ -246,7 +263,7 @@ def timeline(P, top):
+         t = k * w * HOP / SR
+         if n < w // 2: rows.append(dict(t=t, own=None, decoder=None, hardware=None, other=None, label="silent")); continue
+         near = parts[max(0, k - 1):k + 2]; q = comb_scores(*residual(sum(s for s, _ in near) / sum(m for _, m in near), top), full=False); own = comb_scores(*residual(parts[k][0] / n, top), full=False)["decoder"][0]
+-        rows.append(dict(t=t, own=own, decoder=q["decoder"][0], hardware=q["hardware"][0], other=q["other"][0], label=attribute(q, T_WINDOW)["label"]))
++        rows.append(dict(t=t, own=own, decoder=q["decoder"][0], hardware=q["hardware"][0], other=q["other"][0], label=attribute(q, T_WINDOW, side)["label"]))
+     return dict(window_s=w * HOP / SR, rows=rows)
+ 
+ 

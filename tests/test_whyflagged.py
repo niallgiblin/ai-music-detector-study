@@ -51,6 +51,13 @@ def test_stereo_side_channel_comb_detected(tmp_path):
     assert c["label"] == "upsampler_48k" and c["channel"] == "side", c
 
 
+@pytest.mark.parametrize("sr", [44100, 48000])
+def test_time_stretching_is_not_a_decoder(tmp_path, sr):
+    """Twice as dense as a stem separator's comb. In L-R alone at 48 kHz it is Udio's."""
+    x = noise(sr=sr); t = teeth(sr / 2048, len(x), sr); c = cli.scan(saved(tmp_path, x + t, sr, name="s.wav"))["comb"]; assert c["label"] == "stretch" and c["spacing_hz"] == pytest.approx(sr / 2048), c
+    q = noise(sr=sr, seed=1); c = cli.scan(saved(tmp_path, np.stack([x + q + t, x - q - t], 1), sr, name="side.wav"))["comb"]; assert c["label"] == ("upsampler_48k" if sr == 48000 else "none"), c
+
+
 def test_held_chord_is_not_a_decoder(tmp_path):
     x = noise(); t = np.arange(len(x)) / SR; chord = sum(np.sin(2 * np.pi * f * k * t + k) / k for f in (110.0, 138.59, 164.81) for k in range(1, int(18000 // f) + 1)); r = cli.scan(saved(tmp_path, x + .03 * chord)); assert r["comb"]["label"] in ("unidentified", "none"), r["comb"]
 
@@ -110,7 +117,7 @@ def test_assets_match_web():
 
 # ---------- the browser version gives the same numbers ----------
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
-@pytest.mark.parametrize("sr,spacing", [(44100, 150), (48000, 150), (48000, 200), (44100, 400), (48000, 48000 / 1024), (24000, 150)])
+@pytest.mark.parametrize("sr,spacing", [(44100, 150), (48000, 150), (48000, 200), (44100, 400), (48000, 48000 / 1024), (24000, 150), (44100, 44100 / 2048), (48000, 48000 / 2048), (44100, 25)])
 def test_javascript_agrees(tmp_path, sr, spacing):
     x = noise(13, sr); x = np.stack([x + (teeth(spacing, len(x), sr, .0015) if sr > 24000 else 0), x * .8], 1).astype("<f4"); x[: sr // 2] = 0; (tmp_path / "x.f32").write_bytes(x.tobytes())
     j = json.loads(subprocess.run(["node", ROOT / "tests/measure.js", tmp_path / "x.f32", "2", str(sr)], capture_output=True, text=True, check=True).stdout); m = D.summarise(D.measure(x, sr)); file = dict(name="x", seconds=len(x) / sr, sample_rate=sr, channels=2)

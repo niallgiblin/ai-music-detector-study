@@ -8,6 +8,7 @@
   const DECODER_LABELS = new Set(Object.values(LABELS));
   const HARDWARE = { "60 Hz mains": [[120, 60], [60, 0]], "50 Hz mains": [[100, 50], [50, 0]], "converter clock": [[500, 0], [1000, 0]] };
   const DRIFT = Array.from({ length: 13 }, (_, i) => 1 + (i - 6) * 3.3e-4), T_DECODER = 7, T_HARDWARE = 6, T_OTHER = 8, T_WINDOW = 6, SHARE = { "EnCodec family": 0.55, "44.1 kHz power-of-two upsampler": 0.85, "48 kHz power-of-two upsampler": 0.85, Suno: 0.85, hardware: 0.75 };
+  const HALF = 0.6, MID_SHARE = 0.75, UP44 = "44.1 kHz power-of-two upsampler", UP48 = "48 kHz power-of-two upsampler";      // Stage I: time-stretching
   const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
   const CAUSES = [[7000, 7700, "a 16 kHz MP3 at a low bitrate"], [7700, 8200, "a 16 kHz sample rate"], [10600, 11700, "a 64 kbps MP3 or a 22 kHz sample rate"], [11700, 12200, "a 24 kHz sample rate"],
     [14800, 16300, "a 96-112 kbps MP3 or a streaming rip"], [16300, 17200, "a 128 kbps MP3 or AAC"], [17200, 18200, "a 160 kbps MP3"], [18200, 19300, "a 192 kbps MP3"], [19300, 21000, "a 256-320 kbps MP3, or Opus"]];
@@ -203,6 +204,13 @@
   const meanAt = (r, t) => { let s = 0; for (const i of t) s += r[i]; return s / t.length; };
   const strength = (r, t) => t.length >= 4 ? meanAt(r, t) * Math.sqrt(t.length) : 0;
 
+  /* How strong the 43.07 and 46.88 Hz combs are, and how much of each lies half-way between its teeth. */
+  function shape(r, c) {
+    const out = {};
+    for (const [sr, name] of [[44100, UP44], [48000, UP48]]) { const s = sr / 1024, t = c.teeth(s), h = c.teeth(s, s / 2); out[name] = [strength(r, t), t.length && h.length ? meanAt(r, h) / Math.max(meanAt(r, t), 0.05) : 0]; }
+    return out;
+  }
+
   function combScores(res, a) {
     const n = res.length, c = combs(a, n), x = slide(res, 3, "max"), med = slide(x, 151, "median"); let r = x.map((v, i) => v - med[i]);
     const mean = r.reduce((s, v) => s + v, 0) / n, sd = Math.sqrt(r.reduce((s, v) => s + (v - mean) ** 2, 0) / n); r = r.map(v => Math.min(4, Math.max(-3, v / (sd + 1e-3))));
@@ -218,14 +226,14 @@
       if (v > dec[0] && (name !== "Suno" || vShare >= SHARE[name] * z[best])) dec = [v, name, s, vShare];          // a 200 Hz comb must not hide an EnCodec one it overlaps
     }
     for (const [name, ls] of Object.entries(HARDWARE)) for (const l of ls) for (const q of DRIFT) { const v = strength(r, c.teeth(l[0] * q, l[1] * q)); if (v > hw[0]) hw = [v, name, l[0], l[1]]; }
-    return { decoder: dec, hardware: hw, other: [z[best], "", c.grids[best]], curve: { hz: c.grids, z } };
+    return { decoder: dec, hardware: hw, other: [z[best], "", c.grids[best]], shape: shape(r, c), curve: { hz: c.grids, z } };
   }
 
   function noteName(f) { const m = 69 + 12 * Math.log2(f / 440), k = Math.floor(m + 0.5), c = Math.floor(100 * (m - k) + 0.5); return `near ${NOTES[((k % 12) + 12) % 12]}${Math.floor(k / 12) - 1} (${c < 0 ? "-" : "+"}${Math.abs(c)} cents)`; }
 
-  function attribute(s, tDecoder = T_DECODER) {
-    const d = s.decoder, h = s.hardware, o = s.other, dShare = d.length > 3 ? d[3] : d[0]; let q;
-    if (d[0] >= tDecoder && dShare >= SHARE[d[1]] * o[0]) q = [LABELS[d[1]], d[2], d[0], d[1]];
+  function attribute(s, tDecoder = T_DECODER, side = false) {
+    const d = s.decoder, h = s.hardware, o = s.other, dShare = d.length > 3 ? d[3] : d[0], half = (s.shape[d[1]] || [0, 0])[1]; let q;
+    if (d[0] >= tDecoder && dShare >= SHARE[d[1]] * o[0]) q = half >= HALF && !(side && d[1] === UP48) ? ["stretch", (d[1] === UP44 ? 44100 : 48000) / 2048, d[0], "time-stretching"] : [LABELS[d[1]], d[2], d[0], d[1]];
     else if (h[0] >= T_HARDWARE && h[0] >= SHARE.hardware * o[0]) q = ["hardware", h[2], h[0], h[1]];
     else if (o[0] >= T_OTHER) q = ["unidentified", o[2], o[0], noteName(o[2])];
     else q = ["none", 0, o[0], ""];
@@ -276,8 +284,8 @@
       const ls = spk > 1e-4 ? await loudness([side], sr) : null;
       if (ls !== null) {
         const gs = 10 ** ((-14 - ls) / 20), s44 = same ? Float64Array.from(side) : await resample(Float64Array.from(side), sr, SR);
-        const Ps = await spectra(s44, gs), avgs = average(loudFrames(Ps)), rs = residual(avgs, top), ss = combScores(rs.res, rs.a), cs = attribute(ss);
-        if (DECODER_LABELS.has(cs.label)) { comb = { ...cs, band: [BAND[0], top], channel: "side" }; res = rs.res; a = rs.a; s = ss; P = Ps; }
+        const Ps = await spectra(s44, gs), avgs = average(loudFrames(Ps)), rs = residual(avgs, top), ss = combScores(rs.res, rs.a), udio = s.shape[UP48][0] < MID_SHARE * ss.shape[UP48][0], cs = attribute(ss, T_DECODER, udio);
+        if (DECODER_LABELS.has(cs.label) && (comb.label !== "stretch" || (udio && cs.label === LABELS[UP48]))) { comb = { ...cs, band: [BAND[0], top], channel: "side" }; res = rs.res; a = rs.a; s = ss; P = Ps; }
       }
     }
     const w = Math.round(WINDOW_S * SR / HOP), rows = [];
@@ -293,7 +301,7 @@
       const t = k * w * HOP / SR;
       if (parts[k][1] < (w >> 1)) { rows.push({ t, own: null, decoder: null, hardware: null, other: null, label: "silent" }); continue; }
       const near = parts.slice(Math.max(0, k - 1), k + 2), m = near.reduce((c, q) => c + q[1], 0), r = residual(near[0][0].map((_, j) => near.reduce((c, q) => c + q[0][j], 0) / m), top), q = combScores(r.res, r.a);
-      rows.push({ t, own: (o => combScores(o.res, o.a).decoder[0])(residual(parts[k][0].map(v => v / parts[k][1]), top)), decoder: q.decoder[0], hardware: q.hardware[0], other: q.other[0], label: attribute(q, T_WINDOW).label });
+      rows.push({ t, own: (o => combScores(o.res, o.a).decoder[0])(residual(parts[k][0].map(v => v / parts[k][1]), top)), decoder: q.decoder[0], hardware: q.hardware[0], other: q.other[0], label: attribute(q, T_WINDOW, comb.channel === "side").label });
       if (k % 4 === 0) { progress(0.8 + 0.2 * k / parts.length); await pause(); }
     }
     out.timeline = { window_s: w * HOP / SR, rows }; progress(1); return out;
@@ -390,7 +398,7 @@
     const f = Float64Array.from(res, (_, j) => (i0 + j) * SR / N), hz = s.curve.hz, z = s.curve.z;
     q.added = { comb: c, level: b.level, plots: { spectrum: b.plots.spectrum, residual: thin(f, res, 820, "max"), periodogram: thin(hz, z, 700, "max") }, peaks: tops(f, res, 15, 0.002), spacings: tops(hz, z, 12, 0.01) };
     const sp = +c.spacing_hz.toFixed(1);
-    q.summary = { none: "The processing added no regular comb.", hardware: `The processing added a comb that fits ${c.detail}: most likely hum or converter noise.`, unidentified: `The processing added a regular comb, ${sp} Hz apart, that fits no known decoder.`, encodec_family: `The processing added a comb ${sp} Hz apart, typical of an EnCodec-type decoder.`, suno_family: `The processing added a comb ${sp} Hz apart, like the one in Suno and YuE songs.`, upsampler_44k1: `The processing added a comb ${sp} Hz apart, typical of a stem separator or a neural decoder at 44.1 kHz.`, upsampler_48k: `The processing added a comb ${sp} Hz apart, typical of a neural decoder at 48 kHz.` }[c.label];
+    q.summary = { none: "The processing added no regular comb.", hardware: `The processing added a comb that fits ${c.detail}: most likely hum or converter noise.`, unidentified: `The processing added a regular comb, ${sp} Hz apart, that fits no known decoder.`, encodec_family: `The processing added a comb ${sp} Hz apart, typical of an EnCodec-type decoder.`, suno_family: `The processing added a comb ${sp} Hz apart, like the one in Suno and YuE songs.`, stretch: `The processing added a comb ${sp} Hz apart, typical of time-stretching.`, upsampler_44k1: `The processing added a comb ${sp} Hz apart, typical of a stem separator or a neural decoder at 44.1 kHz.`, upsampler_48k: `The processing added a comb ${sp} Hz apart, typical of a neural decoder at 48 kHz.` }[c.label];
     progress(1); return q;
   }
 

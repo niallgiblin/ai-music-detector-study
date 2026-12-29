@@ -81,7 +81,7 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 4))) as ex: R = list(ex.map(job, J, chunksize=4)); T = [] if len(kept) else list(ex.map(job, S))
     d = pd.concat([kept, pd.DataFrame(R)]); d.to_csv(items, index=False); rows = []
     for (n, truth), g in d.groupby(["audio", "truth"], sort=False):
-        k = {l: (g.label == l).mean() for l in ("none", "hardware", "unidentified", *W.LABELS.values(), "not testable")}; dec = sum(k[l] for l in W.LABELS.values())
+        k = {l: (g.label == l).mean() for l in ("none", "hardware", "unidentified", *W.LABELS.values(), "stretch", "not testable")}; dec = sum(k[l] for l in W.LABELS.values())
         rows.append(dict(audio=n, truth=truth, n=len(g), called_a_decoder=dec, named_right=k.get(truth, np.nan), **k))
     r = pd.DataFrame(rows); r.to_csv(M.ROOT / "results/whyflagged_validation.csv", index=False); print(r.to_string(index=False, float_format="%.3f"))
     if not T: sys.exit()

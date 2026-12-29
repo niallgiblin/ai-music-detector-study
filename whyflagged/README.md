@@ -69,8 +69,9 @@ These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` f
 | MUSDB mixes saved as 48 kHz MP3 | 135 | 0% |
 | MUSDB vocals (one was too quiet in the highs to test) | 49 | 0% |
 | Guitar: dry, amp plugin, NAM captures (60 each) | 240 | 0% |
-| **Electronic FMA songs** ([Stage H](../STAGE_H_ELECTRONIC.md)) | 200 | **2%** |
+| **Electronic FMA songs** ([Stage H](../STAGE_H_ELECTRONIC.md)) | 200 | **1.5%** |
 | Other FMA songs, one per artist (Stage H) | 200 | 0% |
+| New FMA songs, about half electronic ([Stage I](../STAGE_I_COMBS.md)) | 393 | 0.3% |
 
 | Audio that went through a decoder | Files | Named correctly |
 | --- | --- | --- |
@@ -79,16 +80,16 @@ These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` f
 | Guitar through EnCodec 48 kHz | 60 | 80% |
 | Vocals separated by HTDemucs | 49 | 90% |
 | Backing tracks separated by HTDemucs | 49 | 43% |
-| Vocals through the BigVGAN vocoder | 49 | 51% |
+| Vocals through the BigVGAN vocoder | 49 | 49% |
 | Vocals converted to another singer by Seed-VC | 49 | 98% |
 | Full mix with a Seed-VC vocal | 49 | 51% |
 | Full mix with a BigVGAN vocal | 49 | 0% |
 | ACE-Step songs (first version, 3.5B) | 30 | 100% |
 | Udio songs (v1, stereo side channel) | 40 | 100% |
-| Udio songs (v1.5 / from 2025, [Stage G](../STAGE_G_GENERATORS.md)) | 40 / 40 | 92% / 80% |
+| Udio songs (v1.5 / from 2025, [Stage G](../STAGE_G_GENERATORS.md)) | 40 / 40 | 92% / 78% |
 | YuE songs, named as Suno's comb | 40 | 90% |
 | DiffRhythm songs | 40 | 8% |
-| ACE-Step 1.5 songs, mistaken for mains hum | 30 | 0% |
+| ACE-Step 1.5 songs, 78% of them mistaken for mains hum | 280 | 0% |
 | Suno v4.5 to v5.5 songs | 90 | 100% |
 | Suno v4 songs | 33 | 97% |
 | Suno v3 and v3.5 songs | 47 | 98% |
@@ -96,6 +97,7 @@ These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` f
 **Suno (since 0.2.0; fixed 200 Hz hum-overlap suppression in 0.3.1):** its songs leave a 200 Hz comb, and so do songs by YuE. The rule was chosen on 120 other Suno songs; none of the 931 human files in the validation got this label.
 The 200 Hz spacing is measured, since Suno does not publish its model. One guitar loop from a commercial sample library also carries a 200 Hz comb, and I could not find out why. So the tool names the likeness, not the source.
 **Udio (since 0.3.1):** Udio songs leave a 46.875 Hz (48 kHz / 1024) comb concentrated in the stereo side channel (`L - R`), which mono downmixing hides. When stereo mid (`L + R`) finds no decoder comb, `scan` checks the side channel too (`40/40` Udio v1 songs in this dataset, replicated on `10/10` Udio v1 and `19/20` Udio v1.5 from an independent corpus, with `0/49` stereo human mixes flagged). If a track has already been summed to mono, this comb is gone.
+**Time-stretching (since 0.4.0):** stretching audio with a phase vocoder leaves a comb without any AI. Before, 57 of 80 human files stretched with `librosa` were said to carry a decoder's comb. Now it is 1, and they get a note that names time-stretching ([Stage I](../STAGE_I_COMBS.md)). This works for the usual window of 2048 samples. A window of 1024 leaves the same comb as HTDemucs, and 37 of 40 such files still get the decoder label. In return, one of the 49 BigVGAN vocals and one of the 40 Udio songs from 2025 are now called time-stretching.
 
 For BigVGAN I added its 86.13 Hz spacing after looking at these same vocals, so expect a little less on others. The Seed-VC files played no part in the tuning, but were made with a fast setting that makes the comb stronger; expect fewer hits in mixes.
 Stems from Mel-Band RoFormer, a separator without upsampling layers, have no known comb: it reported none in 98 files.
@@ -106,8 +108,8 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 - **A decoder comb is not proof of AI.** Human guitar through a neural codec, or a human vocal pulled from a mix by a stem separator, carries the same marks.
 - **No comb is not proof of a human.** See the misses above. It also named nothing in 86 Splice Variations, which are made by AI. A 1% speed change is enough to hide a decoder.
 - **One processed stem in a full mix is hit and miss.** It found half of the Seed-VC vocals and none of the BigVGAN ones. In an earlier test, a guitar that had been through EnCodec stayed hidden.
-- **It knows a few decoder families only,** and it says "unidentified" for the rest. A decoder that works in 50 Hz steps, such as ACE-Step 1.5's, looks like mains hum to it.
-- **Electronic music can carry a 43.07 Hz comb without any AI tool:** 4 of 200 human songs did.
+- **It knows a few decoder families only,** and it says "unidentified" for the rest. A decoder that works in 50 Hz steps, such as ACE-Step 1.5's, looks like mains hum to it. A rule for that comb was tested and left out: it also named 10 of 240 human songs with a held synth chord.
+- **Human music can carry a decoder's comb without any AI tool:** 3 of 200 electronic songs in one test and 1 of 393 songs in the next. Time-stretching is one known cause.
 - **It does not explain most ordinary false flags.** Open detectors flagged 26 of 195 human songs in the study. `scan` had a warning for none of them. `explain` is made for those ([above](#explain-a-flag)).
 - **It says nothing about any company's detector.** Only open ones were tested.
 
