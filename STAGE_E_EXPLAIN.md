@@ -21,7 +21,7 @@ swap one part of the song for the same part of an ordinary human song, and see h
 | Can part-swapping find what pushed a flag up? | **Yes, for frequency ranges and stems.** Swapping the blamed parts lowers the score more than swapping random ones, with replacement songs the method had not used. |
 | Can it point at a moment in the song? | **Seldom usefully.** The blamed windows beat random ones, but only 5 of 28 flags are local. The cause usually runs through the whole song. |
 | Is the explanation about the song, or a habit of the detector? | **Both.** |
-| Are these flags solid? | **Many are not.** 16 of 28 score below 0.7, and for two of them inaudible 16-bit rounding decides the verdict. |
+| Are these flags solid? | **Many are not.** 16 of 28 score below 0.7, and for two of them the inaudible rounding in the study's own stored copies decides the verdict. |
 
 ![Effect of each part on the 28 flags](figures/stage_e_parts.png)
 
@@ -70,10 +70,13 @@ Found while checking that the flags could be reproduced.
 | Same audio, "Motor Tapes - Shore" | AST 60 s (flagged above 0.5) |
 | --- | ---: |
 | Full precision | 0.10 |
-| Rounded to 16 bits | **0.67** |
+| The study's stored 16 kHz copy (15-bit steps) | **0.67** |
+| Rounded to true 16 bits, at 16 kHz | 0.23 |
 | Full precision with noise at -96 / -90 / -80 dBFS | **0.52 / 0.85 / 0.89** |
 
-On the Fourier detector the same rounding moved scores by up to 0.18 and cleared one of six flags. So it decided the verdict for two songs, once in each direction. How often it happens in general has not been measured.
+**Corrected 28 Dec 2026:** this table used to call the stored copy "rounded to 16 bits". The study stores `round(y * 16384)`, whose steps are twice as large as those of 16-bit audio. True 16-bit rounding does not flip this song.
+
+On the Fourier detector the rounding in the stored copies moved scores by up to 0.18 and cleared one of six flags. So it decided the verdict for two songs, once in each direction. How often inaudible changes flip a verdict in general is measured in [Stage F](STAGE_F_INAUDIBLE.md): seldom, except on that Fourier detector.
 
 ## How the predictions did
 

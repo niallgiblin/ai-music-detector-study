@@ -48,7 +48,7 @@ heard = lambda det, a: np.load(path(a))["x60" if det == "ast60" else "m16"]
 
 
 def scorer(det):
-    if det == "ast60": import stage_b_score as B; return lambda y: B.ast60((np.clip(np.round(y * 16384), -32768, 32767) / 16384).astype(np.float32))      # 16 bits, like the stored scores: full precision undoes one flag
+    if det == "ast60": import stage_b_score as B; return lambda y: B.ast60((np.clip(np.round(y * 16384), -32768, 32767) / 16384).astype(np.float32))      # 15-bit steps, like the copies behind the stored scores: full precision undoes one flag
     if det == "fourier_sonics": return lambda y: D.fourier_score(det, D.fingerprint(y, *D.BANDS[det])[0])
     return lambda y: float(D.spec_scores(det.removesuffix("_mean"), E.fit(y, max(len(y), 1920000)), "mps").mean())
 

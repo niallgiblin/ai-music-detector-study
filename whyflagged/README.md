@@ -51,7 +51,8 @@ whyflagged explain song.wav --music my_other_songs/                    # swap in
 
 - **Swapping almost anything removes most flags.** The answer ranks the parts. It does not prove that one part alone is to blame.
 - **Other replacement music can give another answer.** Against an earlier test with different songs, the strongest range was the same in 13 of 21 flags and the strongest stem in 11 of 16.
-- **It explains open detectors only,** and a flag can hang on details nobody hears. Details: [Stage E](../STAGE_E_EXPLAIN.md).
+- **It explains open detectors only.** Details: [Stage E](../STAGE_E_EXPLAIN.md).
+- **Its detectors are steady.** Rounding, dither, a 0.1 dB volume change or a trip through 48 kHz cleared none of their 21 flags on human songs ([Stage F](../STAGE_F_INAUDIBLE.md)).
 
 ## How far to trust the comb test
 

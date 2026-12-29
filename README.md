@@ -3,7 +3,7 @@
 A paired test of open AI-music detectors on real guitar playing. The same takes go through a conventional amp simulator and through
 Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is the only thing that changes.
 
-> **Status, 29 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E explains false flags, and is built into WhyFlagged as `whyflagged explain`. Stages G and H test newer AI generators and electronic music.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
+> **Status, 29 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E explains false flags, and is built into WhyFlagged as `whyflagged explain`. Stages F to H test inaudible changes, newer AI generators and electronic music.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Answers
 
@@ -16,9 +16,9 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
-## The seven follow-on stages
+## The eight follow-on stages
 
-The study above asks about neural guitar amps. Seven later stages widen it:
+The study above asks about neural guitar amps. Eight later stages widen it:
 
 | Stage | Question | Short answer |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ The study above asks about neural guitar amps. Seven later stages widen it:
 | [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. |
 | [D: mastering, tuning & 2025–2026 AI](STAGE_D_PRODUCER_TOOLS.md) | Do automated mastering or vocal pitch correction get human music flagged — and do 2024 detectors still catch Suno v4.5–v5.5, stereo Udio, and ACE-Step 3.5B? | **Mastering: no significant increase**, even when mastered to a Suno v5.5 reference. **Pitch correction: yes, on one of nine detectors** (6.7% of mixes flagged untouched, 11.9% after natural tuning, 14.1% after hard Auto-Tune). **Modern AI:** `SpecTTTra` collapses to `0-18%` on Suno v4.5–v5.5 (still `90-95%` on v3.5 in the same file format), and `lofcz`/`fourier_sonics` miss `93-100%` of local `ACE-Step 3.5B` WAVs — while frozen `WhyFlagged` catches **`100%` of `ACE-Step 3.5B`** (`86.13 Hz`) and **`92-100%` of `48 kHz` Suno v4.5–v5.5** (`200/400 Hz`) zero-shot (and a 28 Dec audit uncovered a `46.875 Hz` comb in Udio's stereo side channel `L - R` on `95-97.5%` of Udio v1/v1.5 tracks). |
 | [E: which part did it?](STAGE_E_EXPLAIN.md) | Can we show what in a song pushed a detector over the line? | **Yes for frequency ranges and stems, seldom for a moment in time.** Swapping the blamed parts for ordinary human music lowers the score more than swapping random parts. Now in the tool as `whyflagged explain`. |
+| [F: inaudible changes](STAGE_F_INAUDIBLE.md) | Do rounding, dither or 0.1 dB flip a verdict? | **Seldom.** Eight of nine detectors flip at most 1 of 195 human songs. The Fourier detector fitted on Suno/Udio flips 12 and loses 5 of its 6 flags, because of the MP3 step in front of it. |
 | [G: newer generators](STAGE_G_GENERATORS.md) | Are YuE, Udio v1.5 and 2025, DiffRhythm and ACE-Step 1.5 caught? | **It depends on the generator.** YuE is caught by almost everything. 21 of 40 DiffRhythm and 9 of 30 ACE-Step 1.5 songs pass all nine detectors. `WhyFlagged` names 92% of Udio v1.5, takes YuE for Suno, and ACE-Step 1.5 for mains hum. |
 | [H: electronic music](STAGE_H_ELECTRONIC.md) | Is human electronic music flagged more often? | **No.** 8 of 200 electronic songs against 16 of 200 others. `WhyFlagged` wrongly names a decoder in 4 of the 200. |
 

@@ -49,6 +49,8 @@ A flag is called **local** if swapping its top 3 windows clears it for at least 
 - **28 Dec 2026, before any `ast60` time or band run and before check 3 was looked at:** `ast60` gets 16-bit audio, as in the stored scores. In full precision one of its eight flags disappears:
   "Motor Tapes - Shore" scores 0.10, and 0.67 once rounded to 16 bits. The stem swaps for `ast60` were redone for this reason. The other four detectors keep full precision, which matches their stored scores.
 
+- **28 Dec 2026, correction after the results:** where this protocol says "16-bit", the audio was `round(y * 16384)`, which has 15-bit steps. True 16-bit rounding gives "Motor Tapes - Shore" 0.23 and not 0.67. The numbers stand; the name was wrong.
+
 ## The command `whyflagged explain`: rules for the replacement music and its test
 
 Written 28 Dec 2026, after the results above and before any shipped song was chosen or used.

@@ -117,7 +117,7 @@ class Sonics:
 
 
 class Ast:
-    """The 60 s transformer. Its authors state no licence, so it only runs when asked for. 16-bit rounding belongs to it: full precision can change its verdict."""
+    """The 60 s transformer. Its authors state no licence, so it only runs when asked for. The study scored it on audio stored in 15-bit steps. That is kept here, because full precision can change its verdict."""
     id, name, hear = "ast60", "AST 60 s", staticmethod(middle)
 
     @functools.cached_property
@@ -180,7 +180,7 @@ def explain(path, stems=None, folder=None, ast=False, every=False, say=lambda t:
 def sentences(r):
     """What to say about one detector. Shared by the terminal and the report."""
     t = []; near = lambda p: p <= NEAR; name = lambda q: " and ".join(q["top"])
-    if r["flagged"] and near(r["score"]): t.append(f"The score is close to the limit of {LIMIT:g}. In the study, rounding that nobody can hear was enough to flip two songs with scores like this.")
+    if r["flagged"] and near(r["score"]): t.append(f"The score is close to the limit of {LIMIT:g}. Exporting the song again is unlikely to clear it: in the study, inaudible changes to the file cleared none of 10 such flags.")
     for key, what, others in (("bands", "frequencies", "other frequencies"), ("stems", "stem", "the other stems")):
         if key not in r: continue
         q = r[key]; c = q["check"]
