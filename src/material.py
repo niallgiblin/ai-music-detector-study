@@ -41,7 +41,7 @@ def finish(cond, i):
         x = soxr.resample(soxr.resample(x, sr, 48000, quality="VHQ"), 48000, SR, quality="VHQ")   # same resampling path as the rest
     else:
         x, sr = sf.read(DATA / "amp_raw" / cond / f"{i}.wav", dtype="float32")
-        if cond.startswith(("conv_", "nam_")):
+        if cond.startswith(("conv_", "nam_", "tonex_")):
             x = fftconvolve(x, _ir())[: len(x)]
         if sr != SR:
             x = soxr.resample(x, sr, SR, quality="VHQ")

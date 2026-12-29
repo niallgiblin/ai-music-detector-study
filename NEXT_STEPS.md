@@ -33,7 +33,6 @@ Updated 29 Dec 2026 after Stages F to I; before that, 28 Dec 2026 after completi
 1. **Splice Variations (question 2): done, 28 Dec 2026.** No significant increase on any of nine detectors in 86 pairs ([details](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2)). Two things are left:
    - **Ask Splice before publishing** the results. Its terms are vague about using sounds as "source" material for AI models. No audio is in this repository.
    - **Settle the SpecTTTra hint (optional).** It needs about 170 new pairs for a 9 in 10 chance. 25 more would give about 1 in 10, so a handful is not worth the credits.
-2. **Commercial VST3/AU renders (optional):**
-   If you later install commercial **iZotope Ozone**, **Celemony Melodyne**, **Antares Auto-Tune**, or **IK ToneX**, render 30+ before/after pairs and pass the two folders directly to `src/pairs.py` (or `python -m whyflagged compare before.wav after.wav`) to verify they match our open `Matchering` / `OTT` / `TD-PSOLA` / `NAM` findings.
+2. **Commercial plugins and rejected songs: TONEX done, the rest open, 29 Dec 2026** ([results](STAGE_J_PLUGINS.md), [protocol](STAGE_J_PROTOCOL.md)). TONEX captures raise no flags on any of nine detectors. Melodyne, Ozone and Auto-Tune still have to be installed and the files rendered; the input files are ready. No rejected songs have been collected yet.
 3. **Commercial distributor detector spot-check (optional):**
    Submit a handful of your *own* original tracks (never third-party dataset audio) with and without specific neural steps to a commercial detector API (e.g. IRCAM Amplify or ACRCloud) to test whether private classifiers mirror the open detectors studied here.

@@ -1,0 +1,811 @@
+cond,item,ast60
+conv_clean,AM Contra - Heart Peripheral,1.723157038213685e-05
+tonex_clean,AM Contra - Heart Peripheral,1.8925147742265835e-05
+conv_crunch,AM Contra - Heart Peripheral,2.0462932297959924e-05
+tonex_crunch,AM Contra - Heart Peripheral,2.420550663373433e-05
+conv_high,AM Contra - Heart Peripheral,0.00012077211431460455
+tonex_high,AM Contra - Heart Peripheral,4.7762652684468776e-05
+conv_clean,Al James - Schoolboy Facination,3.108026794507168e-05
+tonex_clean,Al James - Schoolboy Facination,2.7535690605873242e-05
+conv_crunch,Al James - Schoolboy Facination,2.2827998691354878e-05
+tonex_crunch,Al James - Schoolboy Facination,1.8851369532058015e-05
+conv_high,Al James - Schoolboy Facination,6.302758993115276e-05
+tonex_high,Al James - Schoolboy Facination,2.679298268049024e-05
+conv_clean,Angels In Amplifiers - I_m Alright,0.00011959858238697052
+tonex_clean,Angels In Amplifiers - I_m Alright,6.814871449023485e-05
+conv_crunch,Angels In Amplifiers - I_m Alright,0.000103505612059962
+tonex_crunch,Angels In Amplifiers - I_m Alright,0.00010637458763085306
+conv_high,Angels In Amplifiers - I_m Alright,5.978447461529868e-06
+tonex_high,Angels In Amplifiers - I_m Alright,5.978447461529868e-06
+conv_clean,Arise - Run Run Run,9.972940461011603e-06
+tonex_clean,Arise - Run Run Run,9.009809218696319e-06
+conv_crunch,Arise - Run Run Run,1.3631345609610435e-05
+tonex_crunch,Arise - Run Run Run,1.473898100812221e-05
+conv_high,Arise - Run Run Run,1.0657684470061213e-05
+tonex_high,Arise - Run Run Run,8.530319973942824e-06
+conv_clean,BKS - Bulldozer,1.3160451089788694e-05
+tonex_clean,BKS - Bulldozer,1.2855592103733215e-05
+conv_crunch,BKS - Bulldozer,1.2557798072521109e-05
+tonex_crunch,BKS - Bulldozer,1.1169150639034342e-05
+conv_high,BKS - Bulldozer,3.959695459343493e-05
+tonex_high,BKS - Bulldozer,3.26992740156129e-05
+conv_clean,BKS - Too Much,1.1936025657632854e-05
+tonex_clean,BKS - Too Much,1.3007128472963814e-05
+conv_crunch,BKS - Too Much,2.0067151126568206e-05
+tonex_crunch,BKS - Too Much,2.449082603561692e-05
+conv_high,BKS - Too Much,2.546640462242067e-05
+tonex_high,BKS - Too Much,2.988963751704432e-05
+conv_clean,Ben Carrigan - We_ll Talk About It All Tonight,6.364021828630939e-06
+tonex_clean,Ben Carrigan - We_ll Talk About It All Tonight,6.216599558683811e-06
+conv_crunch,Ben Carrigan - We_ll Talk About It All Tonight,5.422219146566931e-06
+tonex_crunch,Ben Carrigan - We_ll Talk About It All Tonight,5.704675004380988e-06
+conv_high,Ben Carrigan - We_ll Talk About It All Tonight,2.2474088837043382e-05
+tonex_high,Ben Carrigan - We_ll Talk About It All Tonight,2.3369335394818336e-05
+conv_clean,Bobby Nobody - Stitch Up,1.7917989680427127e-05
+tonex_clean,Bobby Nobody - Stitch Up,2.152887827833183e-05
+conv_crunch,Bobby Nobody - Stitch Up,1.5874491509748623e-05
+tonex_crunch,Bobby Nobody - Stitch Up,2.0224537365720607e-05
+conv_high,Bobby Nobody - Stitch Up,4.6197924348234665e-06
+tonex_high,Bobby Nobody - Stitch Up,4.20637024944881e-06
+conv_clean,Buitraker - Revo X,3.5633544030133635e-05
+tonex_clean,Buitraker - Revo X,3.9135655242716894e-05
+conv_crunch,Buitraker - Revo X,3.083840783801861e-05
+tonex_crunch,Buitraker - Revo X,2.4586677682236768e-05
+conv_high,Buitraker - Revo X,1.73667176568415e-05
+tonex_high,Buitraker - Revo X,1.2363107998680789e-05
+conv_clean,Carlos Gonzalez - A Place For Us,1.2755551324517e-05
+tonex_clean,Carlos Gonzalez - A Place For Us,1.5029678252176382e-05
+conv_crunch,Carlos Gonzalez - A Place For Us,2.596866943349596e-05
+tonex_crunch,Carlos Gonzalez - A Place For Us,2.2738999177818187e-05
+conv_high,Carlos Gonzalez - A Place For Us,2.596866943349596e-05
+tonex_high,Carlos Gonzalez - A Place For Us,2.127806692442391e-05
+conv_clean,Cristina Vane - So Easy,4.5220887841423973e-05
+tonex_clean,Cristina Vane - So Easy,3.453725003055297e-05
+conv_crunch,Cristina Vane - So Easy,0.0004148787120357156
+tonex_crunch,Cristina Vane - So Easy,0.00041245590546168387
+conv_high,Cristina Vane - So Easy,0.0012619580375030637
+tonex_high,Cristina Vane - So Easy,0.00039588758954778314
+conv_clean,Detsky Sad - Walkie Talkie,4.495181201491505e-06
+tonex_clean,Detsky Sad - Walkie Talkie,4.5481692723114975e-06
+conv_crunch,Detsky Sad - Walkie Talkie,4.565970357361948e-06
+tonex_crunch,Detsky Sad - Walkie Talkie,4.601781256496906e-06
+conv_high,Detsky Sad - Walkie Talkie,3.7412251003843267e-06
+tonex_high,Detsky Sad - Walkie Talkie,4.936989171255846e-06
+conv_clean,Enda Reilly - Cur An Long Ag Seol,0.001192549359984696
+tonex_clean,Enda Reilly - Cur An Long Ag Seol,0.0006959536694921553
+conv_crunch,Enda Reilly - Cur An Long Ag Seol,0.0010162439430132508
+tonex_crunch,Enda Reilly - Cur An Long Ag Seol,0.0011424494441598654
+conv_high,Enda Reilly - Cur An Long Ag Seol,2.988963751704432e-05
+tonex_high,Enda Reilly - Cur An Long Ag Seol,2.4300239601871e-05
+conv_clean,Forkupines - Semantics,2.4017143005039543e-05
+tonex_clean,Forkupines - Semantics,2.0623421733034775e-05
+conv_crunch,Forkupines - Semantics,4.117425487493165e-05
+tonex_crunch,Forkupines - Semantics,3.0360317396116443e-05
+conv_high,Forkupines - Semantics,0.0006238938658498228
+tonex_high,Forkupines - Semantics,0.0016875095898285508
+conv_clean,Georgia Wonder - Siren,2.6172339858021587e-05
+tonex_clean,Georgia Wonder - Siren,1.9073577277595177e-05
+conv_crunch,Georgia Wonder - Siren,3.453725003055297e-05
+tonex_crunch,Georgia Wonder - Siren,1.922317096614279e-05
+conv_high,Georgia Wonder - Siren,0.00015720345254521817
+tonex_high,Georgia Wonder - Siren,0.00020263406622689217
+conv_clean,Girls Under Glass - We Feel Alright,5.616233011096483e-06
+tonex_clean,Girls Under Glass - We Feel Alright,5.616233011096483e-06
+conv_crunch,Girls Under Glass - We Feel Alright,5.529162081074901e-06
+tonex_crunch,Girls Under Glass - We Feel Alright,5.234906893747393e-06
+conv_high,Girls Under Glass - We Feel Alright,7.827868103049695e-06
+tonex_high,Girls Under Glass - We Feel Alright,7.440286935889162e-06
+conv_clean,Hollow Ground - Ill Fate,0.002828336087986827
+tonex_clean,Hollow Ground - Ill Fate,0.0026368051767349243
+conv_crunch,Hollow Ground - Ill Fate,0.011008186265826225
+tonex_crunch,Hollow Ground - Ill Fate,0.010755924507975578
+conv_high,Hollow Ground - Ill Fate,8.97468544280855e-06
+tonex_high,Hollow Ground - Ill Fate,6.240931270440342e-06
+conv_clean,James Elder _ Mark M Thompson - The English Actor,1.3007128472963814e-05
+tonex_clean,James Elder _ Mark M Thompson - The English Actor,1.473898100812221e-05
+conv_crunch,James Elder _ Mark M Thompson - The English Actor,1.0616134204610717e-05
+tonex_crunch,James Elder _ Mark M Thompson - The English Actor,1.390019588143332e-05
+conv_high,James Elder _ Mark M Thompson - The English Actor,6.881143690407043e-06
+tonex_high,James Elder _ Mark M Thompson - The English Actor,6.989505436649779e-06
+conv_clean,Juliet_s Rescue - Heartbeats,8.23564096208429e-06
+tonex_clean,Juliet_s Rescue - Heartbeats,8.044863534450997e-06
+conv_crunch,Juliet_s Rescue - Heartbeats,6.540436970681185e-06
+tonex_crunch,Juliet_s Rescue - Heartbeats,6.540436970681185e-06
+conv_high,Juliet_s Rescue - Heartbeats,3.1817296985536814e-05
+tonex_high,Juliet_s Rescue - Heartbeats,3.2955729693640023e-05
+conv_clean,Little Chicago_s Finest - My Own,6.364021828630939e-06
+tonex_clean,Little Chicago_s Finest - My Own,6.908076102263294e-06
+conv_crunch,Little Chicago_s Finest - My Own,1.3367694918997586e-05
+tonex_crunch,Little Chicago_s Finest - My Own,1.049245383910602e-05
+conv_high,Little Chicago_s Finest - My Own,2.3923508706502616e-05
+tonex_high,Little Chicago_s Finest - My Own,1.7299014871241525e-05
+conv_clean,Louis Cressy Band - Good Time,6.881143690407043e-06
+tonex_clean,Louis Cressy Band - Good Time,7.353604814852588e-06
+conv_crunch,Louis Cressy Band - Good Time,4.2559531721053645e-06
+tonex_crunch,Louis Cressy Band - Good Time,4.6197924348234665e-06
+conv_high,Louis Cressy Band - Good Time,1.6378393411287107e-05
+tonex_high,Louis Cressy Band - Good Time,2.1444948288262822e-05
+conv_clean,Lyndsey Ollard - Catching Up,5.32827980350703e-05
+tonex_clean,Lyndsey Ollard - Catching Up,6.061318708816543e-05
+conv_crunch,Lyndsey Ollard - Catching Up,2.732141365413554e-05
+tonex_crunch,Lyndsey Ollard - Catching Up,2.346079782000743e-05
+conv_high,Lyndsey Ollard - Catching Up,2.4300239601871e-05
+tonex_high,Lyndsey Ollard - Catching Up,1.7709238818497397e-05
+conv_clean,M_E_R_C_ Music - Knockout,8.107959729386494e-06
+tonex_clean,M_E_R_C_ Music - Knockout,7.797351827321108e-06
+conv_crunch,M_E_R_C_ Music - Knockout,5.931922260060674e-06
+tonex_crunch,M_E_R_C_ Music - Knockout,5.749417596234707e-06
+conv_high,M_E_R_C_ Music - Knockout,8.139691999531351e-06
+tonex_high,M_E_R_C_ Music - Knockout,1.3525267604563851e-05
+conv_clean,Moosmusic - Big Dummy Shake,3.1693256460130215e-05
+tonex_clean,Moosmusic - Big Dummy Shake,3.662130984594114e-05
+conv_crunch,Moosmusic - Big Dummy Shake,2.030369250860531e-05
+tonex_crunch,Moosmusic - Big Dummy Shake,1.975604573090095e-05
+conv_high,Moosmusic - Big Dummy Shake,5.6941025832202286e-05
+tonex_high,Moosmusic - Big Dummy Shake,3.144662332488224e-05
+conv_clean,Motor Tapes - Shore,0.0001200666229124181
+tonex_clean,Motor Tapes - Shore,0.0002425115235382691
+conv_crunch,Motor Tapes - Shore,1.975604573090095e-05
+tonex_crunch,Motor Tapes - Shore,1.9148226783727296e-05
+conv_high,Motor Tapes - Shore,0.00037850369699299335
+tonex_high,Motor Tapes - Shore,0.0001896174217108637
+conv_clean,Mu - Too Bright,8.563706614950206e-06
+tonex_clean,Mu - Too Bright,9.151694030151702e-06
+conv_crunch,Mu - Too Bright,9.22347044252092e-06
+tonex_crunch,Mu - Too Bright,1.1523693501658272e-05
+conv_high,Mu - Too Bright,0.014899643138051033
+tonex_high,Mu - Too Bright,0.02230747416615486
+conv_clean,Nerve 9 - Pray For The Rain,1.6314541426254436e-05
+tonex_clean,Nerve 9 - Pray For The Rain,1.7299014871241525e-05
+conv_crunch,Nerve 9 - Pray For The Rain,1.0657684470061213e-05
+tonex_crunch,Nerve 9 - Pray For The Rain,1.1389440260245465e-05
+conv_high,Nerve 9 - Pray For The Rain,9.25956919672899e-06
+tonex_high,Nerve 9 - Pray For The Rain,7.296379408217035e-06
+conv_clean,PR - Happy Daze,1.1568796253413893e-05
+tonex_clean,PR - Happy Daze,1.1125607670692261e-05
+conv_crunch,PR - Happy Daze,1.347253692074446e-05
+tonex_crunch,PR - Happy Daze,1.1478769010864198e-05
+conv_high,PR - Happy Daze,2.346079782000743e-05
+tonex_high,PR - Happy Daze,2.9197266485425644e-05
+conv_clean,Punkdisco - Oral Hygiene,2.6070305466419086e-05
+tonex_clean,Punkdisco - Oral Hygiene,2.4017143005039543e-05
+conv_crunch,Punkdisco - Oral Hygiene,1.5998994058463722e-05
+tonex_crunch,Punkdisco - Oral Hygiene,1.757143036229536e-05
+conv_high,Punkdisco - Oral Hygiene,3.951520284317667e-06
+tonex_high,Punkdisco - Oral Hygiene,4.092911694897339e-06
+conv_clean,Raft Monk - Tiring,1.3792024219583254e-05
+tonex_clean,Raft Monk - Tiring,2.2125666873762384e-05
+conv_crunch,Raft Monk - Tiring,3.467241913313046e-05
+tonex_crunch,Raft Monk - Tiring,3.7052966945338994e-05
+conv_high,Raft Monk - Tiring,2.637760917423293e-05
+tonex_high,Raft Monk - Tiring,1.188949045172194e-05
+conv_clean,Sambasevam Shanmugam - Kaathaadi,2.1953488612780347e-05
+tonex_clean,Sambasevam Shanmugam - Kaathaadi,2.6172339858021587e-05
+conv_crunch,Sambasevam Shanmugam - Kaathaadi,1.6571451851632446e-05
+tonex_crunch,Sambasevam Shanmugam - Kaathaadi,1.46815209518536e-05
+conv_high,Sambasevam Shanmugam - Kaathaadi,3.8378733734134585e-05
+tonex_high,Sambasevam Shanmugam - Kaathaadi,2.7751650122809224e-05
+conv_clean,Secretariat - Borderline,1.975604573090095e-05
+tonex_clean,Secretariat - Borderline,1.812919435906224e-05
+conv_crunch,Secretariat - Borderline,7.5279899647284765e-06
+tonex_crunch,Secretariat - Borderline,7.411280421365518e-06
+conv_high,Secretariat - Borderline,3.7052966945338994e-05
+tonex_high,Secretariat - Borderline,7.031184213701636e-05
+conv_clean,Secretariat - Over The Top,2.2650352548225783e-05
+tonex_clean,Secretariat - Over The Top,2.070413756882772e-05
+conv_crunch,Secretariat - Over The Top,5.266206426313147e-05
+tonex_crunch,Secretariat - Over The Top,3.3869262551888824e-05
+conv_high,Secretariat - Over The Top,6.962256520637311e-06
+tonex_high,Secretariat - Over The Top,8.630873708170839e-06
+conv_clean,Side Effects Project - Sing With Me,9.895331459119916e-06
+tonex_clean,Side Effects Project - Sing With Me,9.22347044252092e-06
+conv_crunch,Side Effects Project - Sing With Me,8.630873708170839e-06
+tonex_crunch,Side Effects Project - Sing With Me,7.706508768023923e-06
+conv_high,Side Effects Project - Sing With Me,8.939696272136644e-06
+tonex_high,Side Effects Project - Sing With Me,7.73667125031352e-06
+conv_clean,Signe Jakobsen - What Have You Done To Me,2.0623421733034775e-05
+tonex_clean,Signe Jakobsen - What Have You Done To Me,1.581260221428238e-05
+conv_crunch,Signe Jakobsen - What Have You Done To Me,1.1125607670692261e-05
+tonex_crunch,Signe Jakobsen - What Have You Done To Me,9.516251338936854e-06
+conv_high,Signe Jakobsen - What Have You Done To Me,9.647852130001411e-05
+tonex_high,Signe Jakobsen - What Have You Done To Me,2.2738999177818187e-05
+conv_clean,Skelpolu - Resurrection,2.5367122361785732e-05
+tonex_clean,Skelpolu - Resurrection,2.829898767231498e-05
+conv_crunch,Skelpolu - Resurrection,2.627477442729287e-05
+tonex_crunch,Skelpolu - Resurrection,4.117425487493165e-05
+conv_high,Skelpolu - Resurrection,2.1444948288262822e-05
+tonex_high,Skelpolu - Resurrection,1.975604573090095e-05
+conv_clean,Speak Softly - Broken Man,5.8399568843015e-06
+tonex_clean,Speak Softly - Broken Man,5.817189048684668e-06
+conv_crunch,Speak Softly - Broken Man,7.155255389079684e-06
+tonex_crunch,Speak Softly - Broken Man,7.044324775051791e-06
+conv_high,Speak Softly - Broken Man,1.4064044080441818e-05
+tonex_high,Speak Softly - Broken Man,2.5268229364883155e-05
+conv_clean,Speak Softly - Like Horses,0.0012497093994170427
+tonex_clean,Speak Softly - Like Horses,0.0012619580375030637
+conv_crunch,Speak Softly - Like Horses,0.0002062267594737932
+tonex_crunch,Speak Softly - Like Horses,0.0003150386910419911
+conv_high,Speak Softly - Like Horses,2.7751650122809224e-05
+tonex_high,Speak Softly - Like Horses,2.7003115974366665e-05
+conv_clean,The Doppler Shift - Atrophy,1.1212865501875058e-05
+tonex_clean,The Doppler Shift - Atrophy,1.086788597604027e-05
+conv_crunch,The Doppler Shift - Atrophy,2.1444948288262822e-05
+tonex_crunch,The Doppler Shift - Atrophy,1.812919435906224e-05
+conv_high,The Doppler Shift - Atrophy,0.00030714282183907926
+tonex_high,The Doppler Shift - Atrophy,8.09275807114318e-05
+conv_clean,The Easton Ellises - Falcon 69,2.8078768082195893e-05
+tonex_clean,The Easton Ellises - Falcon 69,5.3910844144411385e-05
+conv_crunch,The Easton Ellises - Falcon 69,2.373734059801791e-05
+tonex_crunch,The Easton Ellises - Falcon 69,2.8078768082195893e-05
+conv_high,The Easton Ellises - Falcon 69,2.5867431759252213e-05
+tonex_high,The Easton Ellises - Falcon 69,2.3187476472230628e-05
+conv_clean,The Easton Ellises _Baumi_ - SDRNR,5.113640781928552e-06
+tonex_clean,The Easton Ellises _Baumi_ - SDRNR,5.338155460776761e-06
+conv_crunch,The Easton Ellises _Baumi_ - SDRNR,5.507606147148181e-06
+tonex_crunch,The Easton Ellises _Baumi_ - SDRNR,5.2144978326396085e-06
+conv_high,The Easton Ellises _Baumi_ - SDRNR,1.9525885363691486e-05
+tonex_high,The Easton Ellises _Baumi_ - SDRNR,2.954142473754473e-05
+conv_clean,The Long Wait - Dark Horses,5.486133886734024e-06
+tonex_clean,The Long Wait - Dark Horses,4.936989171255846e-06
+conv_crunch,The Long Wait - Dark Horses,7.044324775051791e-06
+tonex_crunch,The Long Wait - Dark Horses,6.566035608557286e-06
+conv_high,The Long Wait - Dark Horses,3.734357233042829e-05
+tonex_high,The Long Wait - Dark Horses,3.1693256460130215e-05
+conv_clean,The Mountaineering Club - Mallory,1.709747994027566e-05
+tonex_clean,The Mountaineering Club - Mallory,1.6314541426254436e-05
+conv_crunch,The Mountaineering Club - Mallory,2.7751650122809224e-05
+tonex_crunch,The Mountaineering Club - Mallory,1.71643932844745e-05
+conv_high,The Mountaineering Club - Mallory,4.9278733058599755e-05
+tonex_high,The Mountaineering Club - Mallory,4.5397864596452564e-05
+conv_clean,The Sunshine Garcia Band - For I Am The Moon,1.0699395716073923e-05
+tonex_clean,The Sunshine Garcia Band - For I Am The Moon,1.0129991096619051e-05
+conv_crunch,The Sunshine Garcia Band - For I Am The Moon,7.498641025449615e-06
+tonex_crunch,The Sunshine Garcia Band - For I Am The Moon,7.827868103049695e-06
+conv_high,The Sunshine Garcia Band - For I Am The Moon,7.632233609911054e-05
+tonex_high,The Sunshine Garcia Band - For I Am The Moon,2.2474088837043382e-05
+conv_clean,Timboz - Pony,0.00016898241301532835
+tonex_clean,Timboz - Pony,0.00010679087426979095
+conv_crunch,Timboz - Pony,1.4397558516066056e-05
+tonex_crunch,Timboz - Pony,1.9449762476142496e-05
+conv_high,Timboz - Pony,1.1659530173346866e-05
+tonex_high,Timboz - Pony,1.2411496754793916e-05
+conv_clean,Tom McKenzie - Directions,2.732141365413554e-05
+tonex_clean,Tom McKenzie - Directions,3.690851735882461e-05
+conv_crunch,Tom McKenzie - Directions,7.031184213701636e-05
+tonex_crunch,Tom McKenzie - Directions,9.098840382648632e-05
+conv_high,Tom McKenzie - Directions,2.7969301299890503e-05
+tonex_high,Tom McKenzie - Directions,3.591300992411561e-05
+conv_clean,Triviul feat_ The Fiend - Widow,1.6061610949691385e-05
+tonex_clean,Triviul feat_ The Fiend - Widow,1.6378393411287107e-05
+conv_crunch,Triviul feat_ The Fiend - Widow,1.5029678252176382e-05
+tonex_crunch,Triviul feat_ The Fiend - Widow,1.473898100812221e-05
+conv_high,Triviul feat_ The Fiend - Widow,1.2956418686371762e-05
+tonex_high,Triviul feat_ The Fiend - Widow,1.1750975318136625e-05
+conv_clean,We Fell From The Sky - Not You,7.498641025449615e-06
+tonex_clean,We Fell From The Sky - Not You,7.982258466654457e-06
+conv_crunch,We Fell From The Sky - Not You,1.411908942827722e-05
+tonex_crunch,We Fell From The Sky - Not You,1.56895475811325e-05
+conv_high,We Fell From The Sky - Not You,9.009809218696319e-06
+tonex_high,We Fell From The Sky - Not You,7.676465429540258e-06
+conv_clean,Zeno - Signs,1.5998994058463722e-05
+tonex_clean,Zeno - Signs,1.8704668036662042e-05
+conv_crunch,Zeno - Signs,1.8414686564938165e-05
+tonex_crunch,Zeno - Signs,2.014569145103451e-05
+conv_high,Zeno - Signs,2.4876488168956712e-05
+tonex_high,Zeno - Signs,1.2557798072521109e-05
+conv_clean,A Classic Education - NightOwl,1.2855592103733215e-05
+tonex_clean,A Classic Education - NightOwl,1.143401641456876e-05
+conv_crunch,A Classic Education - NightOwl,3.690851735882461e-05
+tonex_crunch,A Classic Education - NightOwl,2.1953488612780347e-05
+conv_high,A Classic Education - NightOwl,2.596866943349596e-05
+tonex_high,A Classic Education - NightOwl,2.291734199388884e-05
+conv_clean,ANiMAL - Clinic A,1.0783312973217107e-05
+tonex_clean,ANiMAL - Clinic A,7.982258466654457e-06
+conv_crunch,ANiMAL - Clinic A,1.086788597604027e-05
+tonex_crunch,ANiMAL - Clinic A,8.044863534450997e-06
+conv_high,ANiMAL - Clinic A,1.8271382941748016e-05
+tonex_high,ANiMAL - Clinic A,1.0533520253375173e-05
+conv_clean,ANiMAL - Easy Tiger,4.747856564790709e-06
+tonex_clean,ANiMAL - Easy Tiger,5.133655122335767e-06
+conv_crunch,ANiMAL - Easy Tiger,5.6602816584927496e-06
+tonex_crunch,ANiMAL - Easy Tiger,6.514938377222279e-06
+conv_high,ANiMAL - Easy Tiger,2.732141365413554e-05
+tonex_high,ANiMAL - Easy Tiger,2.0462932297959924e-05
+conv_clean,ANiMAL - Rockshow,0.0003138108877465129
+tonex_clean,ANiMAL - Rockshow,0.0005680934991687536
+conv_crunch,ANiMAL - Rockshow,9.116015462495852e-06
+tonex_crunch,ANiMAL - Rockshow,8.97468544280855e-06
+conv_high,ANiMAL - Rockshow,7.827868103049695e-06
+tonex_high,ANiMAL - Rockshow,6.721743829984916e-06
+conv_clean,Actions - Devil_s Words,2.9197266485425644e-05
+tonex_clean,Actions - Devil_s Words,3.0479141059913673e-05
+conv_crunch,Actions - Devil_s Words,8.664652341394685e-06
+tonex_crunch,Actions - Devil_s Words,1.0329784345231019e-05
+conv_high,Actions - Devil_s Words,6.854318144178251e-06
+tonex_high,Actions - Devil_s Words,8.766787686909083e-06
+conv_clean,Actions - One Minute Smile,5.749417596234707e-06
+tonex_clean,Actions - One Minute Smile,6.289878911047708e-06
+conv_crunch,Actions - One Minute Smile,6.0963607211306226e-06
+tonex_crunch,Actions - One Minute Smile,6.489539828180568e-06
+conv_high,Actions - One Minute Smile,6.489539828180568e-06
+tonex_high,Actions - One Minute Smile,6.908076102263294e-06
+conv_clean,Actions - South Of The Water,2.2212265321286395e-05
+tonex_clean,Actions - South Of The Water,3.156969978590496e-05
+conv_crunch,Actions - South Of The Water,4.832564445678145e-05
+tonex_crunch,Actions - South Of The Water,7.543321407865733e-05
+conv_high,Actions - South Of The Water,0.0007451557903550565
+tonex_high,Actions - South Of The Water,0.00040055232238955796
+conv_clean,Aimee Norwich - Child,2.627477442729287e-05
+tonex_clean,Aimee Norwich - Child,4.2150626541115344e-05
+conv_crunch,Aimee Norwich - Child,0.0014269596431404352
+tonex_crunch,Aimee Norwich - Child,0.0024871178902685642
+conv_high,Aimee Norwich - Child,0.00031565441167913377
+tonex_high,Aimee Norwich - Child,0.0003604724770411849
+conv_clean,Alexander Ross - Goodbye Bolero,5.6602816584927496e-06
+tonex_clean,Alexander Ross - Goodbye Bolero,6.3889292505336925e-06
+conv_crunch,Alexander Ross - Goodbye Bolero,6.489539828180568e-06
+tonex_crunch,Alexander Ross - Goodbye Bolero,6.669435151707148e-06
+conv_high,Alexander Ross - Goodbye Bolero,5.704675004380988e-06
+tonex_high,Alexander Ross - Goodbye Bolero,8.597225132689346e-06
+conv_clean,Alexander Ross - Velvet Curtain,8.87012811290333e-06
+tonex_clean,Alexander Ross - Velvet Curtain,1.005115973384818e-05
+conv_crunch,Alexander Ross - Velvet Curtain,1.3420012692222372e-05
+tonex_crunch,Alexander Ross - Velvet Curtain,1.5206839634629432e-05
+conv_high,Alexander Ross - Velvet Curtain,1.2123987289669458e-05
+tonex_high,Alexander Ross - Velvet Curtain,1.3367694918997586e-05
+conv_clean,Angela Thomas Wade - Milk Cow Blues,0.00013765461335424334
+tonex_clean,Angela Thomas Wade - Milk Cow Blues,0.0003035655536223203
+conv_crunch,Angela Thomas Wade - Milk Cow Blues,0.00011682840704452246
+tonex_crunch,Angela Thomas Wade - Milk Cow Blues,0.0002287133247591555
+conv_high,Angela Thomas Wade - Milk Cow Blues,0.001504112733528018
+tonex_high,Angela Thomas Wade - Milk Cow Blues,0.0004477008478716016
+conv_clean,Atlantis Bound - It Was My Fault For Waiting,1.6701422282494605e-05
+tonex_clean,Atlantis Bound - It Was My Fault For Waiting,1.3525267604563851e-05
+conv_crunch,Atlantis Bound - It Was My Fault For Waiting,1.0011974154622294e-05
+tonex_crunch,Atlantis Bound - It Was My Fault For Waiting,8.398072168347426e-06
+conv_high,Atlantis Bound - It Was My Fault For Waiting,0.00019487278768792748
+tonex_high,Atlantis Bound - It Was My Fault For Waiting,3.734357233042829e-05
+conv_clean,Auctioneer - Our Future Faces,0.0019006215734407306
+tonex_clean,Auctioneer - Our Future Faces,0.001536726951599121
+conv_crunch,Auctioneer - Our Future Faces,0.002560870721936226
+tonex_crunch,Auctioneer - Our Future Faces,0.0011972112115472555
+conv_high,Auctioneer - Our Future Faces,1.812919435906224e-05
+tonex_high,Auctioneer - Our Future Faces,1.8631748389452696e-05
+conv_clean,AvaLuna - Waterduct,7.016861218289705e-06
+tonex_clean,AvaLuna - Waterduct,7.211375304905232e-06
+conv_crunch,AvaLuna - Waterduct,8.630873708170839e-06
+tonex_crunch,AvaLuna - Waterduct,9.009809218696319e-06
+conv_high,AvaLuna - Waterduct,8.076349331531674e-06
+tonex_high,AvaLuna - Waterduct,7.766951966914348e-06
+conv_clean,BigTroubles - Phantom,0.00031812931410968304
+tonex_clean,BigTroubles - Phantom,0.00037998449988663197
+conv_crunch,BigTroubles - Phantom,3.8378733734134585e-05
+tonex_crunch,BigTroubles - Phantom,5.0644717703107744e-05
+conv_high,BigTroubles - Phantom,3.120191104244441e-05
+tonex_high,BigTroubles - Phantom,2.0383158698678017e-05
+conv_clean,Bill Chudziak - Children Of No-one,5.794510343548609e-06
+tonex_clean,Bill Chudziak - Children Of No-one,5.727003099309513e-06
+conv_crunch,Bill Chudziak - Children Of No-one,7.353604814852588e-06
+tonex_crunch,Bill Chudziak - Children Of No-one,7.616726179549005e-06
+conv_high,Bill Chudziak - Children Of No-one,1.9449762476142496e-05
+tonex_high,Bill Chudziak - Children Of No-one,4.451983841136098e-05
+conv_clean,Black Bloc - If You Want Success,1.5147556041483767e-05
+tonex_clean,Black Bloc - If You Want Success,1.5506764611927792e-05
+conv_crunch,Black Bloc - If You Want Success,2.3369335394818336e-05
+tonex_crunch,Black Bloc - If You Want Success,2.152887827833183e-05
+conv_high,Black Bloc - If You Want Success,1.2123987289669458e-05
+tonex_high,Black Bloc - If You Want Success,1.4285516954259947e-05
+conv_clean,Celestial Shore - Die For Us,4.3488576920935884e-05
+tonex_clean,Celestial Shore - Die For Us,5.044728459324688e-05
+conv_crunch,Celestial Shore - Die For Us,1.3578202015196439e-05
+tonex_crunch,Celestial Shore - Die For Us,1.2411496754793916e-05
+conv_high,Celestial Shore - Die For Us,0.0002425115235382691
+tonex_high,Celestial Shore - Die For Us,0.0009528705850243568
+conv_clean,Chris Durban - Celebrate,0.0005953406798653305
+tonex_clean,Chris Durban - Celebrate,0.00038446192047558725
+conv_crunch,Chris Durban - Celebrate,0.00024777682847343385
+tonex_crunch,Chris Durban - Celebrate,5.967351535218768e-05
+conv_high,Chris Durban - Celebrate,4.5397864596452564e-05
+tonex_high,Chris Durban - Celebrate,1.3420012692222372e-05
+conv_clean,Clara Berry And Wooldog - Air Traffic,0.000204223018954508
+tonex_clean,Clara Berry And Wooldog - Air Traffic,0.0001736659905873239
+conv_crunch,Clara Berry And Wooldog - Air Traffic,0.0003640086797531694
+tonex_crunch,Clara Berry And Wooldog - Air Traffic,0.00013160856906324625
+conv_high,Clara Berry And Wooldog - Air Traffic,8.664652341394685e-06
+tonex_high,Clara Berry And Wooldog - Air Traffic,8.597225132689346e-06
+conv_clean,Clara Berry And Wooldog - Stella,0.000756881374400109
+tonex_clean,Clara Berry And Wooldog - Stella,0.0006785172154195607
+conv_crunch,Clara Berry And Wooldog - Stella,0.00013032974675297737
+tonex_crunch,Clara Berry And Wooldog - Stella,0.00011235327110625803
+conv_high,Clara Berry And Wooldog - Stella,7.936242036521435e-05
+tonex_high,Clara Berry And Wooldog - Stella,5.1241670007584617e-05
+conv_clean,Clara Berry And Wooldog - Waltz For My Victims,0.0035796428564935923
+tonex_clean,Clara Berry And Wooldog - Waltz For My Victims,0.00255091255530715
+conv_crunch,Clara Berry And Wooldog - Waltz For My Victims,0.00014971301425248384
+tonex_crunch,Clara Berry And Wooldog - Waltz For My Victims,0.00010032139107352123
+conv_high,Clara Berry And Wooldog - Waltz For My Victims,0.0005162724992260337
+tonex_high,Clara Berry And Wooldog - Waltz For My Victims,0.000638679601252079
+conv_clean,Cnoc An Tursa - Bannockburn,7.114058826118708e-05
+tonex_clean,Cnoc An Tursa - Bannockburn,0.00017468634177930653
+conv_crunch,Cnoc An Tursa - Bannockburn,2.5566076146787964e-05
+tonex_crunch,Cnoc An Tursa - Bannockburn,9.028039494296536e-05
+conv_high,Cnoc An Tursa - Bannockburn,0.005853960290551186
+tonex_high,Cnoc An Tursa - Bannockburn,0.008015269413590431
+conv_clean,Creepoid - OldTree,0.00013238185783848166
+tonex_clean,Creepoid - OldTree,0.0007222463027574122
+conv_crunch,Creepoid - OldTree,9.876620606519282e-05
+tonex_crunch,Creepoid - OldTree,0.0001784793275874108
+conv_high,Creepoid - OldTree,6.265356660151156e-06
+tonex_high,Creepoid - OldTree,4.917741989629576e-06
+conv_clean,Dark Ride - Burning Bridges,0.0001172855991171673
+tonex_clean,Dark Ride - Burning Bridges,3.975192885263823e-05
+conv_crunch,Dark Ride - Burning Bridges,7.353604814852588e-06
+tonex_crunch,Dark Ride - Burning Bridges,7.440286935889162e-06
+conv_high,Dark Ride - Burning Bridges,2.178264912799932e-05
+tonex_high,Dark Ride - Burning Bridges,2.2212265321286395e-05
+conv_clean,Dreamers Of The Ghetto - Heavy Love,0.0036076169926673174
+tonex_clean,Dreamers Of The Ghetto - Heavy Love,0.001220795325934887
+conv_crunch,Dreamers Of The Ghetto - Heavy Love,0.00015999077004380524
+tonex_crunch,Dreamers Of The Ghetto - Heavy Love,0.00012906335177831352
+conv_high,Dreamers Of The Ghetto - Heavy Love,5.255395535641583e-06
+tonex_high,Dreamers Of The Ghetto - Heavy Love,4.6197924348234665e-06
+conv_clean,Drumtracks - Ghost Bitch,0.00013472915452439338
+tonex_clean,Drumtracks - Ghost Bitch,7.39743045414798e-05
+conv_crunch,Drumtracks - Ghost Bitch,0.0001436975144315511
+tonex_crunch,Drumtracks - Ghost Bitch,0.00021739139629062265
+conv_high,Drumtracks - Ghost Bitch,2.291734199388884e-05
+tonex_high,Drumtracks - Ghost Bitch,1.32119585032342e-05
+conv_clean,Faces On Film - Waiting For Ga,1.1169150639034342e-05
+tonex_clean,Faces On Film - Waiting For Ga,9.516251338936854e-06
+conv_crunch,Faces On Film - Waiting For Ga,8.398072168347426e-06
+tonex_crunch,Faces On Film - Waiting For Ga,8.87012811290333e-06
+conv_high,Faces On Film - Waiting For Ga,4.985958366887644e-05
+tonex_high,Faces On Film - Waiting For Ga,2.954142473754473e-05
+conv_clean,Fergessen - Back From The Start,4.149717278778553e-05
+tonex_clean,Fergessen - Back From The Start,4.4346270442474633e-05
+conv_crunch,Fergessen - Back From The Start,1.2460071957320906e-05
+tonex_crunch,Fergessen - Back From The Start,9.151694030151702e-06
+conv_high,Fergessen - Back From The Start,0.0001529638102510944
+tonex_high,Fergessen - Back From The Start,0.00022560836805496365
+conv_clean,Fergessen - Nos Palpitants,9.479151231062133e-06
+tonex_clean,Fergessen - Nos Palpitants,9.895331459119916e-06
+conv_crunch,Fergessen - Nos Palpitants,2.1361343897297047e-05
+tonex_crunch,Fergessen - Nos Palpitants,2.238647357444279e-05
+conv_high,Fergessen - Nos Palpitants,5.464745754579781e-06
+tonex_high,Fergessen - Nos Palpitants,5.885760401724838e-06
+conv_clean,Fergessen - The Wind,4.3829644710058346e-05
+tonex_clean,Fergessen - The Wind,0.00010391067189630121
+conv_crunch,Fergessen - The Wind,7.058701157802716e-05
+tonex_crunch,Fergessen - The Wind,0.00012339458044152707
+conv_high,Fergessen - The Wind,6.761842087144032e-05
+tonex_high,Fergessen - The Wind,2.178264912799932e-05
+conv_clean,Flags - 54,1.0011974154622294e-05
+tonex_clean,Flags - 54,1.0249397746520117e-05
+conv_crunch,Flags - 54,1.202963903779164e-05
+tonex_crunch,Flags - 54,1.3525267604563851e-05
+conv_high,Flags - 54,9.895331459119916e-06
+tonex_high,Flags - 54,1.3315579963091295e-05
+conv_clean,Giselle - Moss,1.4453908988798503e-05
+tonex_clean,Giselle - Moss,1.3792024219583254e-05
+conv_crunch,Giselle - Moss,1.7778551409719512e-05
+tonex_crunch,Giselle - Moss,1.8704668036662042e-05
+conv_high,Giselle - Moss,2.7003115974366665e-05
+tonex_high,Giselle - Moss,1.6442494597868063e-05
+conv_clean,Grants - PunchDrunk,6.989505436649779e-06
+tonex_clean,Grants - PunchDrunk,7.382386229437543e-06
+conv_crunch,Grants - PunchDrunk,9.22347044252092e-06
+tonex_crunch,Grants - PunchDrunk,9.590888112143148e-06
+conv_high,Grants - PunchDrunk,2.6172339858021587e-05
+tonex_high,Grants - PunchDrunk,1.8704668036662042e-05
+conv_clean,Helado Negro - Mitad Del Mundo,2.383024366281461e-05
+tonex_clean,Helado Negro - Mitad Del Mundo,3.156969978590496e-05
+conv_crunch,Helado Negro - Mitad Del Mundo,3.3344182156724855e-05
+tonex_crunch,Helado Negro - Mitad Del Mundo,2.449082603561692e-05
+conv_high,Helado Negro - Mitad Del Mundo,1.6314541426254436e-05
+tonex_high,Helado Negro - Mitad Del Mundo,2.4586677682236768e-05
+conv_clean,Hezekiah Jones - Borrowed Heart,3.321419353596866e-05
+tonex_clean,Hezekiah Jones - Borrowed Heart,4.739097857964225e-05
+conv_crunch,Hezekiah Jones - Borrowed Heart,4.165958671364933e-05
+tonex_crunch,Hezekiah Jones - Borrowed Heart,5.62776840524748e-05
+conv_high,Hezekiah Jones - Borrowed Heart,1.0410802133264951e-05
+tonex_high,Hezekiah Jones - Borrowed Heart,9.553496965963859e-06
+conv_clean,Hollow Ground - Left Blind,5.3700681746704504e-05
+tonex_clean,Hollow Ground - Left Blind,4.870463817496784e-05
+conv_crunch,Hollow Ground - Left Blind,8.365331268578302e-06
+tonex_crunch,Hollow Ground - Left Blind,8.732609785511158e-06
+conv_high,Hollow Ground - Left Blind,1.2266898920643143e-05
+tonex_high,Hollow Ground - Left Blind,9.22347044252092e-06
+conv_clean,Hop Along - Sister Cities,0.010318174958229065
+tonex_clean,Hop Along - Sister Cities,0.004924510605633259
+conv_crunch,Hop Along - Sister Cities,0.003692853031679988
+tonex_crunch,Hop Along - Sister Cities,0.002917855279520154
+conv_high,Hop Along - Sister Cities,3.975192885263823e-05
+tonex_high,Hop Along - Sister Cities,3.282725083408877e-05
+conv_clean,Invisible Familiars - Disturbing Wildlife,3.535625000949949e-05
+tonex_clean,Invisible Familiars - Disturbing Wildlife,2.086652057187166e-05
+conv_crunch,Invisible Familiars - Disturbing Wildlife,2.5566076146787964e-05
+tonex_crunch,Invisible Familiars - Disturbing Wildlife,2.3369335394818336e-05
+conv_high,Invisible Familiars - Disturbing Wildlife,4.451983841136098e-05
+tonex_high,Invisible Familiars - Disturbing Wildlife,3.44026047969237e-05
+conv_clean,James May - All Souls Moon,0.0012448433553799987
+tonex_clean,James May - All Souls Moon,0.0007014082511886954
+conv_crunch,James May - All Souls Moon,0.0019006215734407306
+tonex_crunch,James May - All Souls Moon,0.0013224404538050294
+conv_high,James May - All Souls Moon,1.347253692074446e-05
+tonex_high,James May - All Souls Moon,1.2219074960739817e-05
+conv_clean,James May - Dont Let Go,1.709747994027566e-05
+tonex_clean,James May - Dont Let Go,1.6571451851632446e-05
+conv_crunch,James May - Dont Let Go,2.030369250860531e-05
+tonex_crunch,James May - Dont Let Go,1.7299014871241525e-05
+conv_high,James May - Dont Let Go,0.0001191323681268841
+tonex_high,James May - Dont Let Go,8.448042353847995e-05
+conv_clean,James May - If You Say,1.3058036529400852e-05
+tonex_clean,James May - If You Say,1.1125607670692261e-05
+conv_crunch,James May - If You Say,1.8999218809767626e-05
+tonex_crunch,James May - If You Say,1.5326106222346425e-05
+conv_high,James May - If You Say,7.071895652188687e-06
+tonex_high,James May - If You Say,6.439037861127872e-06
+conv_clean,James May - On The Line,2.161314114346169e-05
+tonex_clean,James May - On The Line,2.3923508706502616e-05
+conv_crunch,James May - On The Line,5.1241670007584617e-05
+tonex_crunch,James May - On The Line,5.3700681746704504e-05
+conv_high,James May - On The Line,0.00017813112935982645
+tonex_high,James May - On The Line,0.00025167776038870215
+conv_clean,Jay Menon - Through My Eyes,0.00019260289263911545
+tonex_clean,Jay Menon - Through My Eyes,0.0007194325444288552
+conv_crunch,Jay Menon - Through My Eyes,7.905303937150165e-05
+tonex_crunch,Jay Menon - Through My Eyes,0.00018850983178708702
+conv_high,Jay Menon - Through My Eyes,1.0249397746520117e-05
+tonex_high,Jay Menon - Through My Eyes,8.766787686909083e-06
+conv_clean,Johnny Lokke - Promises _ Lies,1.3525267604563851e-05
+tonex_clean,Johnny Lokke - Promises _ Lies,1.3058036529400852e-05
+conv_crunch,Johnny Lokke - Promises _ Lies,1.130080818256829e-05
+tonex_crunch,Johnny Lokke - Promises _ Lies,1.1256751349719707e-05
+conv_high,Johnny Lokke - Promises _ Lies,3.508111694827676e-05
+tonex_high,Johnny Lokke - Promises _ Lies,3.26992740156129e-05
+conv_clean,Johnny Lokke - Whisper To A Scream,5.908796538278693e-06
+tonex_clean,Johnny Lokke - Whisper To A Scream,6.025335551385069e-06
+conv_crunch,Johnny Lokke - Whisper To A Scream,5.113640781928552e-06
+tonex_crunch,Johnny Lokke - Whisper To A Scream,5.338155460776761e-06
+conv_high,Johnny Lokke - Whisper To A Scream,1.108223386836471e-05
+tonex_high,Johnny Lokke - Whisper To A Scream,9.856755241344217e-06
+conv_clean,Jokers_ Jacks _ Kings - Sea Of Leaves,1.1039027413062286e-05
+tonex_clean,Jokers_ Jacks _ Kings - Sea Of Leaves,1.0953122909995727e-05
+conv_crunch,Jokers_ Jacks _ Kings - Sea Of Leaves,8.766787686909083e-06
+tonex_crunch,Jokers_ Jacks _ Kings - Sea Of Leaves,9.628425686969422e-06
+conv_high,Jokers_ Jacks _ Kings - Sea Of Leaves,3.982512680522632e-06
+tonex_high,Jokers_ Jacks _ Kings - Sea Of Leaves,3.9980986912269145e-06
+conv_clean,Leaf - Come Around,3.815013769781217e-06
+tonex_clean,Leaf - Come Around,3.654559804999735e-06
+conv_crunch,Leaf - Come Around,4.125011855649063e-06
+tonex_crunch,Leaf - Come Around,3.9980986912269145e-06
+conv_high,Leaf - Come Around,7.211375304905232e-06
+tonex_high,Leaf - Come Around,5.908796538278693e-06
+conv_clean,Leaf - Summerghost,3.0479141059913673e-05
+tonex_clean,Leaf - Summerghost,3.1693256460130215e-05
+conv_crunch,Leaf - Summerghost,5.1845658163074404e-05
+tonex_crunch,Leaf - Summerghost,4.557554348139092e-05
+conv_high,Leaf - Summerghost,0.00014397841005120426
+tonex_high,Leaf - Summerghost,0.0002647848450578749
+conv_clean,Leaf - Wicked,0.011630992405116558
+tonex_clean,Leaf - Wicked,0.010110845789313316
+conv_crunch,Leaf - Wicked,0.002234362531453371
+tonex_crunch,Leaf - Wicked,0.002746901009231806
+conv_high,Leaf - Wicked,0.00018631403509061784
+tonex_high,Leaf - Wicked,0.00024156630388461053
+conv_clean,Lushlife - Toynbee Suite,1.1389440260245465e-05
+tonex_clean,Lushlife - Toynbee Suite,1.1750975318136625e-05
+conv_crunch,Lushlife - Toynbee Suite,6.144174221844878e-06
+tonex_crunch,Lushlife - Toynbee Suite,6.339210813166574e-06
+conv_high,Lushlife - Toynbee Suite,2.2125666873762384e-05
+tonex_high,Lushlife - Toynbee Suite,2.7535690605873242e-05
+conv_clean,Meaxic - Take A Step,1.1705164070008323e-05
+tonex_clean,Meaxic - Take A Step,9.22347044252092e-06
+conv_crunch,Meaxic - Take A Step,1.0249397746520117e-05
+tonex_crunch,Meaxic - Take A Step,9.553496965963859e-06
+conv_high,Meaxic - Take A Step,1.086788597604027e-05
+tonex_high,Meaxic - Take A Step,8.044863534450997e-06
+conv_clean,Meaxic - You Listen,8.766787686909083e-06
+tonex_clean,Meaxic - You Listen,8.203532161132898e-06
+conv_crunch,Meaxic - You Listen,6.314496204140596e-06
+tonex_crunch,Meaxic - You Listen,6.774462690373184e-06
+conv_high,Meaxic - You Listen,1.3315579963091295e-05
+tonex_high,Meaxic - You Listen,1.1843139873235486e-05
+conv_clean,Night Panther - Fire,7.296379408217035e-06
+tonex_clean,Night Panther - Fire,7.797351827321108e-06
+conv_crunch,Night Panther - Fire,1.0410802133264951e-05
+tonex_crunch,Night Panther - Fire,9.70394194155233e-06
+conv_high,Night Panther - Fire,1.8851369532058015e-05
+tonex_high,Night Panther - Fire,2.7214899091632105e-05
+conv_clean,North To Alaska - All The Same,2.014569145103451e-05
+tonex_clean,North To Alaska - All The Same,1.1936025657632854e-05
+conv_crunch,North To Alaska - All The Same,9.22347044252092e-06
+tonex_crunch,North To Alaska - All The Same,8.300232366309501e-06
+conv_high,North To Alaska - All The Same,0.00015936713316477835
+tonex_high,North To Alaska - All The Same,0.0003719108353834599
+conv_clean,Patrick Talbot - A Reason To Leave,5.638215043290984e-06
+tonex_clean,Patrick Talbot - A Reason To Leave,5.978447461529868e-06
+conv_crunch,Patrick Talbot - A Reason To Leave,6.216599558683811e-06
+tonex_crunch,Patrick Talbot - A Reason To Leave,6.464239049819298e-06
+conv_high,Patrick Talbot - A Reason To Leave,6.5917347455979325e-06
+tonex_high,Patrick Talbot - A Reason To Leave,7.557453500339761e-06
+conv_clean,Patrick Talbot - Set Me Free,9.028039494296536e-05
+tonex_clean,Patrick Talbot - Set Me Free,6.976470467634499e-05
+conv_crunch,Patrick Talbot - Set Me Free,0.0006499983137473464
+tonex_crunch,Patrick Talbot - Set Me Free,0.0007422528578899801
+conv_high,Patrick Talbot - Set Me Free,1.2411496754793916e-05
+tonex_high,Patrick Talbot - Set Me Free,1.1478769010864198e-05
+conv_clean,Phre The Eon - Everybody_s Falling Apart,5.978447461529868e-06
+tonex_clean,Phre The Eon - Everybody_s Falling Apart,6.439037861127872e-06
+conv_crunch,Phre The Eon - Everybody_s Falling Apart,7.646537596883718e-06
+tonex_crunch,Phre The Eon - Everybody_s Falling Apart,6.240931270440342e-06
+conv_high,Phre The Eon - Everybody_s Falling Apart,3.591300992411561e-05
+tonex_high,Phre The Eon - Everybody_s Falling Apart,2.679298268049024e-05
+conv_clean,Port St Willow - Stay Even,0.0009547316585667431
+tonex_clean,Port St Willow - Stay Even,0.0014779430348426104
+conv_crunch,Port St Willow - Stay Even,0.0005420927191153169
+tonex_crunch,Port St Willow - Stay Even,0.0006361912237480283
+conv_high,Port St Willow - Stay Even,3.44026047969237e-05
+tonex_high,Port St Willow - Stay Even,2.468290585966315e-05
+conv_clean,Remember December - C U Next Time,6.643433152930811e-06
+tonex_clean,Remember December - C U Next Time,6.339210813166574e-06
+conv_crunch,Remember December - C U Next Time,7.557453500339761e-06
+tonex_crunch,Remember December - C U Next Time,6.5917347455979325e-06
+conv_high,Remember December - C U Next Time,1.3525267604563851e-05
+tonex_high,Remember December - C U Next Time,1.3578202015196439e-05
+conv_clean,Secret Mountains - High Horse,0.0003604724770411849
+tonex_clean,Secret Mountains - High Horse,0.0004222329007461667
+conv_crunch,Secret Mountains - High Horse,0.0007027785759419203
+tonex_crunch,Secret Mountains - High Horse,0.0007839425234124064
+conv_high,Secret Mountains - High Horse,4.683888255385682e-05
+tonex_high,Secret Mountains - High Horse,5.6058292102534324e-05
+conv_clean,Skelpolu - Human Mistakes,2.4876488168956712e-05
+tonex_clean,Skelpolu - Human Mistakes,2.1953488612780347e-05
+conv_crunch,Skelpolu - Human Mistakes,2.4395345462835394e-05
+tonex_crunch,Skelpolu - Human Mistakes,2.3007034542388283e-05
+conv_high,Skelpolu - Human Mistakes,1.6442494597868063e-05
+tonex_high,Skelpolu - Human Mistakes,1.3684695659321733e-05
+conv_clean,Skelpolu - Together Alone,5.02506154589355e-05
+tonex_clean,Skelpolu - Together Alone,3.662130984594114e-05
+conv_crunch,Skelpolu - Together Alone,1.8925147742265835e-05
+tonex_crunch,Skelpolu - Together Alone,1.6571451851632446e-05
+conv_high,Skelpolu - Together Alone,1.7988115359912626e-05
+tonex_high,Skelpolu - Together Alone,1.8342892872169614e-05
+conv_clean,Snowmine - Curfews,8.87012811290333e-06
+tonex_clean,Snowmine - Curfews,8.732609785511158e-06
+conv_crunch,Snowmine - Curfews,2.4300239601871e-05
+tonex_crunch,Snowmine - Curfews,1.4854579603706952e-05
+conv_high,Snowmine - Curfews,6.827595370850759e-06
+tonex_high,Snowmine - Curfews,5.727003099309513e-06
+conv_clean,Spike Mullings - Mike_s Sulking,3.633632877608761e-05
+tonex_clean,Spike Mullings - Mike_s Sulking,2.7643460271065123e-05
+conv_crunch,Spike Mullings - Mike_s Sulking,1.5446308680111542e-05
+tonex_crunch,Spike Mullings - Mike_s Sulking,2.0383158698678017e-05
+conv_high,Spike Mullings - Mike_s Sulking,0.00010804956400534138
+tonex_high,Spike Mullings - Mike_s Sulking,8.648364018881693e-05
+conv_clean,St Vitus - Word Gets Around,0.00010071400174638256
+tonex_clean,St Vitus - Word Gets Around,5.967351535218768e-05
+conv_crunch,St Vitus - Word Gets Around,3.360569826327264e-05
+tonex_crunch,St Vitus - Word Gets Around,2.411114110145718e-05
+conv_high,St Vitus - Word Gets Around,2.576658698671963e-05
+tonex_high,St Vitus - Word Gets Around,2.8970060157007538e-05
+conv_clean,Steven Clark - Bounty,6.04891829425469e-06
+tonex_clean,Steven Clark - Bounty,6.339210813166574e-06
+conv_crunch,Steven Clark - Bounty,9.22347044252092e-06
+tonex_crunch,Steven Clark - Bounty,8.430940397374798e-06
+conv_high,Steven Clark - Bounty,5.338155460776761e-06
+tonex_high,Steven Clark - Bounty,6.774462690373184e-06
+conv_clean,Strand Of Oaks - Spacestation,7.706508768023923e-06
+tonex_clean,Strand Of Oaks - Spacestation,7.982258466654457e-06
+conv_crunch,Strand Of Oaks - Spacestation,1.2219074960739817e-05
+tonex_crunch,Strand Of Oaks - Spacestation,9.934061381500214e-06
+conv_high,Strand Of Oaks - Spacestation,4.94715895911213e-05
+tonex_high,Strand Of Oaks - Spacestation,2.420550663373433e-05
+conv_clean,Sweet Lights - You Let Me Down,1.9988918211311102e-05
+tonex_clean,Sweet Lights - You Let Me Down,1.6442494597868063e-05
+conv_crunch,Sweet Lights - You Let Me Down,1.6124473404488526e-05
+tonex_crunch,Sweet Lights - You Let Me Down,1.473898100812221e-05
+conv_high,Sweet Lights - You Let Me Down,0.00029193953378126025
+tonex_high,Sweet Lights - You Let Me Down,0.0005463420529849827
+conv_clean,Swinging Steaks - Lost My Way,5.296614290273283e-06
+tonex_clean,Swinging Steaks - Lost My Way,4.583841018757084e-06
+conv_crunch,Swinging Steaks - Lost My Way,5.401080215960974e-06
+tonex_crunch,Swinging Steaks - Lost My Way,5.09370465806569e-06
+conv_high,Swinging Steaks - Lost My Way,0.00041004724334925413
+tonex_high,Swinging Steaks - Lost My Way,0.000285736023215577
+conv_clean,The Districts - Vermont,9.934061381500214e-06
+tonex_clean,The Districts - Vermont,9.442196642339695e-06
+conv_crunch,The Districts - Vermont,7.827868103049695e-06
+tonex_crunch,The Districts - Vermont,8.398072168347426e-06
+conv_high,The Districts - Vermont,5.380023139878176e-06
+tonex_high,The Districts - Vermont,4.995184099243488e-06
+conv_clean,The Long Wait - Back Home To Blue,5.2868166676489636e-05
+tonex_clean,The Long Wait - Back Home To Blue,3.071818355238065e-05
+conv_crunch,The Long Wait - Back Home To Blue,4.985958366887644e-05
+tonex_crunch,The Long Wait - Back Home To Blue,4.101373633602634e-05
+conv_high,The Long Wait - Back Home To Blue,1.1568796253413893e-05
+tonex_high,The Long Wait - Back Home To Blue,1.3684695659321733e-05
+conv_clean,The Scarlet Brand - Les Fleurs Du Mal,9.04507305676816e-06
+tonex_clean,The Scarlet Brand - Les Fleurs Du Mal,1.0011974154622294e-05
+conv_crunch,The Scarlet Brand - Les Fleurs Du Mal,7.616726179549005e-06
+tonex_crunch,The Scarlet Brand - Les Fleurs Du Mal,6.827595370850759e-06
+conv_high,The Scarlet Brand - Les Fleurs Du Mal,1.6061610949691385e-05
+tonex_high,The Scarlet Brand - Les Fleurs Du Mal,1.2805474398192018e-05
+conv_clean,The So So Glos - Emergency,7.797351827321108e-06
+tonex_clean,The So So Glos - Emergency,8.463937774649821e-06
+conv_crunch,The So So Glos - Emergency,6.4139344431168865e-06
+tonex_crunch,The So So Glos - Emergency,6.989505436649779e-06
+conv_high,The So So Glos - Emergency,1.1936025657632854e-05
+tonex_high,The So So Glos - Emergency,1.3684695659321733e-05
+conv_clean,The Wrong_Uns - Rothko,2.291734199388884e-05
+tonex_clean,The Wrong_Uns - Rothko,2.309707815584261e-05
+conv_crunch,The Wrong_Uns - Rothko,1.373825580230914e-05
+tonex_crunch,The Wrong_Uns - Rothko,1.8271382941748016e-05
+conv_high,The Wrong_Uns - Rothko,1.2411496754793916e-05
+tonex_high,The Wrong_Uns - Rothko,1.2266898920643143e-05
+conv_clean,Tim Taler - Stalker,9.405385753780138e-06
+tonex_clean,Tim Taler - Stalker,9.442196642339695e-06
+conv_crunch,Tim Taler - Stalker,9.70394194155233e-06
+tonex_crunch,Tim Taler - Stalker,7.982258466654457e-06
+conv_high,Tim Taler - Stalker,0.00011191530938958749
+tonex_high,Tim Taler - Stalker,0.00029886059928685427
+conv_clean,Titanium - Haunted Age,1.0370214113208931e-05
+tonex_clean,Titanium - Haunted Age,9.628425686969422e-06
+conv_crunch,Titanium - Haunted Age,3.619466588133946e-05
+tonex_crunch,Titanium - Haunted Age,3.5633544030133635e-05
+conv_high,Titanium - Haunted Age,8.203532161132898e-06
+tonex_high,Titanium - Haunted Age,6.5917347455979325e-06
+conv_clean,Traffic Experiment - Once More _With Feeling_,6.352188938762993e-05
+tonex_clean,Traffic Experiment - Once More _With Feeling_,5.540522761293687e-05
+conv_crunch,Traffic Experiment - Once More _With Feeling_,8.648364018881693e-05
+tonex_crunch,Traffic Experiment - Once More _With Feeling_,6.278188084252179e-05
+conv_high,Traffic Experiment - Once More _With Feeling_,0.0007250710041262209
+tonex_high,Traffic Experiment - Once More _With Feeling_,0.00012509299267549068
+conv_clean,Traffic Experiment - Sirens,1.8851369532058015e-05
+tonex_clean,Traffic Experiment - Sirens,2.014569145103451e-05
+conv_crunch,Traffic Experiment - Sirens,7.58703163228347e-06
+tonex_crunch,Traffic Experiment - Sirens,8.398072168347426e-06
+conv_high,Traffic Experiment - Sirens,1.1659530173346866e-05
+tonex_high,Traffic Experiment - Sirens,1.2805474398192018e-05
+conv_clean,Triviul - Angelsaint,8.732609785511158e-06
+tonex_clean,Triviul - Angelsaint,7.211375304905232e-06
+conv_crunch,Triviul - Angelsaint,7.797351827321108e-06
+tonex_crunch,Triviul - Angelsaint,8.107959729386494e-06
+conv_high,Triviul - Angelsaint,2.4876488168956712e-05
+tonex_high,Triviul - Angelsaint,4.149717278778553e-05
+conv_clean,Triviul - Dorothy,2.2212265321286395e-05
+tonex_clean,Triviul - Dorothy,1.3846004549122881e-05
+conv_crunch,Triviul - Dorothy,2.7969301299890503e-05
+tonex_crunch,Triviul - Dorothy,2.5071594791370444e-05
+conv_high,Triviul - Dorothy,1.4510477740259375e-05
+tonex_high,Triviul - Dorothy,1.3109143765177578e-05
+conv_clean,Voelund - Comfort Lives In Belief,1.0783312973217107e-05
+tonex_clean,Voelund - Comfort Lives In Belief,1.1750975318136625e-05
+conv_crunch,Voelund - Comfort Lives In Belief,1.5326106222346425e-05
+tonex_crunch,Voelund - Comfort Lives In Belief,1.6314541426254436e-05
+conv_high,Voelund - Comfort Lives In Belief,1.8559108866611496e-05
+tonex_high,Voelund - Comfort Lives In Belief,2.7003115974366665e-05
+conv_clean,Wall Of Death - Femme,3.0124059776426293e-05
+tonex_clean,Wall Of Death - Femme,4.1822626371867955e-05
+conv_crunch,Wall Of Death - Femme,6.502816540887579e-05
+tonex_crunch,Wall Of Death - Femme,6.132763519417495e-05
+conv_high,Wall Of Death - Femme,0.00013819332525599748
+tonex_high,Wall Of Death - Femme,0.0001459601044189185
+conv_clean,Young Griffo - Blood To Bone,1.4854579603706952e-05
+tonex_clean,Young Griffo - Blood To Bone,1.689828968665097e-05
+conv_crunch,Young Griffo - Blood To Bone,7.766951966914348e-06
+tonex_crunch,Young Griffo - Blood To Bone,8.732609785511158e-06
+conv_high,Young Griffo - Blood To Bone,2.3552616767119616e-05
+tonex_high,Young Griffo - Blood To Bone,1.2123987289669458e-05
+conv_clean,Young Griffo - Facade,7.905303937150165e-05
+tonex_clean,Young Griffo - Facade,7.572842878289521e-05
+conv_crunch,Young Griffo - Facade,4.2647468944778666e-05
+tonex_crunch,Young Griffo - Facade,4.985958366887644e-05
+conv_high,Young Griffo - Facade,3.120191104244441e-05
+tonex_high,Young Griffo - Facade,2.5566076146787964e-05
+conv_clean,Young Griffo - Pennies,6.6175330175610725e-06
+tonex_clean,Young Griffo - Pennies,7.183260549936676e-06
+conv_crunch,Young Griffo - Pennies,7.557453500339761e-06
+tonex_crunch,Young Griffo - Pennies,7.071895652188687e-06
+conv_high,Young Griffo - Pennies,2.2125666873762384e-05
+tonex_high,Young Griffo - Pennies,2.5666135115898214e-05
