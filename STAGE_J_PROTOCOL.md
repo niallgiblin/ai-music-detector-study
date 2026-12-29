@@ -161,3 +161,16 @@ They are close copies, but not as close as the NAM captures (0.0015, 0.0016 and 
 - **Short clips** are repeated to fill a detector's window, as in Stage D.
 - **Tests:** clips and mixes are tested separately, each with its own Holm correction over the three tones.
 - **"Names a decoder"** means WhyFlagged labels the file as EnCodec, a 44.1 or 48 kHz upsampler, or Suno. The time-stretching label does not count.
+
+**29 Dec 2026, Melodyne renders.** Written before any tuned vocal was scored.
+
+- **Version:** Melodyne 5.4.2 studio, 30-day trial, standalone app.
+- **Algorithm:** Melodic for all five files. The protocol had not named one. Left to itself, Melodyne chose a polyphonic algorithm for the first two files, probably because some songs have harmonies in the vocal. Its manual recommends Melodic for singing, and Stage D's tool also followed one voice at a time. Where voices overlap, Melodic can pick the wrong note.
+- **Macro:** as planned, on all notes: Pitch Center 70%, Pitch Drift 35%, "Snap to chord scale" off.
+- **Export:** WAV, 44.1 kHz, 24-bit. All five files have exactly the length of the originals, and `check` found no problem in any of the 134 songs.
+
+**29 Dec 2026, scoring tuned vocals.** Also written before scoring.
+
+- **Mixes:** drums and bass of the same minute, plus the vocal, at -14 LUFS. The control uses the file Melodyne was given, so the two differ only by Melodyne.
+- **Correction:** Holm runs over the two tuning tools, and Auto-Tune is still missing. Until then p is doubled, which is the most Holm can do to it.
+- **Only full mixes are scored,** as the tests above say. Stage D also scored bare vocals.
