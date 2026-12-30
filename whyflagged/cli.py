@@ -1,7 +1,8 @@
 """whyflagged scan <file or folder>... [--html report.html] [--json report.json] [--sonics]
 whyflagged compare before.wav after.wav [--html ...] [--json ...]
-whyflagged explain song.wav [--stems folder] [--music folder] [--ast] [--html ...] [--json ...]"""
-import argparse, json, os, pathlib, subprocess, sys
+whyflagged explain song.wav [--stems folder] [--music folder] [--ast] [--html ...] [--json ...]
+whyflagged appeal song.wav [--explain] [--stems folder] [--html letter.html] [--json ...]"""
+import argparse, datetime, hashlib, json, os, pathlib, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from . import __version__, diagnostics as D, findings as F
@@ -74,8 +75,10 @@ def main(argv=None):
     c = sub.add_parser("compare", help="what did a processing step change?"); c.add_argument("before", type=pathlib.Path); c.add_argument("after", type=pathlib.Path)
     e = sub.add_parser("explain", help="which frequencies or stems made an open detector flag a song?"); e.add_argument("song", type=pathlib.Path); e.add_argument("--stems", type=pathlib.Path, help="folder with the stems of this song"); e.add_argument("--music", type=pathlib.Path, help="folder with 6 or more songs of your own to swap in, instead of the ones that come with the tool")
     e.add_argument("--ast", action="store_true", help="also ask the 60 s transformer (700 MB download, about 3 minutes a song, no licence stated by its authors)"); e.add_argument("--all", action="store_true", help="explain the detectors that did not flag the song too")
-    for q in (s, c, e): q.add_argument("--html", type=pathlib.Path, help="write a report to open in a browser"); q.add_argument("--json", type=pathlib.Path, help="write the measurements")
-    a = p.parse_args(argv); code = 0
+    w = sub.add_parser("appeal", help="write a letter that asks a person to review your song"); w.add_argument("song", type=pathlib.Path); w.add_argument("--explain", action="store_true", help="also ask the open detectors, and print what they said"); w.add_argument("--stems", type=pathlib.Path, help="folder with the stems of this song, for --explain")
+    for q in (s, c, e, w): q.add_argument("--html", type=pathlib.Path, help="write a report to open in a browser"); q.add_argument("--json", type=pathlib.Path, help="write the measurements")
+    a = p.parse_args(argv); code = 0; note = ""
+    if a.do == "appeal" and a.stems and not a.explain: p.error("--stems needs --explain")
     if a.do == "scan":
         files = [(f, a.sonics, str(f.relative_to(d))) if d.is_dir() else (f, a.sonics, f.name if len({p.name for p in a.paths}) == len(a.paths) else str(f)) for d in a.paths for f in (sorted(q for q in d.rglob("*") if q.suffix.lower() in AUDIO and not q.name.startswith(".")) if d.is_dir() else [d])]
         if not files: p.error("no audio files found")
@@ -93,10 +96,20 @@ def main(argv=None):
         try: q = E.explain(a.song, a.stems, a.music, a.ast, a.all, lambda t: print(t + " ...", file=sys.stderr, flush=True))
         except Exception as x: print(f"could not explain: {x}", file=sys.stderr); return 1
         show_explained(q); data = dict(tool="whyflagged", version=__version__, **q)
+    elif a.do == "appeal":
+        r = _try((a.song,)); q = None
+        if "error" in r: print("could not read " + r["error"], file=sys.stderr); return 1
+        show(r)
+        if a.explain:
+            from . import explain as E
+            try: q = E.explain(a.song, a.stems, say=lambda t: print(t + " ...", file=sys.stderr, flush=True))
+            except Exception as x: print(f"could not explain: {x}", file=sys.stderr); return 1
+            show_explained(q)
+        data = dict(tool="whyflagged", version=__version__, appeal=dict(made=datetime.date.today().isoformat(), sha256=hashlib.sha256(a.song.read_bytes()).hexdigest(), result=r, explained=q)); a.html = a.html or pathlib.Path(a.song.stem + ".appeal.html"); note = "\nOpen it in a browser, fill it in, tick your evidence, and print it or save it as a PDF."
     else:
         try: q = compare(a.before, a.after)
         except Exception as e: print(f"could not compare: {e}", file=sys.stderr); return 1
         print("\n" + q["summary"]); new = [f["title"] for f in q["after"]["findings"] if f["level"] != "ok" and f["id"] not in {g["id"] for g in q["before"]["findings"]}]; print("New after processing: " + ("; ".join(new) if new else "nothing")); data = dict(tool="whyflagged", version=__version__, **q)
     if a.json: a.json.write_text(json.dumps(data, indent=1, allow_nan=False), "utf-8"); print(f"\nwrote {a.json}")
-    if a.html: from .report_html import html; a.html.write_text(html(data), "utf-8"); print(f"\nwrote {a.html}")
+    if a.html: from .report_html import html; a.html.write_text(html(data), "utf-8"); print(f"\nwrote {a.html}{note}")
     return code

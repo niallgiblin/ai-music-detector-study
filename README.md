@@ -24,7 +24,7 @@ The study above asks about neural guitar amps. Ten later stages widen it:
 | --- | --- | --- |
 | [A: forensics](STAGE_A_FORENSICS.md) | Can the Fourier detector be fooled, and can it say *why* it flagged something? | **Yes, and only partly.** A 1% speed change defeats it. A regular comb alone does not mean AI, because mains hum and held synth notes leave one too. |
 | [B: studio tools](STAGE_B_TOOLCHAIN.md) | Do other tools get human music flagged: LSTM amps, stem separators, voice changers, plain effects? | **Some do.** LSTM amps do not. HTDemucs stems do on one of nine detectors, and a held synth chord on two. Voice conversion was not flagged significantly more, but leaves the clearest mark. |
-| [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. |
+| [C: WhyFlagged](whyflagged/README.md) | What in *my* file could trip a detector? | A free tool, on the command line or [in the browser](web/index.html). It gives no AI score, and nothing is uploaded. If a song was turned down, it also [writes an appeal](whyflagged/README.md#write-an-appeal) to fill in and send. |
 | [D: mastering, tuning & 2025–2026 AI](STAGE_D_PRODUCER_TOOLS.md) | Do automated mastering or vocal pitch correction get human music flagged — and do 2024 detectors still catch Suno v4.5–v5.5, stereo Udio, and ACE-Step 3.5B? | **Mastering: no significant increase**, even when mastered to a Suno v5.5 reference. **Pitch correction: yes, on one of nine detectors** (6.7% of mixes flagged untouched, 11.9% after natural tuning, 14.1% after hard Auto-Tune). **Modern AI:** `SpecTTTra` collapses to `0-18%` on Suno v4.5–v5.5 (still `90-95%` on v3.5 in the same file format), and `lofcz`/`fourier_sonics` miss `93-100%` of local `ACE-Step 3.5B` WAVs — while frozen `WhyFlagged` catches **`100%` of `ACE-Step 3.5B`** (`86.13 Hz`) and **`92-100%` of `48 kHz` Suno v4.5–v5.5** (`200/400 Hz`) zero-shot (and a 28 Dec audit uncovered a `46.875 Hz` comb in Udio's stereo side channel `L - R` on `95-97.5%` of Udio v1/v1.5 tracks). |
 | [E: which part did it?](STAGE_E_EXPLAIN.md) | Can we show what in a song pushed a detector over the line? | **Yes for frequency ranges and stems, seldom for a moment in time.** Swapping the blamed parts for ordinary human music lowers the score more than swapping random parts. Now in the tool as `whyflagged explain`. |
 | [F: inaudible changes](STAGE_F_INAUDIBLE.md) | Do rounding, dither or 0.1 dB flip a verdict? | **Seldom.** Eight of nine detectors flip at most 1 of 195 human songs. The Fourier detector fitted on Suno/Udio flips 12 and loses 5 of its 6 flags, because of the MP3 step in front of it. |
@@ -38,6 +38,7 @@ The study above asks about neural guitar amps. Ten later stages widen it:
 .venv/bin/python -m whyflagged scan song.wav --html report.html
 .venv/bin/python -m whyflagged compare dry.wav processed.wav
 .venv/bin/python -m whyflagged explain song.wav --stems my_stems/
+.venv/bin/python -m whyflagged appeal song.wav
 ```
 
 ## Question 1: solo guitar

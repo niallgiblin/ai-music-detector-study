@@ -3,7 +3,7 @@
 Your song was called AI and it isn't? This tool looks for things in the file that make AI-music detectors go wrong, and explains each one.
 **It gives no AI score of its own.** It comes out of [a study of open detectors](../README.md).
 
-- **In the browser:** open [`web/index.html`](../web/index.html) and drop files in to scan or compare before & after. Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
+- **In the browser:** open [`web/index.html`](../web/index.html) and drop files in to scan them, compare before & after, or write an [appeal](#write-an-appeal). Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
 - **On the command line:** `pip install ./whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
 
 ```bash
@@ -11,6 +11,7 @@ whyflagged scan song.wav                                   # findings in the ter
 whyflagged scan my_album/ --html report.html --json report.json
 whyflagged compare dry.wav processed.wav --html diff.html  # what did this plugin add?
 whyflagged explain song.wav --stems my_stems/              # which frequencies or stem set an open detector off?
+whyflagged appeal song.wav                                 # a letter that asks a person to review the song
 ```
 
 Inside this repository it also runs without installing: `.venv/bin/python -m whyflagged scan song.wav`.
@@ -55,6 +56,21 @@ These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` f
 - **Other replacement music can give another answer.** Against an earlier test with different songs, the strongest range was the same in 13 of 21 flags and the strongest stem in 11 of 16.
 - **It explains open detectors only.** Details: [Stage E](../STAGE_E_EXPLAIN.md).
 - **Its detectors are steady.** Rounding, dither, a 0.1 dB volume change or a trip through 48 kHz cleared none of their 21 flags on human songs ([Stage F](../STAGE_F_INAUDIBLE.md)).
+
+## Write an appeal
+
+A distributor turned your song down as AI, and it isn't? `appeal` makes a letter to fill in, print and send. In the browser, click **Write an appeal** on a scanned file.
+
+```bash
+whyflagged appeal song.wav                                 # writes song.appeal.html
+whyflagged appeal song.wav --explain --stems my_stems/     # adds what the open detectors said
+```
+
+- **You fill in** who made the song and how, and tick the evidence you can send. Empty fields and unticked evidence are not printed. What you type stays on the page and is gone when you close it.
+- **The tool fills in** every finding, in words for a reviewer, and the file's SHA-256 fingerprint. Findings that count against the song are printed too. In a test, the letter for a Suno song said that it carries marks like Suno's.
+- **The letter is not enough by itself.** MusicHub says that written statements and screenshots can't replace recordings or project files, and it allows 7 days to appeal.
+- **Where the checklist comes from:** the help pages of [Ditto](https://support.dittomusic.com/en/articles/16038555-my-release-was-flagged-as-ai-generated-how-do-i-prove-it-isn-t) (30 November 2026) and [MusicHub](https://intercom.help/music-hub/en/articles/13602355-musichub-s-ai-policies-and-procedures) (10 February 2026), read on 30 December 2026. Other services can ask for other things.
+- **Not tested:** whether a letter like this gets a song accepted. No distributor has seen one.
 
 ## How far to trust the comb test
 

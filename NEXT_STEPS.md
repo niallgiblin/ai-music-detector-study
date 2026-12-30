@@ -27,6 +27,7 @@ Updated 29 Dec 2026 after Stages F to I; before that, 28 Dec 2026 after completi
 4. **A comb rule for ACE-Step 1.5: tried and left out, 29 Dec 2026** ([Stage I](STAGE_I_COMBS.md)). It named 108 of 150 unseen songs, but also 10 of 240 human songs with a held synth chord. A next try needs another idea, such as whether the comb goes on when the music stops, and new songs with held notes.
 5. **Decoder combs in human music: partly fixed, 29 Dec 2026** ([Stage I](STAGE_I_COMBS.md)). Time-stretching is one cause and is now named. Three of the four songs from [Stage H](STAGE_H_ELECTRONIC.md) still get the decoder label, and why is not known.
 6. **Try `explain` on songs that a distributor really rejected.**
+7. **An appeal letter: done, 30 Dec 2026, in 0.5.0** ([how it works](whyflagged/README.md#write-an-appeal)). `whyflagged appeal`, and a button in the browser version. No distributor has seen one yet, so whether it helps is not known. The checklist follows two distributors' help pages and will need checking again when those change.
 
 ## Remaining optional tests that require your accounts or hardware
 

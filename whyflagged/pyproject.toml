@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whyflagged"
-version = "0.4.0"
+version = "0.5.0"
 description = "Measures what could make an AI-music detector flag a file, and explains it. Gives no AI score."
 readme = "README.md"
 requires-python = ">=3.9"

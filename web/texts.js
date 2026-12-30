@@ -21,6 +21,68 @@ const WHYFLAGGED_TEXTS = {
   "silence": ["caution", "A lot of silence: {percent}% of the file", "Some detectors were never trained on silence. In the study, two published models went from flagging 2-5% of human songs to 68-98% when the songs were padded with silence. Trim the start and the end."],
   "short": ["info", "Shorter than two minutes", "Some detectors need 120 s and fill the rest with silence, which got most human songs flagged in the study. If you can, test the full song rather than a clip."],
   "clipping": ["info", "Clipped peaks: {count} flat tops", "The loudest peaks are cut off flat. In the study, 6 dB of hard clipping did not get more human songs flagged, so this is a sound-quality note rather than a likely cause."],
-  "overs": ["info", "Peaks above full scale: {peak} dBTP", "Players and encoders can clip these peaks. A ceiling of -1 dBTP avoids that. Detectors are unlikely to care."]
+  "overs": ["info", "Peaks above full scale: {peak} dBTP", "Players and encoders can clip these peaks. A ceiling of -1 dBTP avoids that. Detectors are unlikely to care."],
+  "appeal": {
+    "version": "0.5.0",
+    "title": "Request for a review by a person",
+    "intro": "This song was flagged or rejected as AI-generated. I ask that a person reviews it, using the evidence listed here.",
+    "fields": [["Artist", ""], ["Song title", ""], ["Distributor or service", ""], ["Date of the rejection", ""], ["Case or release number", ""]],
+    "account": ["How this song was made", "Who wrote, played and sang it, when, and in which software? Name every AI tool you used, also for stems, vocals or mastering, and what it did."],
+    "file": "The file this report describes",
+    "fingerprint": "Fingerprint (SHA-256)",
+    "fingerprint_note": "Only an identical copy of the file has this fingerprint.",
+    "measured": "What was measured in the file",
+    "measured_note": "Every finding is listed, also the ones that count against the song.",
+    "open": "What open detectors said",
+    "open_note": "These are freely available detectors. They don't show how any company's detector reacts.",
+    "evidence": "Evidence I can send",
+    "evidence_help": "Tick what you have. Only ticked items are printed.",
+    "items": [
+      ["The project file from my music software", "Send a copy, never your only one.", "Ditto accepts this."],
+      ["A screen recording that walks through the project", "Show the tracks, play some of them alone, and open the plugins and edits.", "Ditto and MusicHub accept this."],
+      ["A phone video of the main parts being sung or played", "One take with the phone's own sound, no backing track and no editing. Face, and hands or instrument, in view.", "MusicHub generally requires this."],
+      ["Unedited stems or MIDI files, exported from the project", "Don't send stems that a separator split from the finished song. They aren't originals, and they can carry a decoder's marks.", "Ditto and MusicHub accept this."],
+      ["Raw recordings and demos", "Unprocessed takes, voice memos and early sketches.", "Ditto accepts this."],
+      ["Dated earlier versions", "A cloud folder's version history or old messages with the file attached. Dates on your own disk change too easily to prove much.", "Our suggestion."],
+      ["A list of every tool, loop and sample used", "Include AI tools, and say what each one did.", "MusicHub has its own form for this."],
+      ["My history as an artist", "Older releases, live videos, long-standing social accounts and press.", "Ditto accepts this."]
+    ],
+    "background": "What a detector's result can show",
+    "background_items": [
+      "A detector gives a probability. It cannot see how a song was made.",
+      "Human songs do get flagged. In the study behind this tool, at least one of nine open detectors flagged about one in eight of 195 human songs.",
+      "Detectors differ a lot. A small test of one commercial detector flagged none of 42 human songs, so these figures say nothing about yours."
+    ],
+    "limits": "This report does not prove that a person made the song, and it gives no AI score. WhyFlagged measured only the audio file. Everything else was filled in by the sender.",
+    "before": "Before you send it",
+    "before_note": "For you only. This part is not printed.",
+    "before_items": [
+      ["Check the deadline today.", "MusicHub allows 7 days after the rejection. Other services can differ."],
+      ["This page is not enough by itself.", "MusicHub says written statements and screenshots can't replace recordings or project files. Attach the evidence you ticked."],
+      ["Measure the exact file you uploaded.", "The fingerprint fits no other export of the song."],
+      ["Name every AI tool you used, however small.", "A reviewer may find its marks too. MusicHub, for one, allows AI for mixing and mastering."],
+      ["Follow the service's own steps first.", "Use its form or support chat, and attach this page there."]
+    ],
+    "sources": "Taken from the help pages of Ditto (30 November 2026) and MusicHub (10 February 2026), read on 30 December 2026. Check the current page of the service you use.",
+    "review": {
+      "comb_encodec_family": "Audio that went through an EnCodec-type neural codec carries these marks. They show how the sound was processed, not who wrote or played it. The sender should say which tool was used.",
+      "comb_upsampler_44k1": "Stem separators, AI voice changers and some time-stretching leave these marks, and so can other neural decoders. They show a processing step, not who wrote or played the music. The sender should say which tool was used.",
+      "comb_upsampler_48k": "Neural codecs, vocoders and AI generators that work at 48 kHz, Udio among them, leave these marks. They show a processing step, not who wrote or played the music. The sender should say which tool was used.",
+      "comb_suno_family": "Most songs by the AI generators Suno and YuE in the study carried these marks, and none of 931 human files did. One commercial guitar loop did too, so they are a strong hint but no proof. The sender should say whether either generator was used for any part of the song.",
+      "comb_stretch": "Common time-stretching software leaves these marks without any AI. Some neural decoders work in the same steps, so they settle nothing either way.",
+      "comb_hardware": "Pickups, cables and power supplies leave these marks in recordings. So did most songs by the AI generator ACE-Step 1.5 in the study, so they settle nothing either way.",
+      "comb_unidentified": "Held synth notes and chords do this in human music. It fits no AI decoder that the tool knows.",
+      "comb_none": "The tool found none of the decoder patterns it knows. That is no proof of a human, because many AI songs leave none either.",
+      "comb_untestable": "The file has too little clean treble for this test, so it says nothing about decoder patterns.",
+      "section": "The marks appear in one part of the song only, as a single processed loop, sample or section would cause. The sender should say what was used there.",
+      "cutoff_low": "The treble is missing, as after low-quality encoding. Detectors can react to the file format itself: one open detector in the study flagged 97-100% of human songs after such a step.",
+      "cutoff_high": "This fits an ordinary lossy encoder and is common in human music.",
+      "rate_low": "The file has no treble above half its sample rate. Detectors trained on full-quality music can mistake the format for the content.",
+      "silence": "Silence can mislead detectors: two published ones went from flagging 2-5% of human songs to 68-98% when silence was added.",
+      "short": "Some detectors fill short files with silence, which got most human songs flagged in the study.",
+      "clipping": "This is a loudness effect. In the study, hard clipping did not get more human songs flagged.",
+      "overs": "This is a loudness effect that is unlikely to matter to a detector."
+    }
+  }
 };
 if (typeof module !== "undefined" && module.exports) module.exports = WHYFLAGGED_TEXTS;

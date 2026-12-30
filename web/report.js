@@ -133,5 +133,27 @@
     host.append(h("article", { class: "result" }, [h("header", {}, [h("h2", {}, q.file.name), h("p", {}, `Listened to ${clock(q.heard_s[0])}\u2013${clock(q.heard_s[1])}`)]), h("p", { class: "lead" }, q.summary),
       h("div", { class: "card scroll" }, table(["Open detector", "Score (flagged above 0.5)", ""], q.detectors.map(d => [d.name, num(d.score, 2), d.flagged ? "flagged" : ""]))), ...q.detectors.filter(d => d.bands).map(part)]));
   }
-  root.WhyFlagged = Object.assign(root.WhyFlagged || {}, { render, renderAll, renderCompare, renderExplain });
+  /* A letter to fill in and print: everything measured, in words for a reviewer, plus the sender's own account and evidence. q = { made, result, explained }, T = the sentences. */
+  let letters = 0;
+  function renderAppeal(host, q, T, always = false) {
+    const r = q.result, f = r.file, n = ++letters; let typed = false;
+    const entry = (label, hint, long) => {                                             // a form field on screen, plain text on paper; an empty one is not printed
+      const id = `appeal-${n}-${label.toLowerCase().replace(/\W+/g, "-")}`, box = h(long ? "textarea" : "input", { id, rows: long ? 5 : null, "aria-describedby": hint ? id + "-hint" : null }), text = h("div", { class: "typed" }), row = h("div", { class: "entry empty" }, [h("label", { for: id }, label), hint ? h("p", { class: "hint", id: id + "-hint" }, hint) : null, box, text]);
+      box.addEventListener("input", () => { typed = true; text.textContent = box.value; row.classList.toggle("empty", !box.value.trim()); if (long) { box.style.height = "auto"; box.style.height = box.scrollHeight + 2 + "px"; } }); return row;
+    };
+    const items = T.items.map(([title, tip, who], i) => { const id = `appeal-${n}-item-${i}`, box = h("input", { type: "checkbox", id }), li = h("li", { class: "empty" }, [box, h("div", {}, [h("label", { for: id }, title), h("p", { class: "hint" }, `${tip} ${who}`)])]); box.addEventListener("change", () => { typed = true; li.classList.toggle("empty", !box.checked); ev.classList.toggle("empty", !items.some(k => !k.classList.contains("empty"))); }); return li; });
+    const ev = h("section", { class: "empty" }, [h("h3", {}, T.evidence), h("p", { class: "hint" }, T.evidence_help), h("ul", { class: "ticks" }, items)]), x = q.explained, flags = x ? x.detectors.filter(d => d.flagged) : [];
+    const facts = [["Name", f.name], ["Length and format", meta(f)], q.sha256 ? [T.fingerprint, h("span", {}, [h("code", {}, q.sha256), h("small", {}, T.fingerprint_note)])] : null, ["Measured", `${new Date(q.made + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}, with WhyFlagged ${T.version}`]].filter(Boolean);
+    const print = h("button", { type: "button", class: "primary" }, "Print or save as PDF"), paper = h("div", { class: "paper" }, [
+      h("header", {}, [h("h2", {}, T.title), h("p", {}, T.intro)]),
+      h("section", { class: "entries" }, T.fields.map(([label, hint]) => entry(label, hint))), h("section", {}, entry(T.account[0], T.account[1], true)), ev,
+      h("section", {}, [h("h3", {}, T.file), h("dl", { class: "facts" }, facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))]),
+      h("section", {}, [h("h3", {}, T.measured), h("p", {}, T.measured_note), h("ul", { class: "said" }, r.findings.map(g => h("li", {}, [h("b", {}, g.title + ". "), T.review[g.id]])))]),
+      x ? h("section", {}, [h("h3", {}, T.open), h("p", {}, `${flags.length} of ${x.detectors.length} flagged this song. ${T.open_note}`), h("ul", { class: "said" }, x.detectors.map(d => h("li", {}, [h("b", {}, `${d.name}: ${num(d.score, 2)}${d.flagged ? ", flagged" : ""}. `), d.flagged && d.bands && d.bands.clear ? `It reacted most to ${d.bands.top.join(" and ")}.` : "", d.flagged && d.stems && d.stems.clear ? ` The stem it reacted to most: ${d.stems.top.join(" and ")}.` : ""])))]) : null,
+      h("section", {}, [h("h3", {}, T.background), h("ul", { class: "said" }, T.background_items.map(t => h("li", {}, t)))]), h("p", { class: "limits" }, T.limits)]);
+    const el = h("article", { class: "appeal" + (always ? " printing" : "") }, [h("aside", { class: "notes" }, [h("h3", {}, T.before), h("p", { class: "hint" }, T.before_note), h("ul", { class: "said" }, T.before_items.map(([a, b]) => h("li", {}, [h("b", {}, a + " "), b]))), h("p", { class: "hint" }, T.sources)]), paper, print]);
+    print.addEventListener("click", () => { el.classList.add("printing"); addEventListener("afterprint", () => { typed = false; if (!always) el.classList.remove("printing"); }, { once: true }); window.print(); });
+    addEventListener("beforeunload", e => { if (typed && el.isConnected) e.preventDefault(); }); host.append(el); return el;
+  }
+  root.WhyFlagged = Object.assign(root.WhyFlagged || {}, { render, renderAll, renderCompare, renderExplain, renderAppeal });
 })(window);

@@ -3,7 +3,7 @@
 Made-up signals run anywhere. The five real files (human song, humming guitar, separated stem, EnCodec, Suno) need the study's data folder and are skipped without it.
 The comparison with the JavaScript version needs node.
 """
-import json, pathlib, shutil, subprocess
+import hashlib, json, pathlib, shutil, subprocess
 import numpy as np, pytest, soundfile as sf
 from whyflagged import cli, diagnostics as D, findings as F
 from whyflagged.report_html import html
@@ -109,6 +109,32 @@ def test_compare_silent_and_unequal_lengths(tmp_path):
 
 def test_never_claims_ai():
     for id, t in F.texts().items(): assert "is AI-generated" not in str(t) and "neural amp" not in str(t), id
+
+
+def test_appeal_has_words_for_every_finding():
+    T = F.texts(); assert set(T["appeal"]["review"]) == {k for k, v in T.items() if isinstance(v, list)} and T["appeal"]["version"] == cli.__version__
+
+
+def test_appeal_file(tmp_path, monkeypatch):
+    x = noise(); p = saved(tmp_path, x + teeth(200, len(x)), name="my<script>song.wav"); monkeypatch.chdir(tmp_path); before = p.read_bytes(); assert cli.main(["appeal", str(p), "--json", "a.json"]) == 0 and p.read_bytes() == before
+    s = (tmp_path / "my<script>song.appeal.html").read_text("utf-8"); q = json.loads((tmp_path / "a.json").read_text())["appeal"]; assert "my<script>" not in s and "https://" not in s and "http://" not in s.replace("http://www.w3.org/2000/svg", "")
+    assert q["sha256"] == hashlib.sha256(before).hexdigest() and q["explained"] is None and "comb_suno_family" in ids(q["result"])
+    assert cli.main(["appeal", str(tmp_path / "missing.wav")]) == 1
+    with pytest.raises(SystemExit): cli.main(["appeal", str(p), "--stems", str(tmp_path)])
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_appeal_letter_hides_nothing(tmp_path):
+    """The part that gets printed names every finding, also the ones against the song. Fields and evidence start out empty, so nothing is claimed for the sender."""
+    T = F.texts(); made = [dict(id=k, level=v[0], title="T:" + k, text="") for k, v in T.items() if isinstance(v, list)]; q = dict(made="2026-12-30", sha256="ab" * 32, result=dict(file=dict(name="x.wav", seconds=61, sample_rate=44100, channels=2, format="WAV"), findings=made))
+    q["explained"] = dict(detectors=[dict(name="D1", score=.9, flagged=True, bands=dict(clear=True, top=["1-2 Hz"])), dict(name="D2", score=.1, flagged=False)])
+    js = """const E = tag => ({ tag, a: {}, kids: [], style: {}, classList: { add() {}, remove() {}, toggle() {}, contains: () => true }, setAttribute(k, v) { this.a[k] = String(v); }, append(...c) { this.kids.push(...c); }, addEventListener() {} });
+global.document = { createElement: E, createElementNS: (n, t) => E(t) }; global.addEventListener = () => {}; global.window = {}; require("./web/report.js"); const q = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")), T = require("./web/texts.js").appeal, el = window.WhyFlagged.renderAppeal(E("div"), q, T);
+const off = new Set(["hint", "notes"]), walk = e => typeof e === "string" ? e : off.has(e.a.class) || / ?empty/.test(e.a.class || "") || e.tag === "button" ? "" : e.kids.map(walk).join(" "); console.log(walk(el));"""
+    (tmp_path / "q.json").write_text(json.dumps(q)); out = subprocess.run(["node", "-e", js, str(tmp_path / "q.json")], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    for f in made: assert f["title"] in out and T["appeal"]["review"][f["id"]] in out, f["id"]
+    for w in ("ab" * 32, "30 December 2026", "D1: 0.90, flagged", "1-2 Hz", "D2: 0.10", T["appeal"]["limits"]): assert w in out, w
+    for w in (T["appeal"]["account"][0], T["appeal"]["items"][0][0], T["appeal"]["before"]): assert w not in out, w
 
 
 def test_assets_match_web():

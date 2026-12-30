@@ -44,7 +44,9 @@
     return { channels: Array.from({ length: a.numberOfChannels }, (_, i) => a.getChannelData(i)), rate: a.sampleRate, info };
   }
 
-  function attachExport(holder, data, stem) {
+  const sha256 = async file => { try { return [...new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer()))].map(b => b.toString(16).padStart(2, "0")).join(""); } catch { return null; } };      // some browsers refuse this on file://; the letter then leaves it out
+
+  function attachExport(holder, data, stem, file) {
     const header = holder.querySelector(".result > header");
     if (!header) return;
     const bar = document.createElement("div"); bar.className = "result-bar";
@@ -57,6 +59,15 @@
     });
     const pr = document.createElement("button"); pr.type = "button"; pr.textContent = "Print / PDF";
     pr.addEventListener("click", () => window.print());
+    if (file) {
+      const ap = document.createElement("button"); ap.type = "button"; ap.textContent = "Write an appeal"; let letter = null;
+      ap.addEventListener("click", async () => {
+        ap.disabled = true;
+        if (!letter) { const d = new Date(), two = v => String(v).padStart(2, "0"); letter = W.renderAppeal(holder, { made: `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`, sha256: await sha256(file), result: data }, WHYFLAGGED_TEXTS.appeal); }
+        ap.disabled = false; scrollTo(letter); letter.querySelector("input").focus({ preventScroll: true });
+      });
+      acts.append(ap);
+    }
     acts.append(dl, pr); bar.append(textWrap, acts); header.append(bar);
   }
 
@@ -68,7 +79,7 @@
         const m = W.summarise(await W.measure(a.channels, a.rate, p => { bar.value = p; }));
         return { file: a.info, ...m, findings: W.findings(m, a.info) };
       });
-      const holder = document.createElement("div"); $("results").prepend(holder); W.render(holder, res); attachExport(holder, res, file.name.replace(/\.[^.]+$/, "")); box.remove(); return holder;
+      const holder = document.createElement("div"); $("results").prepend(holder); W.render(holder, res); attachExport(holder, res, file.name.replace(/\.[^.]+$/, ""), file); box.remove(); return holder;
     } catch (e) {
       bar.remove(); box.classList.add("error"); console.error(e);
       text.textContent = e.name === "EncodingError" ? `Your browser cannot decode ${file.name}. Convert it to WAV or FLAC and try again.` : `Could not analyse ${file.name}: ${e.message}`;
