@@ -1,0 +1,66 @@
+# Puts whyflagged/ on PyPI when a tag like v0.5.0 is pushed. Started by hand, it only builds and tests.
+# PyPI trusts this file by its name (Trusted Publishing), so there is no password or token anywhere.
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: The tag must match the version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" whyflagged/pyproject.toml
+      - run: python -m pip install build twine
+      - run: python -m build whyflagged --outdir dist
+      - run: python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+  test:
+    needs: build
+    strategy:
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.14" }
+          - { os: windows-latest, python: "3.13" }
+          - { os: macos-latest, python: "3.13" }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - run: python -m pip install dist/*.whl
+      - run: mkdir empty && cd empty && python ../tests/check_package.py
+  publish:
+    needs: test
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/whyflagged/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

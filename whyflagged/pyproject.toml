@@ -1,4 +1,5 @@
 # The tool on its own, without the study's dependencies:  pip install ./whyflagged
+# On PyPI: a pushed tag like v0.5.0 starts .github/workflows/publish.yml
 [build-system]
 requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
@@ -11,10 +12,17 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT AND CC-BY-3.0 AND CC-BY-4.0"
 license-files = ["LICENSE", "assets/music/CREDITS.md"]
+authors = [{ name = "Niall Giblin" }]
+keywords = ["ai-music", "audio", "detection", "forensics", "false-positives"]
 dependencies = ["numpy>=1.24", "scipy>=1.10", "soundfile>=0.12"]
 
 [project.optional-dependencies]
 ast = ["transformers>=4.40", "torch>=2.1"]
+
+[project.urls]
+"Browser version" = "https://niallgiblin.github.io/ai-music-detector-study/"
+"Source and study" = "https://github.com/niallgiblin/ai-music-detector-study"
+Issues = "https://github.com/niallgiblin/ai-music-detector-study/issues"
 
 [project.scripts]
 whyflagged = "whyflagged.cli:main"

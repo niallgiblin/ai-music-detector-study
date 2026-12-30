@@ -1,10 +1,10 @@
 # WhyFlagged
 
 Your song was called AI and it isn't? This tool looks for things in the file that make AI-music detectors go wrong, and explains each one.
-**It gives no AI score of its own.** It comes out of [a study of open detectors](../README.md).
+**It gives no AI score of its own.** It comes out of [a study of open detectors](https://github.com/niallgiblin/ai-music-detector-study/blob/main/README.md).
 
-- **In the browser:** open [WhyFlagged](https://niallgiblin.github.io/ai-music-detector-study/), or [`web/index.html`](../web/index.html) from a copy of this repository, and drop files in to scan them, compare before & after, or write an [appeal](#write-an-appeal). Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
-- **On the command line:** `pip install ./whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
+- **In the browser:** open [WhyFlagged](https://niallgiblin.github.io/ai-music-detector-study/), or [`web/index.html`](https://github.com/niallgiblin/ai-music-detector-study/blob/main/web/index.html) from a copy of this repository, and drop files in to scan them, compare before & after, or write an [appeal](#write-an-appeal). Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
+- **On the command line:** `pip install whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
 
 ```bash
 whyflagged scan song.wav                                   # findings in the terminal
@@ -41,7 +41,7 @@ whyflagged explain song.wav --music my_other_songs/                    # swap in
 - It listens to 120 s of the song. It needs ffmpeg.
 - It checks itself: four songs that had no part in the answer are swapped in, and it tells you how often that removed the flag, for the blamed parts and for others. If the blamed parts do no better, it says that nothing stands out.
 - `--ast` also asks a 60 s transformer. It is a 700 MB download, takes about 3 minutes per song, and its authors state no licence.
-- The twelve songs it swaps in are free to share, under CC BY: [credits](assets/music/CREDITS.md).
+- The twelve songs it swaps in are free to share, under CC BY: [credits](https://github.com/niallgiblin/ai-music-detector-study/blob/main/whyflagged/assets/music/CREDITS.md).
 
 **How far to trust it.** Tested on 22 false flags of human songs, one of which did not come back, with music that had no part in the answer:
 
@@ -54,8 +54,8 @@ These 22 flags are from the SpecTTTra models and the 60 s transformer. `lofcz` f
 
 - **Swapping almost anything removes most flags.** The answer ranks the parts. It does not prove that one part alone is to blame.
 - **Other replacement music can give another answer.** Against an earlier test with different songs, the strongest range was the same in 13 of 21 flags and the strongest stem in 11 of 16.
-- **It explains open detectors only.** Details: [Stage E](../STAGE_E_EXPLAIN.md).
-- **Its detectors are steady.** Rounding, dither, a 0.1 dB volume change or a trip through 48 kHz cleared none of their 21 flags on human songs ([Stage F](../STAGE_F_INAUDIBLE.md)).
+- **It explains open detectors only.** Details: [Stage E](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_E_EXPLAIN.md).
+- **Its detectors are steady.** Rounding, dither, a 0.1 dB volume change or a trip through 48 kHz cleared none of their 21 flags on human songs ([Stage F](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_F_INAUDIBLE.md)).
 
 ## Write an appeal
 
@@ -85,9 +85,9 @@ whyflagged appeal song.wav --explain --stems my_stems/     # adds what the open 
 | MUSDB mixes saved as 48 kHz MP3 | 135 | 0% |
 | MUSDB vocals (one was too quiet in the highs to test) | 49 | 0% |
 | Guitar: dry, amp plugin, NAM captures (60 each) | 240 | 0% |
-| **Electronic FMA songs** ([Stage H](../STAGE_H_ELECTRONIC.md)) | 200 | **1.5%** |
+| **Electronic FMA songs** ([Stage H](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_H_ELECTRONIC.md)) | 200 | **1.5%** |
 | Other FMA songs, one per artist (Stage H) | 200 | 0% |
-| New FMA songs, about half electronic ([Stage I](../STAGE_I_COMBS.md)) | 393 | 0.3% |
+| New FMA songs, about half electronic ([Stage I](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_I_COMBS.md)) | 393 | 0.3% |
 
 | Audio that went through a decoder | Files | Named correctly |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ whyflagged appeal song.wav --explain --stems my_stems/     # adds what the open 
 | Full mix with a BigVGAN vocal | 49 | 0% |
 | ACE-Step songs (first version, 3.5B) | 30 | 100% |
 | Udio songs (v1, stereo side channel) | 40 | 100% |
-| Udio songs (v1.5 / from 2025, [Stage G](../STAGE_G_GENERATORS.md)) | 40 / 40 | 92% / 78% |
+| Udio songs (v1.5 / from 2025, [Stage G](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_G_GENERATORS.md)) | 40 / 40 | 92% / 78% |
 | YuE songs, named as Suno's comb | 40 | 90% |
 | DiffRhythm songs | 40 | 8% |
 | ACE-Step 1.5 songs, 78% of them mistaken for mains hum | 280 | 0% |
@@ -113,13 +113,13 @@ whyflagged appeal song.wav --explain --stems my_stems/     # adds what the open 
 **Suno (since 0.2.0; fixed 200 Hz hum-overlap suppression in 0.3.1):** its songs leave a 200 Hz comb, and so do songs by YuE. The rule was chosen on 120 other Suno songs; none of the 931 human files in the validation got this label.
 The 200 Hz spacing is measured, since Suno does not publish its model. One guitar loop from a commercial sample library also carries a 200 Hz comb, and I could not find out why. So the tool names the likeness, not the source.
 **Udio (since 0.3.1):** Udio songs leave a 46.875 Hz (48 kHz / 1024) comb concentrated in the stereo side channel (`L - R`), which mono downmixing hides. When stereo mid (`L + R`) finds no decoder comb, `scan` checks the side channel too (`40/40` Udio v1 songs in this dataset, replicated on `10/10` Udio v1 and `19/20` Udio v1.5 from an independent corpus, with `0/49` stereo human mixes flagged). If a track has already been summed to mono, this comb is gone.
-**Time-stretching (since 0.4.0):** stretching audio with a phase vocoder leaves a comb without any AI. Before, 57 of 80 human files stretched with `librosa` were said to carry a decoder's comb. Now it is 1, and they get a note that names time-stretching ([Stage I](../STAGE_I_COMBS.md)). This works for the usual window of 2048 samples. A window of 1024 leaves the same comb as HTDemucs, and 37 of 40 such files still get the decoder label. In return, one of the 49 BigVGAN vocals and one of the 40 Udio songs from 2025 are now called time-stretching.
+**Time-stretching (since 0.4.0):** stretching audio with a phase vocoder leaves a comb without any AI. Before, 57 of 80 human files stretched with `librosa` were said to carry a decoder's comb. Now it is 1, and they get a note that names time-stretching ([Stage I](https://github.com/niallgiblin/ai-music-detector-study/blob/main/STAGE_I_COMBS.md)). This works for the usual window of 2048 samples. A window of 1024 leaves the same comb as HTDemucs, and 37 of 40 such files still get the decoder label. In return, one of the 49 BigVGAN vocals and one of the 40 Udio songs from 2025 are now called time-stretching.
 
 For BigVGAN I added its 86.13 Hz spacing after looking at these same vocals, so expect a little less on others. The Seed-VC files played no part in the tuning, but were made with a fast setting that makes the comb stronger; expect fewer hits in mixes.
 Stems from Mel-Band RoFormer, a separator without upsampling layers, have no known comb: it reported none in 98 files.
 
 **Coded sections:** it found 12 of 16 songs' 30 s EnCodec section, usually within 4 s at each end, and reported a section in none of 70 human songs.
-Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyflagged_validation_items.csv), [sections](../results/whyflagged_sections.csv). Script: [src/check_whyflagged.py](../src/check_whyflagged.py).
+Tables: [rates](https://github.com/niallgiblin/ai-music-detector-study/blob/main/results/whyflagged_validation.csv), [files](https://github.com/niallgiblin/ai-music-detector-study/blob/main/results/whyflagged_validation_items.csv), [sections](https://github.com/niallgiblin/ai-music-detector-study/blob/main/results/whyflagged_sections.csv). Script: [src/check_whyflagged.py](https://github.com/niallgiblin/ai-music-detector-study/blob/main/src/check_whyflagged.py).
 
 - **A decoder comb is not proof of AI.** Human guitar through a neural codec, or a human vocal pulled from a mix by a stem separator, carries the same marks.
 - **No comb is not proof of a human.** See the misses above. It also named nothing in 86 Splice Variations, which are made by AI. A 1% speed change is enough to hide a decoder.
@@ -135,7 +135,7 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 
 ## Licence and patents
 
-The code is [MIT-licensed](LICENSE) and contains no trained weights and no code from the detectors it was tested against. The songs in `assets/music` keep [their own licences](assets/music/CREDITS.md).
+The code is [MIT-licensed](https://github.com/niallgiblin/ai-music-detector-study/blob/main/whyflagged/LICENSE) and contains no trained weights and no code from the detectors it was tested against. The songs in `assets/music` keep [their own licences](https://github.com/niallgiblin/ai-music-detector-study/blob/main/whyflagged/assets/music/CREDITS.md).
 **The licence does not cover other people's patents.** Deezer has two pending European applications on detecting synthetic music, with counterparts in the US. They were filed in December 2024 and published in June 2026. I read their claims on 30 December 2026. This is a description, not legal advice:
 
 - [EP4765117A1](https://patents.google.com/patent/EP4765117A1/en) claims a method that averages a spectrogram over time, frequency by frequency, and uses the result to classify a song as synthetic.
