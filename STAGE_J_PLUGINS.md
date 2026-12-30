@@ -120,7 +120,16 @@ Results: [stage_j_tuned.csv](results/stage_j_tuned.csv).
 
 ## Auto-Tune: does hard tuning get a human song flagged?
 
-30 Dec 2026. **Not settled.** AST 60 s flags 14 of 134 songs with the vocal hard-tuned in Auto-Tune, and 9 with it untouched. Five songs gained a flag and none lost one. That is too few to rule out chance (p = 0.06, corrected 0.125), and too many to call it safe.
+30 Dec 2026. **At most a little, on AST 60 s.** Two tests, both with the vocal at Auto-Tune's hardest setting:
+
+| Test | Songs | Flagged tuned | Flagged untouched | Verdict |
+| --- | ---: | ---: | ---: | --- |
+| First: finished stems | 134 | 14 | 9 | **Not settled** |
+| Second: new songs, raw multitracks | 292 | 4 | 1 | **Safe** |
+
+### First test, on 134 songs: not settled
+
+Five songs gained a flag and none lost one. That is too few to rule out chance (p = 0.06, corrected 0.125), and too many to call it safe.
 
 The same minute per song as for Melodyne, with the vocal through Auto-Tune Pro 11.6.0: Retune Speed 0, chromatic, Humanize and Flex-Tune 0.
 
@@ -135,31 +144,59 @@ The same minute per song as for Melodyne, with the vocal through Auto-Tune Pro 1
 
 WhyFlagged named no decoder in any mix.
 
-### Two signs that the rise is real
+### Second test, on 292 new songs: safe
 
-I looked at both only after seeing the result, so they do not change the verdict.
+Same day. The first test could not settle it, so I ran a second one on songs the study had not used: raw multitracks from [RawStems](https://huggingface.co/datasets/yongyizang/RawStems) (Cambridge-MT library), by 195 artists. The rules were written before any of these songs was tuned or scored, and only the new songs count for this verdict.
+
+**AST 60 s flags 4 of 292 songs with hard Auto-Tune, and 1 untouched.** By the protocol's rule that is safe.
+
+| Detector | Tuned | Untouched | Only tuned / only untouched | 95% interval, points | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **AST 60 s (main test)** | **4** | **1** | 3 / 0 | -0.6 to +3.1 | **Safe** |
+| SpecTTTra gamma 120 s | 26 | 19 | 7 / 0 | +0.4 to +4.7 | Safe |
+| SpecTTTra alpha 5 s | 16 | 12 | 5 / 1 | -0.6 to +3.6 | Safe |
+| SpecTTTra alpha 120 s | 7 | 6 | 1 / 0 | -1.1 to +2.0 | Safe |
+| Fourier, fitted on Suno/Udio | 9 | 10 | 7 / 8 | -3.3 to +2.6 | Safe |
+| `lofcz` | 1 | 1 | 0 / 0 | -1.5 to +1.5 | Safe |
+| The other three | 0 | 0 | 0 / 0 | -1.3 to +1.3 | Safe |
+
+WhyFlagged named no decoder in any mix.
+
+**"Safe" here means a rise of 5 points or more is ruled out. It does not mean no effect at all:**
+
+- **The scores of AST 60 s rise again** over the songs as a whole, a little less than in the first test.
+- **All changes on AST 60 s go one way.** Over both tests, eight songs gained a flag and none lost one. Pooled, that would be p = 0.008. The protocol rules out pooling, because I only added the second test after seeing the first, so this is a hint and not a result.
+- **SpecTTTra gamma 120 s gained seven songs and lost none** (p = 0.016, corrected 0.14). In the first test it was 2 and 2.
+
+**These songs sit further from the line.** Untouched, AST 60 s flags 0.3% of them, against 6.7% in the first test. So a small push carries fewer of them over it. The likely reason is the material: raw recordings at a fixed balance here, finished stems there. I did not test that. **For finished productions, the first test is the closer match, and it stays not settled.**
+
+### Two signs in the first test that the rise is real
+
+I looked at both only after seeing the first result, so they do not change its verdict.
 
 - **The scores of AST 60 s go up over the songs as a whole,** not only in the five that crossed the line. Four other detectors shift upwards too, without more flags.
 - **It hits the same songs as Stage D's open tool.** [Stage D](STAGE_D_PRODUCER_TOOLS.md)'s hard tuning got 19 of these songs flagged, and all 14 from Auto-Tune are among them.
-
-A clear answer needs new songs with separate vocals. This test already used 134 of the study's 135 full mixes.
 
 ### How the prediction did
 
 | Prediction | Result |
 | --- | --- |
 | 2. Auto-Tune raises flags on AST 60 s, to between 14 and 20 songs | **Half right.** 14 songs, but the rise is not significant |
+| Second test: it raises flags on AST 60 s, 6 to 18 songs gained, at most 3 lost | **Wrong.** 3 gained, none lost, and safe by the rule |
+| Second test: no significant rise on the other eight | **Right** |
 
 ### Limits
 
 - **One setting, the hardest.** Auto-Tune at a gentle speed was not tested. Melodyne above was gentle, so the two results do not compare the two products.
-- **How hard:** in 24 songs with a clear pitch, from every third song, the typical distance from the nearest semitone fell from 19 cents to 1. Melodyne left 13.
+- **How hard:** in 24 songs with a clear pitch, from every third song, the typical distance from the nearest semitone fell from 19 cents to 1. Melodyne left 13. In the second test it fell from 14 to 1 (19 songs measured).
 - **Chromatic, one input type for all songs.** Real productions choose the key and the voice type.
-- **"Safe" is judged per comparison.** With the interval widened for two tools, SpecTTTra gamma 120 s ends at +5.04 points and the Suno/Udio Fourier detector at +5.7.
+- **The second test tuned lead vocals only.** Backing vocals were left out, and so were guitars, keys and synths.
+- **"Safe" is judged per comparison.** In the first test, with the interval widened for two tools, SpecTTTra gamma 120 s ends at +5.04 points and the Suno/Udio Fourier detector at +5.7.
 
 ### Checks
 
-- All 134 tuned vocals were checked for gaps, shifts and unprocessed audio, and none had any. The trial added no sound in silent passages.
+- All 134 and all 292 tuned vocals were checked for gaps, shifts and unprocessed audio, and none had any. The trial added no sound in silent passages.
+- Of the 294 new songs chosen, two were left out before scoring: one had a silent lead vocal in its minute, one had silent drums and bass.
 - The Fourier, cepstral and `lofcz` scores of the untouched and Melodyne mixes were computed again and came out identical. Their other scores are those of 29 Dec.
 
 ```bash
@@ -170,7 +207,17 @@ for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d tuned; done
 ../.venv/bin/python stage_j_score.py summary_tuned
 ```
 
-Results: [stage_j_tuned.csv](results/stage_j_tuned.csv), together with Melodyne.
+```bash
+# second test; `fetch` downloads about 24 GB
+../.venv/bin/python stage_j_new.py choose
+../.venv/bin/python stage_j_new.py fetch
+../.venv/bin/python stage_j_new.py tune
+../.venv/bin/python stage_j_new.py check
+for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d new; done
+../.venv/bin/python stage_j_score.py summary_new
+```
+
+Results: [stage_j_tuned.csv](results/stage_j_tuned.csv) for the first test, together with Melodyne, and [stage_j_autotune_new.csv](results/stage_j_autotune_new.csv) for the second.
 
 ## Ozone: does mastering with Ozone 12 get a human song flagged?
 

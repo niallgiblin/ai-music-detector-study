@@ -196,3 +196,18 @@ They are close copies, but not as close as the NAM captures (0.0015, 0.0016 and 
 - **Repeat runs** differ only by rounding (-214 dB).
 - **Scoring:** same songs, mixes and detectors as for Melodyne. Holm now runs over both tools, which replaces the doubled p for Melodyne. The untouched and Melodyne mixes keep their scores of 29 Dec on the four SpecTTTra detectors and AST 60 s; the rest is computed again for all three.
 - **Check of the renders:** no problem in any of the 134 songs. Nothing was muted, and no sound was added in silent passages.
+
+**30 Dec 2026, Auto-Tune on new songs.** The first Auto-Tune test was not settled: 14 songs against 9 on AST 60 s, five gained and none lost. This is a second test, on songs the study has not used. Written after that result, and before any new song was tuned or scored.
+
+- **Only the new songs count.** The two tests are not pooled for the verdict, because the second one was only added after seeing the first.
+- **Songs:** [RawStems v3](https://huggingface.co/datasets/yongyizang/RawStems), raw multitracks from the Cambridge-MT library. All songs with a lead vocal, drums and bass, at least 80 seconds long, by artists that are not in the study: 294 songs by 195 artists. Songs with the same title as one in the study are left out too, and so are artists with several such titles, because they may be the same band under another name.
+- **Minute:** the one with most singing, as before, but from the whole song.
+- **Vocal:** all lead vocal tracks added up, in mono. Backing vocals are left out, so Auto-Tune mostly follows one voice. In the first test they were part of the vocal.
+- **Mix:** drums, bass and vocal, at the median balance of the first test's 134 songs: vocal 2.6 dB below drums and bass, drums 0.2 dB above bass. No other processing. These mixes are rougher than those of the first test, which used finished stems.
+- **Auto-Tune:** version and settings as above. The tuned vocal is matched in level to the untouched one.
+- **Left out before scoring:** songs whose lead vocal is silent in that minute, or whose drums and bass both are, and songs that cannot be read. Nothing is left out after scoring.
+- **Main test:** AST 60 s, tuned against untouched, exact McNemar, one test, no correction. The names of the results stay the same: raises flags, safe, not settled.
+- **Secondary:** the other eight detectors and "names a decoder", Holm over the nine.
+- **How sure can it get?** If the true effect is as large as in the first test, the chance of a clear result is about 75 to 95%.
+- **Prediction:** it raises flags on AST 60 s, with 6 to 18 songs gained and at most 3 lost. The other eight stay without a significant rise.
+- **What came back:** 292 songs. Two of the 294 were left out by the rule above: one with a silent lead vocal and one with silent drums and bass in that minute. The check found no problem in any tuned vocal, and no sound was added in silent passages. Written before scoring.
