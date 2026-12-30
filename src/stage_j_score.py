@@ -1,7 +1,7 @@
 """Score Stage J (STAGE_J_PROTOCOL.md) with the code of Stage D: nine detectors and WhyFlagged. The controls are scored again in the same run.
 
     python src/stage_j_score.py final               TONEX renders -> cabinet, 44.1 kHz, -14 LUFS, as for the other amps -> data/final/tonex_<tone>
-    python src/stage_j_score.py cpu|spec|ast SET    SET: clips (240 x 6), mixes (135 x 6), tuned (134 x 2) or ozone (135 x 4) -> results/stage_j/<set>_{cpu,spec,ast}.csv. spec and ast resume.
+    python src/stage_j_score.py cpu|spec|ast SET    SET: clips (240 x 6), mixes (135 x 6), tuned (134 x 3) or ozone (135 x 4) -> results/stage_j/<set>_{cpu,spec,ast}.csv. spec and ast resume.
     python src/stage_j_score.py summary             results/stage_j_tonex.csv: counts, paired tests and verdicts, by the rules in the protocol
     python src/stage_j_score.py summary_tuned       results/stage_j_tuned.csv: the same for the tuned vocals
     python src/stage_j_score.py summary_ozone       results/stage_j_ozone.csv: the same for Ozone
@@ -15,7 +15,7 @@ import material as M, stage_d_score as Q
 
 OUT = Q.OUT = M.ROOT / "results/stage_j"; Q.CACHE = M.DATA / "stage_j/cache"; LIMIT = int(os.environ.get("LIMIT", 0))
 CONDS = [f"{k}_{t}" for t in M.TONES for k in ("conv", "tonex")]; DECODERS = ("encodec_family", "upsampler_44k1", "upsampler_48k", "suno_family")
-TUNED = ["untouched", "melodyne"]; OZONE = ["untouched", "ozone_master", "ozone_stem_eq", "ozone_unlimiter"]
+TUNED = ["untouched", "melodyne", "autotune"]; OZONE = ["untouched", "ozone_master", "ozone_stem_eq", "ozone_unlimiter"]
 DET = ["spec_a120", "spec_g120", "spec_a5_mean", "spec_g5_mean", "fourier_codec", "fourier_sonics", "cepstral_codec", "lofcz", "ast60"]
 
 

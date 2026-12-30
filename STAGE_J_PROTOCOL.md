@@ -186,3 +186,13 @@ They are close copies, but not as close as the NAM captures (0.0015, 0.0016 and 
 - **Checked:** Stabilizer and Maximizer in one process give exactly the audio they give one at a time (two songs). macOS warns that the modules might clash.
 - **Scoring:** the untouched mixes are scored again next to the three conditions. Detectors hear mono, WhyFlagged the stereo render. Holm runs over the three conditions, per detector.
 - **Check of the 405 renders:** no gaps, shifts or missing files. One file counts as "not processed": Stem EQ on "Skelpolu - Resurrection". That song has no singing, so an EQ on the vocal stem has almost nothing to change. It stays in, so that all three conditions keep the same 135 songs. Decided before scoring.
+
+**30 Dec 2026, Auto-Tune settings.** Written before any Auto-Tune render was scored. Only short tests on two songs had been run, to see that the plugin works, keeps time and does not mute the sound.
+
+- **Version:** Auto-Tune Pro 11.6.0, trial, on macOS 27.3. It runs from Python, without a DAW.
+- **Settings:** Auto mode, Modern (Classic off), Chromatic, Retune Speed 0 ms, Humanize 0, Flex-Tune 0, no added vibrato, formant correction on. Only the Retune Speed had to be changed, from 20. The rest is how the plugin loads.
+- **Input type:** Alto-Tenor for all songs, as it loads. On two songs, Soprano and Low Male came equally close to the nearest semitone.
+- **It is much harder than the Melodyne setting.** In those two songs, the median distance from the nearest semitone fell from 14 to 4 cents and from 6 to 1.
+- **Repeat runs** differ only by rounding (-214 dB).
+- **Scoring:** same songs, mixes and detectors as for Melodyne. Holm now runs over both tools, which replaces the doubled p for Melodyne. The untouched and Melodyne mixes keep their scores of 29 Dec on the four SpecTTTra detectors and AST 60 s; the rest is computed again for all three.
+- **Check of the renders:** no problem in any of the 134 songs. Nothing was muted, and no sound was added in silent passages.

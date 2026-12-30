@@ -1,6 +1,6 @@
 # Stage J: commercial plugins
 
-Rules and predictions were written first: [STAGE_J_PROTOCOL.md](STAGE_J_PROTOCOL.md). **TONEX, Melodyne and Ozone are done.** Auto-Tune and songs a distributor really rejected are still open.
+Rules and predictions were written first: [STAGE_J_PROTOCOL.md](STAGE_J_PROTOCOL.md). **All four plugins are done.** Songs a distributor really rejected are still open.
 
 ## TONEX: does an AI amp capture get human guitar flagged?
 
@@ -102,7 +102,7 @@ Why they differ was not tested. It could be the way they change the pitch, or ho
 - **In four songs at least half of the vocal came back unchanged,** probably because Melodyne leaves sounds without a clear pitch alone.
 - **One algorithm for all songs.** Melodic follows one voice at a time, and some of these vocals have harmonies.
 - **Mixes of drums, bass and vocal,** without the other instruments. Bare vocals were not scored.
-- **Auto-Tune is still missing,** and the correction runs over both tools. It cannot change a verdict here: no uncorrected p is below 0.05.
+- **The correction runs over both tuning tools.** With Auto-Tune added on 30 Dec, no verdict here changed.
 
 ### Checks
 
@@ -117,6 +117,60 @@ for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d tuned; done
 ```
 
 Results: [stage_j_tuned.csv](results/stage_j_tuned.csv).
+
+## Auto-Tune: does hard tuning get a human song flagged?
+
+30 Dec 2026. **Not settled.** AST 60 s flags 14 of 134 songs with the vocal hard-tuned in Auto-Tune, and 9 with it untouched. Five songs gained a flag and none lost one. That is too few to rule out chance (p = 0.06, corrected 0.125), and too many to call it safe.
+
+The same minute per song as for Melodyne, with the vocal through Auto-Tune Pro 11.6.0: Retune Speed 0, chromatic, Humanize and Flex-Tune 0.
+
+| Detector | Tuned | Untouched | Only tuned / only untouched | 95% interval, points | Verdict |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **AST 60 s (main test)** | **14** | **9** | 5 / 0 | -0.0 to +8.3 | **Not settled** |
+| SpecTTTra gamma 120 s | 3 | 3 | 2 / 2 | -4.2 to +4.2 | Safe |
+| SpecTTTra alpha 5 s | 3 | 3 | 0 / 0 | -3.0 to +3.0 | Safe |
+| Fourier, fitted on Suno/Udio | 3 | 2 | 2 / 1 | -3.0 to +4.8 | Safe |
+| Cepstral, fitted on a codec | 1 | 1 | 0 / 0 | -3.1 to +3.1 | Safe |
+| The other four | 0 | 0 | 0 / 0 | -2.8 to +2.8 | Safe |
+
+WhyFlagged named no decoder in any mix.
+
+### Two signs that the rise is real
+
+I looked at both only after seeing the result, so they do not change the verdict.
+
+- **The scores of AST 60 s go up over the songs as a whole,** not only in the five that crossed the line. Four other detectors shift upwards too, without more flags.
+- **It hits the same songs as Stage D's open tool.** [Stage D](STAGE_D_PRODUCER_TOOLS.md)'s hard tuning got 19 of these songs flagged, and all 14 from Auto-Tune are among them.
+
+A clear answer needs new songs with separate vocals. This test already used 134 of the study's 135 full mixes.
+
+### How the prediction did
+
+| Prediction | Result |
+| --- | --- |
+| 2. Auto-Tune raises flags on AST 60 s, to between 14 and 20 songs | **Half right.** 14 songs, but the rise is not significant |
+
+### Limits
+
+- **One setting, the hardest.** Auto-Tune at a gentle speed was not tested. Melodyne above was gentle, so the two results do not compare the two products.
+- **How hard:** in 24 songs with a clear pitch, from every third song, the typical distance from the nearest semitone fell from 19 cents to 1. Melodyne left 13.
+- **Chromatic, one input type for all songs.** Real productions choose the key and the voice type.
+- **"Safe" is judged per comparison.** With the interval widened for two tools, SpecTTTra gamma 120 s ends at +5.04 points and the Suno/Udio Fourier detector at +5.7.
+
+### Checks
+
+- All 134 tuned vocals were checked for gaps, shifts and unprocessed audio, and none had any. The trial added no sound in silent passages.
+- The Fourier, cepstral and `lofcz` scores of the untouched and Melodyne mixes were computed again and came out identical. Their other scores are those of 29 Dec.
+
+```bash
+cd src
+../.venv/bin/python stage_j.py autotune
+../.venv/bin/python stage_j.py check autotune
+for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d tuned; done
+../.venv/bin/python stage_j_score.py summary_tuned
+```
+
+Results: [stage_j_tuned.csv](results/stage_j_tuned.csv), together with Melodyne.
 
 ## Ozone: does mastering with Ozone 12 get a human song flagged?
 

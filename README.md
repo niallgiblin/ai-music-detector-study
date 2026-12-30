@@ -16,7 +16,7 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 
 These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
 
-## The nine follow-on stages
+## The ten follow-on stages
 
 The study above asks about neural guitar amps. Nine later stages widen it:
 
@@ -31,6 +31,7 @@ The study above asks about neural guitar amps. Nine later stages widen it:
 | [G: newer generators](STAGE_G_GENERATORS.md) | Are YuE, Udio v1.5 and 2025, DiffRhythm and ACE-Step 1.5 caught? | **It depends on the generator.** YuE is caught by almost everything. 21 of 40 DiffRhythm and 9 of 30 ACE-Step 1.5 songs pass all nine detectors. `WhyFlagged` names 92% of Udio v1.5, takes YuE for Suno, and ACE-Step 1.5 for mains hum. |
 | [H: electronic music](STAGE_H_ELECTRONIC.md) | Is human electronic music flagged more often? | **No.** 8 of 200 electronic songs against 16 of 200 others. `WhyFlagged` wrongly named a decoder in 4 of the 200, now 3. |
 | [I: two comb mistakes](STAGE_I_COMBS.md) | Can `WhyFlagged` stop taking human songs for decoder output, and ACE-Step 1.5 for mains hum? | **The first partly, the second no.** Time-stretching was one cause: wrong decoder labels on stretched human files fell from 57 to 1 of 80. The rule for ACE-Step 1.5 named 72% of unseen songs, but also 10 of 871 human files, over the limit of 1%. It was left out. |
+| [J: commercial plugins](STAGE_J_PLUGINS.md) | Do TONEX, Melodyne, Auto-Tune or Ozone 12 get human music flagged? | **TONEX and Ozone: no,** on any of nine detectors. **Gentle Melodyne: no** on the detector where Stage D found the effect; one other is not settled. **Hard Auto-Tune: not settled,** 14 of 134 songs against 9 on that detector. |
 
 ```bash
 .venv/bin/python -m whyflagged scan song.wav --html report.html

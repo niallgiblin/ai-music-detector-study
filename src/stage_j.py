@@ -6,6 +6,7 @@
     python src/stage_j.py render [tone]... all guitar clips through the captures -> data/stage_j/rendered/tonex_<tone>
     python src/stage_j.py calibrate        the one Maximizer gain for all songs -> data/stage_j/ozone_gain.txt
     python src/stage_j.py ozone SET...     ozone_master, ozone_stem_eq, then ozone_unlimiter -> data/stage_j/rendered/<set>. Resumes.
+    python src/stage_j.py autotune         the five vocal files through Auto-Tune Pro -> data/stage_j/rendered/autotune. Resumes.
     python src/stage_j.py check [set]...   are all renders there, whole, in time, processed and without holes? -> data/stage_j/check.csv. Scores nothing.
 """
 import os
@@ -178,4 +179,21 @@ def ozone(sets):
         print(f"{s} DONE {n} new, {time.time() - t:.0f}s", flush=True)
 
 
-if __name__ == "__main__": prepare() if sys.argv[1] == "prepare" else dict(load=load, match=match, render=render, check=check, calibrate=calibrate, ozone=ozone)[sys.argv[1]](sys.argv[2:])
+# ---------- Auto-Tune ----------
+AUTOTUNE = dict(correction_mode="Auto mode", modern_scale="Chromatic", scale="Chromatic", use_classic_mode_dsp=0.0, retune_speed_ms=0.0, humanize=0.0, flex_tune=0.0, natural_vibrato=0.0, vibrato_shape="(No Vibrato)", transpose=0.0, detune=0.0, formant_correction=True, input_type="Alto-Tenor", wet_dry_mix=100.0, hp_bypass_harmony_player=True, master_bypass=False)
+
+
+def autotune_one(f):
+    import pedalboard as pb
+    out = DONE / "autotune" / f.name
+    if out.exists(): return f"{f.name} was there"
+    v = pb.load_plugin("/Library/Audio/Plug-Ins/VST3/Auto-Tune Pro.vst3"); [setattr(v, k, x) for k, x in AUTOTUNE.items()]; x, sr = sf.read(f, dtype="float32", always_2d=True); assert sr == SR and x.shape[1] == 1
+    y = v(x.T, SR, reset=True).T; assert len(y) == len(x) and np.abs(y).max() <= 1, (f.name, len(y) - len(x), float(np.abs(y).max()))
+    tmp = out.with_suffix(".part"); sf.write(tmp, y, SR, subtype="PCM_24", format="WAV"); tmp.rename(out); return f"{f.name} {len(y) / SR / 60:.1f} min, peak {np.abs(y).max():.2f}; " + ", ".join(f"{k}={v.parameters[k].string_value}" for k in ("retune_speed_ms", "humanize", "flex_tune", "modern_scale", "input_type"))
+
+
+def autotune(_):
+    with ProcessPoolExecutor(min(WORKERS, 3)) as ex: [print(r, flush=True) for r in ex.map(autotune_one, sorted((TODO / "vocals").glob("*.wav")))]
+
+
+if __name__ == "__main__": prepare() if sys.argv[1] == "prepare" else dict(load=load, match=match, render=render, check=check, calibrate=calibrate, ozone=ozone, autotune=autotune)[sys.argv[1]](sys.argv[2:])
