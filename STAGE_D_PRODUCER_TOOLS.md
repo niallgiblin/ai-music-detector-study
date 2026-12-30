@@ -1,7 +1,7 @@
 # Stage D: automated mastering, vocal pitch correction, modern generators (2025–2026), and Splice pairs
 
 Stage D closes the remaining producer-tool and generator-generalisation gaps identified after [Stage B](STAGE_B_TOOLCHAIN.md) and [Stage C (`WhyFlagged`)](whyflagged/README.md).
-The questions, sample sizes, loudness rules, nine open detectors, frozen `WhyFlagged` engine and five falsifiable predictions were fixed in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md) (commit `c066d8f`) before any Stage D audio was downloaded, rendered or scored.
+The questions, sample sizes, loudness rules, nine open detectors, frozen `WhyFlagged` engine and five falsifiable predictions were fixed in [STAGE_D_PROTOCOL.md](STAGE_D_PROTOCOL.md) (commit `3ab7e6d`) before any Stage D audio was downloaded, rendered or scored.
 
 ## Answers
 

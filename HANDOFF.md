@@ -11,8 +11,8 @@
   - Installed & verified in `.venv`: `torch`, `torchaudio`, `transformers`, `sonics`, `demucs==4.1.0`, `neural-amp-modeler`, `anticipation`, `pedalboard`, `pyloudnorm`, `soxr`, `basic-pitch==0.4.0`, `onnxruntime`, `vocos==0.1.0`, `setuptools<81`.
   - *(Note: `.venv-x86` was only used once to render the Intel-only `Emissary.vst3` conventional guitar clips, which are already cached in `data/amp_raw/conv_*`.)*
 - **Git commit history:**
-  1. `4a86e37` — *Initial study baseline (22 Dec 2026)* (untouched original study state).
-  2. `c02c31b` — *Post-audit fixes: -1 dBFS peak cap, >=140s mixes, 1-7 kHz 27 Hz Fourier envelope, grouped-CV, multiplicity CIs, and Basic Pitch transcription* (**100% complete & verified**; read `AUDIT_AND_ROADMAP.md`, `PROTOCOL.md`, `COMPOSITION_PROTOCOL.md`, and `README.md` for full details).
+  1. `4b47ab5` — *Initial study baseline (22 Dec 2026)* (untouched original study state).
+  2. `e296e8f` — *Post-audit fixes: -1 dBFS peak cap, >=140s mixes, 1-7 kHz 27 Hz Fourier envelope, grouped-CV, multiplicity CIs, and Basic Pitch transcription* (**100% complete & verified**; read `AUDIT_AND_ROADMAP.md`, `PROTOCOL.md`, `COMPOSITION_PROTOCOL.md`, and `README.md` for full details).
   3. **Stage A (Layer 2 — Scale- & Drift-Invariant Cepstral/Viterbi & Phase Forensics):**
      - Code written and compiled in `src/`:
        - `src/cepstral.py` — Vectorized ultra-fine comb-grid periodogram (`comb_periodogram`), 4-class physical source attribution (`attribute_spectrum`: `clean_human`, `hardware_hum_clock`, `stem_separator`, `neural_codec_vocoder`), log-frequency matched-filter bank (`fit_cepstral_model`, `cepstral_score_fp` recovering both $P(\text{AI})$ and pitch/varispeed tampering ratio $\hat{\alpha}$), short-window hybrid tracker (`sliding_window_scores`), and dynamic-programming wow/flutter tracker (`viterbi_raw_features`, `fit_viterbi_calibrator`, `viterbi_score`).

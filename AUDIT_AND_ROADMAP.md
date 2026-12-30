@@ -20,7 +20,7 @@ This document is the permanent in-repository record of the full technical invest
   3. **Q3 (Full Mixes):** Does an otherwise human song (`MUSDB18-HQ` drums + bass + vocals) containing one such stem get flagged as a whole?
   4. **Stretch Goal (Follow-up D):** Can a symbolic MIDI detector separate AI-written guitar continuations (`Anticipatory Music Transformer`, small) from real human continuations (`Lakh MIDI`, held-out hash `f`) once "common" musical patterns are excluded and once parts are played and transcribed back to MIDI?
 
-### 1.2 Methodological Strengths Already Present in the Baseline (`4a86e37`)
+### 1.2 Methodological Strengths Already Present in the Baseline (`4b47ab5`)
 1. **Causal isolation via matched neural twins (`src/train_nam.py`, `src/check_twins.py`):** Rather than comparing Emissary only against tonally different real-amp captures (`rig_clean` Twin Reverb, `rig_crunch` Hiwatt DR103, `rig_high` Orange TH30), NAM A2 WaveNet captures were trained *on the exact Emissary settings* (median error-to-signal ratio `0.15%–0.8%`), isolating the neural network step from EQ/gain differences.
 2. **Positive sensitivity check (`codec_encodec` in `src/build.py`):** Passing `conv_crunch` through `EnCodec 48 kHz (24 kbps)` demonstrated that `SpecTTTra` barely reacts to neural-codec solo guitar at all (`0–1%`), whereas Fourier detectors react strongly (`100%` codec-fitted).
 3. **Exposing SONICS benchmark shortcuts (`src/check_format.py`, `src/check_padding.py`, `src/night_length.py`):**
@@ -30,9 +30,9 @@ This document is the permanent in-repository record of the full technical invest
 
 ---
 
-## 2. Seven Audit Discoveries & Verified Fixes Implemented in Commit `c02c31b`
+## 2. Seven Audit Discoveries & Verified Fixes Implemented in Commit `e296e8f`
 
-A line-by-line audit of `src/`, `data/fp/*.npz`, `results/*.csv`, and `.venv/.../sonics/` uncovered seven concrete DSP, data, and statistical issues. All seven were fixed, re-run from raw audio, verified, and committed in **`c02c31b`** (preserving the untouched baseline in **`4a86e37`**):
+A line-by-line audit of `src/`, `data/fp/*.npz`, `results/*.csv`, and `.venv/.../sonics/` uncovered seven concrete DSP, data, and statistical issues. All seven were fixed, re-run from raw audio, verified, and committed in **`e296e8f`** (preserving the untouched baseline in **`4b47ab5`**):
 
 ### Fix 1: The `7.26 kHz` LAME MP3 Low-Pass Cliff & Sub-Vibrato Envelope Window in `fourier_sonics`
 - **Root cause found:** In `src/detectors.py`, `to_sonics_format()` encodes at `16 kHz` with `libmp3lame -q:a 4`, which applies a brickwall polyphase low-pass cutoff at **`~7.26 kHz`**. Previously, `BANDS["fourier_sonics"] = (16000, 1000, 8000)` ran across that cliff. At `7.26 kHz`, `sliding_window_view(c, 10)` sampled `-100 dB` stopband bins right after the cliff while `c` was still `-15 dB` before the cliff, plunging the quadratic lower envelope to `floor_db = -45.0` and creating an artificial **`+5.0 dB` spike at `~7.26 kHz` on every human MP3** (pinning per-track `fp.max()` normalization). Simultaneously, 10 bins at `16 kHz` (`N_FFT = 16384`, $\Delta f = 0.98\text{ Hz}$) was only **`9.8 Hz` wide** (versus `26.9 Hz` at `44.1 kHz`), cancelling broader deconvolution peaks, and `fit_fourier.py` used untuned `C = 1.0` across `7,167` bins on $n = 1,318$ rows without grouping 30 s and 120 s excerpts of the same song.

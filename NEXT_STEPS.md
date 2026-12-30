@@ -41,7 +41,7 @@ Updated 30 Dec 2026 after Stages J and K, the appeal letter and the [page for mu
 
 ## Before publishing (30 Dec 2026)
 
-1. **Choose a licence for the study.** WhyFlagged has one (MIT), the rest has none, so nobody may reuse it yet.
-2. **Decide about the email address in the commits.** Every commit carries it, and a public repository shows it. It is easiest to change before the first push.
+1. **A licence for the study: done, 30 Dec 2026.** MIT for the code, CC BY 4.0 for texts, figures and results ([README](README.md#licence)).
+2. **The email address in the commits: replaced, 30 Dec 2026,** by GitHub's private address. That gave every commit a new ID, and the IDs quoted in the documents were updated. Nothing else in the commits changed.
 3. **Deezer's patent applications: read, 30 Dec 2026** ([what they claim](whyflagged/README.md#licence-and-patents)).
 4. Then: create the GitHub repository, put `web/` on GitHub Pages, and publish `whyflagged` on PyPI.

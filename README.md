@@ -211,7 +211,9 @@ Put before and after files with matching names in two folders (the second may ad
 
 ## Licence
 
-WhyFlagged (`whyflagged/` and `web/`) is under the [MIT licence](whyflagged/LICENSE), except the twelve songs in `whyflagged/assets/music`, which are under [CC BY](whyflagged/assets/music/CREDITS.md). The rest of this repository has no licence yet.
+- **Code** (`src/`, `tests/`, `whyflagged/` and `web/`): [MIT](LICENSE).
+- **Texts, figures and results:** [CC BY 4.0](LICENSE-CC-BY-4.0.md). You may reuse them if you give credit.
+- **Exceptions:** the twelve songs in `whyflagged/assets/music` keep [their own licences](whyflagged/assets/music/CREDITS.md), and the fitted models in `results/models/` are for non-commercial use only.
 
 ## Reproduce
 

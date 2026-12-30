@@ -1,7 +1,7 @@
 """Stage I (STAGE_I_PROTOCOL.md): two comb mistakes of WhyFlagged, and new rules against them, tested on audio that had no part in choosing them.
 
     python src/stage_i.py pull      400 new human songs -> data/stage_i/human/*.mp3; 100 ACE-Step 1.5 songs made by others -> data/stage_i/acestep_others/*.wav
-    python src/stage_i.py test [set]...     every file with WhyFlagged 0.3.1 (commit 1d0f998) and with both new rules (src/stage_i_tested.patch) -> results/stage_i/<set>.csv
+    python src/stage_i.py test [set]...     every file with WhyFlagged 0.3.1 (commit dea59c3) and with both new rules (src/stage_i_tested.patch) -> results/stage_i/<set>.csv
     python src/stage_i.py rest      the other 150 of those songs -> data/stage_i/acestep_rest/*.wav, for the second version of the rule
     python src/stage_i.py known     WhyFlagged again on the songs of Stages G and H -> results/stage_i_known.csv
     python src/stage_i.py summary   results/stage_i_summary.csv
@@ -41,7 +41,7 @@ def acestep(rest=False):
 
 
 # ---------- the test ----------
-OUT = M.ROOT / "results/stage_i"; WORKERS = int(os.environ.get("WORKERS", 4)); OLD, TESTED = "1d0f998", "1b5c8562d53f"; RATES = (.8, .95, 1.1, 1.4)
+OUT = M.ROOT / "results/stage_i"; WORKERS = int(os.environ.get("WORKERS", 4)); OLD, TESTED = "dea59c3", "1b5c8562d53f"; RATES = (.8, .95, 1.1, 1.4)
 
 
 def engines():
