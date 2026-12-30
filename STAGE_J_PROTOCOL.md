@@ -174,3 +174,15 @@ They are close copies, but not as close as the NAM captures (0.0015, 0.0016 and 
 - **Mixes:** drums and bass of the same minute, plus the vocal, at -14 LUFS. The control uses the file Melodyne was given, so the two differ only by Melodyne.
 - **Correction:** Holm runs over the two tuning tools, and Auto-Tune is still missing. Until then p is doubled, which is the most Holm can do to it.
 - **Only full mixes are scored,** as the tests above say. Stage D also scored bare vocals.
+
+**29 Dec 2026, Ozone settings.** Written before any Ozone render was made or scored. Only short tests on two songs had been run, to see that the plugins work and whether they mute the sound.
+
+- **Version:** Ozone 12.2.0, trial, on macOS 27.3. The single-module plugins (Stabilizer, Maximizer, Stem EQ, Unlimiter) run from Python, without a DAW.
+- **"At their defaults" would have done nothing:** Stabilizer and Unlimiter load with an amount of 0. They now use the amounts of iZotope's own starter presets: Stabilizer 50% ("Basic Starter"), Unlimiter 75.1% with a threshold of -0.1 dB ("Basic Start"). Two other settings in "Basic Starter", its mode and automatic gain, cannot be reached from Python and stay as they load.
+- **Maximizer:** as it loads, with its ceiling at 0 dB. Ozone 12 has an input gain where I had written threshold. It is set once for all songs, on every third song.
+- **Stem EQ:** one bell on the vocal stem, 3 kHz, +3 dB, Q 0.71.
+- **Unlimiter renders are saved 12 dB lower,** because it can push peaks above full scale. Loudness is matched before scoring anyway. I had first written 6 dB, but one song went 6.7 dB over; the 14 files made that way were rendered again.
+- **Maximizer gain: 14.8 dB.** On every third song (45), the median reached -9.6 LUFS at 14 dB and -8.0 at 16 dB.
+- **Checked:** Stabilizer and Maximizer in one process give exactly the audio they give one at a time (two songs). macOS warns that the modules might clash.
+- **Scoring:** the untouched mixes are scored again next to the three conditions. Detectors hear mono, WhyFlagged the stereo render. Holm runs over the three conditions, per detector.
+- **Check of the 405 renders:** no gaps, shifts or missing files. One file counts as "not processed": Stem EQ on "Skelpolu - Resurrection". That song has no singing, so an EQ on the vocal stem has almost nothing to change. It stays in, so that all three conditions keep the same 135 songs. Decided before scoring.

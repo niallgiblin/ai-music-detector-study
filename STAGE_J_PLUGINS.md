@@ -1,6 +1,6 @@
 # Stage J: commercial plugins
 
-Rules and predictions were written first: [STAGE_J_PROTOCOL.md](STAGE_J_PROTOCOL.md). **TONEX and Melodyne are done.** Auto-Tune, Ozone and songs a distributor really rejected are still open.
+Rules and predictions were written first: [STAGE_J_PROTOCOL.md](STAGE_J_PROTOCOL.md). **TONEX, Melodyne and Ozone are done.** Auto-Tune and songs a distributor really rejected are still open.
 
 ## TONEX: does an AI amp capture get human guitar flagged?
 
@@ -117,3 +117,65 @@ for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d tuned; done
 ```
 
 Results: [stage_j_tuned.csv](results/stage_j_tuned.csv).
+
+## Ozone: does mastering with Ozone 12 get a human song flagged?
+
+29 Dec 2026. **No.** By the protocol's rule, all three Ozone treatments are safe on all nine open detectors. WhyFlagged named no decoder in any file.
+
+135 full mixes by human musicians, 120 seconds each, untouched and after three treatments with Ozone 12.2.0:
+
+| Treatment | What was done | Flagged by at least one of nine detectors |
+| --- | --- | ---: |
+| Untouched | nothing | 21 |
+| Mastering | Stabilizer at 50%, then Maximizer, to about -9 LUFS | 17 |
+| Stem EQ | +3 dB at 3 kHz on the vocal only | 22 |
+| Unlimiter | 75%, on the mastered version | 21 |
+
+This table is a description. The tests were done per detector: 27 comparisons, none with a significant change. The highest upper end of a 95% interval was +4.3 points, where 5 is the limit.
+
+**Songs flagged, per detector:**
+
+| Detector | Untouched | Mastering | Stem EQ | Unlimiter |
+| --- | ---: | ---: | ---: | ---: |
+| AST 60 s | 7 | 3 | 7 | 7 |
+| SpecTTTra gamma 120 s | 8 | 8 | 9 | 8 |
+| Fourier, fitted on Suno/Udio | 5 | 3 | 3 | 4 |
+| SpecTTTra alpha 5 s | 2 | 2 | 3 | 2 |
+| SpecTTTra alpha 120 s | 0 | 1 | 0 | 1 |
+| Cepstral, fitted on a codec | 0 | 0 | 1 | 0 |
+| The other three | 0 | 0 | 0 | 0 |
+
+- **AST 60 s flags fewer mastered songs,** 3 against 7. That can be chance (p = 0.13, corrected 0.38), so it is no reason to master a song against flags.
+- **Stem EQ separates the song into stems first,** and [Stage B](STAGE_B_TOOLCHAIN.md) found separated stems flagged on AST 60 s. In a full mix with one gentle EQ move, that did not happen: one song gained a flag and one lost it.
+
+### How the predictions did
+
+| Prediction | Result |
+| --- | --- |
+| 4. Mastering is safe on all nine | **Right** |
+| 5. Stem EQ is the riskiest, with fewer than 5 points more but no clear "safe" | **Wrong.** It is safe on all nine, like the other two |
+| 6. WhyFlagged names a decoder in at most 2 songs of any treatment | **Right.** None |
+
+### Limits
+
+- **One setting per treatment, the same for all songs.** Stabilizer and Unlimiter use the amounts of iZotope's own starter presets, because they load at 0%. Master Assistant, stronger settings and the other modules were not tested.
+- **The Stem EQ move is small.** Muting or strongly raising a stem would leave more of the separation audible, and was not tested.
+- **One of the 135 songs has no singing,** so Stem EQ changed almost nothing in it. It stayed in.
+- **"Safe" is judged per comparison.** With the interval widened for three treatments, 7 of the 30 rows (27 for detectors, three for WhyFlagged) end between +5.2 and +5.6 points.
+- These are open detectors. What a distributor's own detector does is not known.
+
+### Checks
+
+- The untouched mixes were scored again next to the treatments. All nine detectors gave Stage D's verdict on all 135 songs.
+- All 405 renders were checked for gaps, which an expired trial would leave, and for shifts. None had any.
+
+```bash
+cd src
+../.venv/bin/python stage_j.py calibrate
+../.venv/bin/python stage_j.py ozone ozone_stem_eq ozone_master ozone_unlimiter
+../.venv/bin/python stage_j.py check ozone_master ozone_stem_eq ozone_unlimiter
+for d in cpu spec ast; do ../.venv/bin/python stage_j_score.py $d ozone; done
+../.venv/bin/python stage_j_score.py summary_ozone
+```
+
+Results: [stage_j_ozone.csv](results/stage_j_ozone.csv).

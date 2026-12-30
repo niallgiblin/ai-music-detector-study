@@ -4,6 +4,8 @@
     python src/stage_j.py load [tone]...   opens the TONEX plugin once per tone: pick the capture, switch the rest off, close the window -> data/stage_j/tonex_<tone>.state
     python src/stage_j.py match [tone]...  how close is each capture to Emissary on 12 clips, and at which input level? -> data/stage_j/tonex_trim_<tone>.csv
     python src/stage_j.py render [tone]... all guitar clips through the captures -> data/stage_j/rendered/tonex_<tone>
+    python src/stage_j.py calibrate        the one Maximizer gain for all songs -> data/stage_j/ozone_gain.txt
+    python src/stage_j.py ozone SET...     ozone_master, ozone_stem_eq, then ozone_unlimiter -> data/stage_j/rendered/<set>. Resumes.
     python src/stage_j.py check [set]...   are all renders there, whole, in time, processed and without holes? -> data/stage_j/check.csv. Scores nothing.
 """
 import os
@@ -134,4 +136,46 @@ def check(sets):
     bad = d[d.problem != ""]; len(bad) and print("\nproblems:\n" + bad.groupby(["set", "problem"]).item.agg(["size", lambda x: ", ".join(map(str, list(x)[:4]))]).to_string())
 
 
-if __name__ == "__main__": prepare() if sys.argv[1] == "prepare" else dict(load=load, match=match, render=render, check=check)[sys.argv[1]](sys.argv[2:])
+# ---------- Ozone ----------
+OZONE = dict(stab=("Stabilizer", dict(stbl_stereo_main_amount=50.0)), maxi=("Maximizer", {}), stem=("Stem EQ", dict(stemeq_vocals_enable_5=True, stemeq_vocals_frequency_5_hz=3000.0, stemeq_vocals_gain_5_db=3.0)), unl=("Unlimiter", dict(unlimiter_amount=75.1, unlimiter_threshold=-0.1)))
+GAIN, _plug = DIR / "ozone_gain.txt", {}
+
+
+def module(k, **more):
+    """One Ozone module with its settings, loaded once per process."""
+    import pedalboard as pb
+    if k not in _plug: n, s = OZONE[k]; _plug[k] = v = pb.load_plugin(f"/Library/Audio/Plug-Ins/VST3/Ozone 12 {n}.vst3"); [setattr(v, a, b) for a, b in s.items()]
+    [setattr(_plug[k], a, b) for a, b in more.items()]; return lambda x: _plug[k](x.T, SR, reset=True).T
+
+
+def lufs(x): import pyloudnorm; return float(pyloudnorm.Meter(SR).integrated_loudness(x.astype(np.float64)))
+
+
+def gains(a): f, G = a; x = module("stab")(sf.read(f, dtype="float32")[0]); return [lufs(module("maxi", max_input_gain_db=g)(x)) for g in G]
+
+
+def calibrate(_):
+    """The Maximizer gain at which the median song reaches -9 LUFS, on every third song."""
+    F, G = sorted((TODO / "ozone").glob("*.flac"))[::3], [12.0, 14.0, 16.0, 18.0, 20.0]
+    with ProcessPoolExecutor(WORKERS) as ex: m = np.median(np.array(list(ex.map(gains, [(f, G) for f in F]))), 0)
+    g = round(float(np.interp(-9.0, m, G)), 1); GAIN.write_text(f"{g}\n"); print(len(F), "songs; gain -> median LUFS:", dict(zip(G, m.round(2))), "| chosen:", g, "dB")
+
+
+def ozone_one(a):
+    s, f = a; out = DONE / s / f.name
+    if out.exists(): return 0
+    if s == "ozone_master": y = module("maxi", max_input_gain_db=float(GAIN.read_text()))(module("stab")(sf.read(f, dtype="float32")[0]))
+    elif s == "ozone_stem_eq": y = module("stem")(sf.read(f, dtype="float32")[0])
+    else: y = module("unl")(sf.read(DONE / "ozone_master" / f.name, dtype="float32")[0]) * 10 ** (-12 / 20)
+    assert np.abs(y).max() <= 1, (s, f.name, float(np.abs(y).max())); tmp = out.with_suffix(".part"); sf.write(tmp, y, SR, subtype="PCM_24", format="FLAC"); tmp.rename(out); return 1
+
+
+def ozone(sets):
+    """ozone_unlimiter needs the ozone_master renders. Resumes."""
+    for s in sets:
+        t = time.time(); F = sorted((TODO / "ozone").glob("*.flac"))
+        with ProcessPoolExecutor(WORKERS) as ex: n = sum(ex.map(ozone_one, [(s, f) for f in F]))
+        print(f"{s} DONE {n} new, {time.time() - t:.0f}s", flush=True)
+
+
+if __name__ == "__main__": prepare() if sys.argv[1] == "prepare" else dict(load=load, match=match, render=render, check=check, calibrate=calibrate, ozone=ozone)[sys.argv[1]](sys.argv[2:])
