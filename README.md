@@ -3,7 +3,9 @@
 A paired test of open AI-music detectors on real guitar playing. The same takes go through a conventional amp simulator and through
 Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is the only thing that changes.
 
-> **Status, 29 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E explains false flags, and is built into WhyFlagged as `whyflagged explain`. Stages F to H test inaudible changes, newer AI generators and electronic music. Stage I fixes one of WhyFlagged's two comb mistakes in part.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
+> **Make music?** Start with [one page for musicians](FOR_MUSICIANS.md): which tools raise the risk of a false flag, and what to do if your song gets one.
+
+> **Status, 30 Dec 2026: every planned question is answered, through Stage D and the 86 Splice Variation pairs. Stage E explains false flags, and is built into WhyFlagged as `whyflagged explain`. Stages F to H test inaudible changes, newer AI generators and electronic music. Stage I fixes one of WhyFlagged's two comb mistakes in part. Stage J tests four commercial plugins, and Stage K a commercial detector.** What could still be added is in [NEXT_STEPS.md](NEXT_STEPS.md).
 
 ## Answers
 

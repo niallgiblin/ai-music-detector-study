@@ -123,3 +123,5 @@ Added later the same day, after 23 Variations (20 vocals, one drum loop, one gui
 
 - **The repeat analysis planned above is biased.** Leaving out every pair whose original is flagged sets the originals to 0%, so a change can only be an increase. It is reported, but no conclusion rests on it.
 - **Two checks were added** in `src/check_splice.py`: two stretches of the same human loop against each other, and the average fine spectrum of all Variations. Both are exploratory. The second is descriptive: no detector was fitted on Splice audio.
+
+**Logged 30 Dec 2026:** the results will be published without asking Splice first. The user decided this, because it is an educational project. The audio stays out of git, as before.

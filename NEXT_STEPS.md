@@ -1,6 +1,6 @@
 # Decision and next steps
 
-Updated 29 Dec 2026 after Stages F to I; before that, 28 Dec 2026 after completing Stages A–D, two follow-ups to Stage D and the Splice Variation pairs ([README.md](README.md), [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md), [STAGE_B_TOOLCHAIN.md](STAGE_B_TOOLCHAIN.md), [whyflagged/README.md](whyflagged/README.md), [STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)).
+Updated 30 Dec 2026 after Stages J and K, the appeal letter and the [page for musicians](FOR_MUSICIANS.md); before that, 29 Dec 2026 after Stages F to I, and 28 Dec 2026 after completing Stages A–D, two follow-ups to Stage D and the Splice Variation pairs ([README.md](README.md), [STAGE_A_FORENSICS.md](STAGE_A_FORENSICS.md), [STAGE_B_TOOLCHAIN.md](STAGE_B_TOOLCHAIN.md), [whyflagged/README.md](whyflagged/README.md), [STAGE_D_PRODUCER_TOOLS.md](STAGE_D_PRODUCER_TOOLS.md)).
 
 ## What the full study + Stages A–D establish
 
@@ -32,9 +32,16 @@ Updated 29 Dec 2026 after Stages F to I; before that, 28 Dec 2026 after completi
 ## Remaining optional tests that require your accounts or hardware
 
 1. **Splice Variations (question 2): done, 28 Dec 2026.** No significant increase on any of nine detectors in 86 pairs ([details](STAGE_D_PRODUCER_TOOLS.md#4-splice-variations-question-2)). Two things are left:
-   - **Ask Splice before publishing** the results. Its terms are vague about using sounds as "source" material for AI models. No audio is in this repository.
+   - **Publishing: the results stay in** (decided 30 Dec 2026, this is an educational project). No Splice audio is in this repository, and no detector was trained on any. Splice has not been asked. Its terms are vague about using sounds as "source" material for AI models.
    - **Settle the SpecTTTra hint (optional).** It needs about 170 new pairs for a 9 in 10 chance. 25 more would give about 1 in 10, so a handful is not worth the credits.
 2. **Commercial plugins and rejected songs: all four plugins done, rejected songs open, 30 Dec 2026** ([results](STAGE_J_PLUGINS.md), [protocol](STAGE_J_PROTOCOL.md)). TONEX captures raise no flags on any of nine detectors. Gentle tuning in Melodyne raises none on AST 60 s, where Stage D's open tool did; one other detector is not settled. Three Ozone 12 treatments raise none on any of nine detectors. Hard Auto-Tune was not settled on 134 finished songs (14 flagged on AST 60 s against 9) and is safe on 292 new raw multitracks (4 against 1). No rejected songs have been collected yet.
 3. **A commercial detector on human songs: done as far as the free trial went, 30 Dec 2026** ([results](STAGE_K_COMMERCIAL.md), [protocol](STAGE_K_PROTOCOL.md)).
    ACRCloud flagged all 20 known AI songs and none of 42 human ones. The rest of the plan is built and can be sent if a higher limit ever becomes available.
    Only songs that the catalogue *and* their own tag put under CC BY, CC BY-SA or CC0 may be sent. The older rule here allowed only your own tracks. Still never MUSDB18, RawStems, Splice or EGDB.
+
+## Before publishing (30 Dec 2026)
+
+1. **Choose a licence for the study.** WhyFlagged has one (MIT), the rest has none, so nobody may reuse it yet.
+2. **Decide about the email address in the commits.** Every commit carries it, and a public repository shows it. It is easiest to change before the first push.
+3. **Deezer's patent applications: read, 30 Dec 2026** ([what they claim](whyflagged/README.md#licence-and-patents)).
+4. Then: create the GitHub repository, put `web/` on GitHub Pages, and publish `whyflagged` on PyPI.

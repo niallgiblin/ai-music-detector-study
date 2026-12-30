@@ -136,8 +136,14 @@ Tables: [rates](../results/whyflagged_validation.csv), [files](../results/whyfla
 ## Licence and patents
 
 The code is [MIT-licensed](LICENSE) and contains no trained weights and no code from the detectors it was tested against. The songs in `assets/music` keep [their own licences](assets/music/CREDITS.md).
-**The licence does not cover other people's patents.** Deezer has applied for two patents on detecting synthetic music. The applications were published in June 2026, and I have not read the claims.
-`scan` and `compare` only describe a file and do not classify it as AI. `explain` runs classifiers made by others. If you plan to sell something built on the comb test, get advice first.
+**The licence does not cover other people's patents.** Deezer has two pending European applications on detecting synthetic music, with counterparts in the US. They were filed in December 2024 and published in June 2026. I read their claims on 30 December 2026. This is a description, not legal advice:
+
+- [EP4765117A1](https://patents.google.com/patent/EP4765117A1/en) claims a method that averages a spectrogram over time, frequency by frequency, and uses the result to classify a song as synthetic.
+- [EP4765118A1](https://patents.google.com/patent/EP4765118A1/en) claims the same idea for blocks of raw audio samples.
+- **`explain` comes closest:** the `lofcz` detector it runs takes the steps of the first one. So do the study's own Fourier detectors.
+- **`scan` and `compare` also average the spectrum over time,** but they only name what may have left a comb. They never classify a song as AI.
+
+An application is not a granted patent, and its claims can still change. If you plan to sell something built on this, get advice first.
 
 ## For developers
 

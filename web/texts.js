@@ -50,7 +50,7 @@ const WHYFLAGGED_TEXTS = {
     "background": "What a detector's result can show",
     "background_items": [
       "A detector gives a probability. It cannot see how a song was made.",
-      "Human songs do get flagged. In the study behind this tool, at least one of nine open detectors flagged about one in eight of 195 human songs.",
+      "Human songs do get flagged. In the study behind this tool, at least one of nine open detectors flagged 6% of human songs in one set of 400, and 13% in another of 195.",
       "Detectors differ a lot. A small test of one commercial detector flagged none of 42 human songs, so these figures say nothing about yours."
     ],
     "limits": "This report does not prove that a person made the song, and it gives no AI score. WhyFlagged measured only the audio file. Everything else was filled in by the sender.",
@@ -75,7 +75,7 @@ const WHYFLAGGED_TEXTS = {
       "comb_none": "The tool found none of the decoder patterns it knows. That is no proof of a human, because many AI songs leave none either.",
       "comb_untestable": "The file has too little clean treble for this test, so it says nothing about decoder patterns.",
       "section": "The marks appear in one part of the song only, as a single processed loop, sample or section would cause. The sender should say what was used there.",
-      "cutoff_low": "The treble is missing, as after low-quality encoding. Detectors can react to the file format itself: one open detector in the study flagged 97-100% of human songs after such a step.",
+      "cutoff_low": "The treble is missing, as after low-quality encoding. Detectors can react to the file format itself: in the study, one trained without matched formats flagged 97-100% of human songs after a strong MP3 step. Trained properly, it flagged 1-3%.",
       "cutoff_high": "This fits an ordinary lossy encoder and is common in human music.",
       "rate_low": "The file has no treble above half its sample rate. Detectors trained on full-quality music can mistake the format for the content.",
       "silence": "Silence can mislead detectors: two published ones went from flagging 2-5% of human songs to 68-98% when silence was added.",
