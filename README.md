@@ -14,11 +14,11 @@ Neural Amp Modeler (NAM) captures of that same simulator, so the neural step is 
 | 3. Does a human mix get flagged because it contains such a stem? | **No, across all six detectors at equal loudness** (135 full-length songs, 95% intervals below +4.3 points; five of six below +4.4 even after Bonferroni family-wise adjustment), and five of six at -6 dB (the sixth reaches +6.8 pairwise, +5.3 by medley cluster bootstrap, Holm p = 1.0). A stem through a neural *codec* adds +15 to +21 points at equal loudness. |
 | Stretch goal. Can AI-written guitar parts be told from human ones by their notes alone? | **No, once transcribed from audio.** The planned score found nothing. Comparing two models works on the raw MIDI if the detector owns the generator (AUC 0.73), and vanishes after guitar synthesis and Basic Pitch transcription (AUC 0.53, chance). |
 
-These results cover the detectors tested here. They say nothing about Deezer's or any distributor's production system.
+These results cover the detectors tested here: nine open ones and, in a small test, ACRCloud's. They say nothing about Deezer's or any distributor's production system.
 
-## The ten follow-on stages
+## The eleven follow-on stages
 
-The study above asks about neural guitar amps. Nine later stages widen it:
+The study above asks about neural guitar amps. Ten later stages widen it:
 
 | Stage | Question | Short answer |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ The study above asks about neural guitar amps. Nine later stages widen it:
 | [H: electronic music](STAGE_H_ELECTRONIC.md) | Is human electronic music flagged more often? | **No.** 8 of 200 electronic songs against 16 of 200 others. `WhyFlagged` wrongly named a decoder in 4 of the 200, now 3. |
 | [I: two comb mistakes](STAGE_I_COMBS.md) | Can `WhyFlagged` stop taking human songs for decoder output, and ACE-Step 1.5 for mains hum? | **The first partly, the second no.** Time-stretching was one cause: wrong decoder labels on stretched human files fell from 57 to 1 of 80. The rule for ACE-Step 1.5 named 72% of unseen songs, but also 10 of 871 human files, over the limit of 1%. It was left out. |
 | [J: commercial plugins](STAGE_J_PLUGINS.md) | Do TONEX, Melodyne, Auto-Tune or Ozone 12 get human music flagged? | **TONEX and Ozone: no,** on any of nine detectors. **Gentle Melodyne: no** on the detector where Stage D found the effect; one other is not settled. **Hard Auto-Tune: at most a little.** On that detector, 14 of 134 finished songs against 9 (not settled), and 4 of 292 new raw multitracks against 1 (safe). |
+| [K: a commercial detector](STAGE_K_COMMERCIAL.md) | Does ACRCloud's commercial detector flag human songs? | **Not in a small test:** 0 of 42 human songs and all 20 known AI songs. That still allows a false-positive rate of up to 8.4%. The free trial ended the test there. |
 
 ```bash
 .venv/bin/python -m whyflagged scan song.wav --html report.html

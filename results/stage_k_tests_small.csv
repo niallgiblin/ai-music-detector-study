@@ -1,0 +1,4 @@
+test,n,flagged,verdict,rate,lo,hi,p,n_control,flagged_control
+gate,20,20,passed,,,,,,
+false positives,42,0,fits the claim,0.0,0.0,0.08408385494035515,1.0,,
+electronic against other,13,0,not settled,0.0,-0.22809537235419847,0.22809537235419847,1.0,13.0,0.0
