@@ -44,4 +44,5 @@ Updated 30 Dec 2026 after Stages J and K, the appeal letter and the [page for mu
 1. **A licence for the study: done, 30 Dec 2026.** MIT for the code, CC BY 4.0 for texts, figures and results ([README](README.md#licence)).
 2. **The email address in the commits: replaced, 30 Dec 2026,** by GitHub's private address. That gave every commit a new ID, and the IDs quoted in the documents were updated. Nothing else in the commits changed.
 3. **Deezer's patent applications: read, 30 Dec 2026** ([what they claim](whyflagged/README.md#licence-and-patents)).
-4. Then: create the GitHub repository, put `web/` on GitHub Pages, and publish `whyflagged` on PyPI.
+4. **On GitHub: done, 30 Dec 2026.** The [repository](https://github.com/niallgiblin/ai-music-detector-study) is public, and [the browser version](https://niallgiblin.github.io/ai-music-detector-study/) is on GitHub Pages. A workflow updates it whenever `web/` changes on `main`.
+5. **Still open:** publishing `whyflagged` on PyPI.

@@ -3,7 +3,7 @@
 Your song was called AI and it isn't? This tool looks for things in the file that make AI-music detectors go wrong, and explains each one.
 **It gives no AI score of its own.** It comes out of [a study of open detectors](../README.md).
 
-- **In the browser:** open [`web/index.html`](../web/index.html) and drop files in to scan them, compare before & after, or write an [appeal](#write-an-appeal). Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
+- **In the browser:** open [WhyFlagged](https://niallgiblin.github.io/ai-music-detector-study/), or [`web/index.html`](../web/index.html) from a copy of this repository, and drop files in to scan them, compare before & after, or write an [appeal](#write-an-appeal). Nothing is uploaded, it works offline (WAV, MP3, FLAC, OGG, M4A, AIFF), and measurements run off the UI thread when served over HTTP(S).
 - **On the command line:** `pip install ./whyflagged` (needs only numpy, scipy and soundfile; ffmpeg for formats like M4A).
 
 ```bash

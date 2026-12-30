@@ -32,7 +32,7 @@ Your distributor may use another detector, which the study could not test.
 
 1. **Check the deadline.** MusicHub, for example, allows 7 days to appeal.
 2. **Don't count on a new export.** Inaudible changes seldom change a verdict.
-3. **Scan the exact file you uploaded** with [WhyFlagged](whyflagged/README.md). It is free and runs on your computer.
+3. **Scan the exact file you uploaded** with [WhyFlagged](https://niallgiblin.github.io/ai-music-detector-study/). It is free, and your song stays on your computer.
 4. **Collect evidence of how you made it:** the project file, a screen recording that walks through it, unedited stems, and a phone video of you playing or singing the main parts.
 5. **Ask for a review by a person.** WhyFlagged can [write the letter](whyflagged/README.md#write-an-appeal). It only helps together with the evidence.
 
